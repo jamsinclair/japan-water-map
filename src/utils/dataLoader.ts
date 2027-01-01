@@ -5,7 +5,8 @@ export interface DrinkingWaterPoint {
     coordinates: [number, number]; // [lng, lat]
   };
   properties: {
-    id: number;
+    // Production data only keeps the id on points that are in several files
+    id?: number;
     amenity: "drinking_water";
     // Common additional properties
     name?: string;
@@ -33,7 +34,8 @@ export interface ToiletPoint {
     coordinates: [number, number]; // [lng, lat]
   };
   properties: {
-    id: number;
+    // Production data only keeps the id on points that are in several files
+    id?: number;
     amenity: "toilets";
     // Common additional properties
     name?: string;
@@ -45,7 +47,7 @@ export interface ToiletPoint {
     access?: string; // e.g., "yes", "private", "customers"
     check_date?: string;
     indoor?: "yes" | "no";
-    baby_changing?: "yes" | "no";
+    changing_table?: "yes" | "no";
     unisex?: "yes" | "no";
     male?: "yes" | "no";
     female?: "yes" | "no";
@@ -246,54 +248,16 @@ export async function loadToiletData(
   }
 }
 
-// Load multiple prefectures at once for drinking water
-export async function loadMultiplePrefectures(
-  prefectures: string[],
-): Promise<DrinkingWaterPoint[]> {
-  const promises = prefectures.map((prefecture) =>
-    loadPrefectureData(prefecture),
-  );
-  const results = await Promise.all(promises);
-
-  // Combine all features from successful loads
-  const allFeatures: DrinkingWaterPoint[] = [];
-  results.forEach((data) => {
-    if (data) {
-      allFeatures.push(...data.features);
-    }
+// Combine points from several prefectures. Points on a prefecture border are in
+// more than one file, and are matched by id.
+export function mergePoints(pointLists: AmenityPoint[][]): AmenityPoint[] {
+  const seenIds = new Set<number>();
+  return pointLists.flat().filter(({ properties: { id } }) => {
+    if (id === undefined) return true;
+    if (seenIds.has(id)) return false;
+    seenIds.add(id);
+    return true;
   });
-
-  return allFeatures;
-}
-
-// Load multiple prefectures at once for toilets
-export async function loadMultipleToilets(
-  prefectures: string[],
-): Promise<ToiletPoint[]> {
-  const promises = prefectures.map((prefecture) => loadToiletData(prefecture));
-  const results = await Promise.all(promises);
-
-  // Combine all features from successful loads
-  const allFeatures: ToiletPoint[] = [];
-  results.forEach((data) => {
-    if (data) {
-      allFeatures.push(...data.features);
-    }
-  });
-
-  return allFeatures;
-}
-
-// Load both amenity types for multiple prefectures
-export async function loadMultipleAmenities(
-  prefectures: string[],
-): Promise<{ drinkingWater: DrinkingWaterPoint[]; toilets: ToiletPoint[] }> {
-  const [drinkingWater, toilets] = await Promise.all([
-    loadMultiplePrefectures(prefectures),
-    loadMultipleToilets(prefectures),
-  ]);
-
-  return { drinkingWater, toilets };
 }
 
 // Get list of available prefectures

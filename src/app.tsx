@@ -12,30 +12,19 @@ export function App() {
   const [locale] = useState<"en" | "ja">(() => {
     return window.location.pathname.startsWith("/ja") ? "ja" : "en";
   });
-  const defaultLoc = getDefaultLocation();
+  // Read the URL before the first render, so that the map doesn't load data for
+  // the default location first
+  const [initialLocation] = useState(
+    () => parseLocationFromURL() ?? getDefaultLocation(),
+  );
   const [mapCenter, setMapCenter] = useState<[number, number]>([
-    defaultLoc.lat,
-    defaultLoc.lng,
+    initialLocation.lat,
+    initialLocation.lng,
   ]);
-  const [mapZoom, setMapZoom] = useState(defaultLoc.zoom || 14);
+  const [mapZoom, setMapZoom] = useState(initialLocation.zoom || 14);
   const [showDrinkingWater, setShowDrinkingWater] = useState(true);
   const [showToilets, setShowToilets] = useState(true);
   const mapInstanceRef = useRef<any>(null);
-  const hasInitialized = useRef(false);
-
-  // Parse initial location from URL or use default (only on first load)
-  useEffect(() => {
-    if (!hasInitialized.current) {
-      const urlLocation = parseLocationFromURL();
-      if (urlLocation) {
-        setMapCenter([urlLocation.lat, urlLocation.lng]);
-        if (urlLocation.zoom) {
-          setMapZoom(urlLocation.zoom);
-        }
-      }
-      hasInitialized.current = true;
-    }
-  }, []);
 
   // Register service worker
   useEffect(() => {

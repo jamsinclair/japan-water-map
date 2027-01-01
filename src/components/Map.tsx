@@ -1,43 +1,29 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useRef } from "preact/hooks";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
-  loadMultiplePrefectures,
-  loadMultipleToilets,
-  DrinkingWaterPoint,
-  ToiletPoint,
+  loadPrefectureData,
+  loadToiletData,
+  mergePoints,
+  AmenityPoint,
 } from "../utils/dataLoader";
+import {
+  TOILET_PROPERTIES_TO_SHOW,
+  WATER_PROPERTIES_TO_SHOW,
+} from "../utils/amenityProperties";
 import { getPrefecturesInViewport } from "../utils/prefectureBounds";
 import { updateURLWithLocationDebounced } from "../utils/urlParams";
 
-const WATER_PROPERTIES_TO_SHOW = [
-  "operator",
-  "wheelchair",
-  "fee",
-  "bottle",
-  "fountain",
-  "access",
-  "indoor",
-  "covered",
-  "cold_water",
-  "hot_water",
-  "check_date",
-  "description",
-];
+// Also the ids of the map sources
+type AmenitySource = "drinking-water" | "toilets";
 
-const TOILET_PROPERTIES_TO_SHOW = [
-  "operator",
-  "wheelchair",
-  "fee",
-  "access",
-  "indoor",
-  "baby_changing",
-  "unisex",
-  "male",
-  "female",
-  "check_date",
-  "description",
-];
+const AMENITY_LOADERS: Record<
+  AmenitySource,
+  (prefecture: string) => Promise<{ features: AmenityPoint[] } | null>
+> = {
+  "drinking-water": loadPrefectureData,
+  toilets: loadToiletData,
+};
 
 interface MapProps {
   center: [number, number];
@@ -58,19 +44,25 @@ export function Map({
 }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const [loadedWaterPrefectures, setLoadedWaterPrefectures] = useState<
-    Set<string>
-  >(new Set());
-  const [loadedToiletPrefectures, setLoadedToiletPrefectures] = useState<
-    Set<string>
-  >(new Set());
   const userLocationAnimationRef = useRef<number | null>(null);
 
-  // Refs to track currently loading prefectures to prevent duplicate loads
-  const loadingWaterPrefectures = useRef<Set<string>>(new Set());
-  const loadingToiletPrefectures = useRef<Set<string>>(new Set());
-  const [, setDrinkingWaterData] = useState<DrinkingWaterPoint[]>([]);
-  const [, setToiletData] = useState<ToiletPoint[]>([]);
+  // Refs rather than state, because the map's event handlers are only created
+  // once and would keep seeing the initial state
+  const loadedPoints = useRef<
+    Record<AmenitySource, Record<string, AmenityPoint[]>>
+  >({ "drinking-water": {}, toilets: {} });
+  const loadingPrefectures = useRef<Record<AmenitySource, Set<string>>>({
+    "drinking-water": new Set(),
+    toilets: new Set(),
+  });
+  const visibleAmenities = useRef<Record<AmenitySource, boolean>>({
+    "drinking-water": showDrinkingWater,
+    toilets: showToilets,
+  });
+  visibleAmenities.current = {
+    "drinking-water": showDrinkingWater,
+    toilets: showToilets,
+  };
   const popupRef = useRef<maplibregl.Popup | null>(null);
   const loadDataTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const loadDataForViewportRef = useRef<(() => Promise<void>) | null>(null);
@@ -101,7 +93,7 @@ export function Map({
         hot_water: "Hot Water",
         check_date: "Last Checked",
         description: "Description",
-        baby_changing: "Baby Changing",
+        changing_table: "Baby Changing",
         unisex: "Unisex",
         male: "Male",
         female: "Female",
@@ -131,7 +123,7 @@ export function Map({
         hot_water: "温水",
         check_date: "最終確認日",
         description: "説明",
-        baby_changing: "おむつ交換台",
+        changing_table: "おむつ交換台",
         unisex: "男女共用",
         male: "男性用",
         female: "女性用",
@@ -674,154 +666,55 @@ export function Map({
       }
     });
 
-    // Data loading function
+    // Load an amenity's points for the prefectures that aren't on the map yet
+    const loadAmenity = async (
+      amenity: AmenitySource,
+      visiblePrefectures: string[],
+    ) => {
+      const loaded = loadedPoints.current[amenity];
+      const loading = loadingPrefectures.current[amenity];
+      const newPrefectures = visiblePrefectures.filter(
+        (prefecture) => !(prefecture in loaded) && !loading.has(prefecture),
+      );
+      if (newPrefectures.length === 0) return;
+
+      newPrefectures.forEach((prefecture) => loading.add(prefecture));
+      const results = await Promise.all(
+        newPrefectures.map(AMENITY_LOADERS[amenity]),
+      );
+      newPrefectures.forEach((prefecture) => loading.delete(prefecture));
+
+      // The source doesn't exist until the map style has loaded. The map's load
+      // event calls this again, and gets the data from the loader's cache.
+      const source = mapRef.current?.getSource(amenity) as
+        | maplibregl.GeoJSONSource
+        | undefined;
+      if (!source) return;
+
+      // Failed prefectures are left out so that the next map move retries them
+      results.forEach((data, i) => {
+        if (data) loaded[newPrefectures[i]] = data.features;
+      });
+      if (results.some((data) => data !== null)) {
+        source.setData({
+          type: "FeatureCollection",
+          features: mergePoints(Object.values(loaded)),
+        });
+      }
+    };
+
     const loadDataForViewport = async () => {
       if (!mapRef.current) return;
 
-      const bounds = mapRef.current.getBounds();
-      const visiblePrefectures = getPrefecturesInViewport(bounds);
-
-      // Find prefectures we haven't loaded yet for each amenity type (excluding currently loading ones)
-      const newWaterPrefectures = showDrinkingWater
-        ? visiblePrefectures.filter(
-            (prefecture) =>
-              !loadedWaterPrefectures.has(prefecture) &&
-              !loadingWaterPrefectures.current.has(prefecture),
-          )
-        : [];
-      const newToiletPrefectures = showToilets
-        ? visiblePrefectures.filter(
-            (prefecture) =>
-              !loadedToiletPrefectures.has(prefecture) &&
-              !loadingToiletPrefectures.current.has(prefecture),
-          )
-        : [];
-
-      // Mark prefectures as loading immediately
-      newWaterPrefectures.forEach((p) =>
-        loadingWaterPrefectures.current.add(p),
+      const visiblePrefectures = getPrefecturesInViewport(
+        mapRef.current.getBounds(),
       );
-      newToiletPrefectures.forEach((p) =>
-        loadingToiletPrefectures.current.add(p),
+      const amenities = Object.keys(AMENITY_LOADERS) as AmenitySource[];
+      await Promise.all(
+        amenities
+          .filter((amenity) => visibleAmenities.current[amenity])
+          .map((amenity) => loadAmenity(amenity, visiblePrefectures)),
       );
-
-      if (newWaterPrefectures.length === 0 && newToiletPrefectures.length === 0)
-        return;
-
-      try {
-        // Load data only for prefectures that need it for each amenity type
-        const waterPromise =
-          newWaterPrefectures.length > 0
-            ? loadMultiplePrefectures(newWaterPrefectures)
-            : Promise.resolve([]);
-        const toiletPromise =
-          newToiletPrefectures.length > 0
-            ? loadMultipleToilets(newToiletPrefectures)
-            : Promise.resolve([]);
-
-        const [newWaterData, newToiletData] = await Promise.all([
-          waterPromise,
-          toiletPromise,
-        ]);
-
-        // Update loaded prefectures and clear loading flags for each amenity type
-        if (newWaterPrefectures.length > 0) {
-          setLoadedWaterPrefectures((prev) => {
-            const updated = new Set(prev);
-            newWaterPrefectures.forEach((p) => {
-              updated.add(p);
-              loadingWaterPrefectures.current.delete(p); // Clear loading flag
-            });
-            return updated;
-          });
-        }
-
-        if (newToiletPrefectures.length > 0) {
-          setLoadedToiletPrefectures((prev) => {
-            const updated = new Set(prev);
-            newToiletPrefectures.forEach((p) => {
-              updated.add(p);
-              loadingToiletPrefectures.current.delete(p); // Clear loading flag
-            });
-            return updated;
-          });
-        }
-
-        // Add new drinking water data to existing data (only if enabled)
-        if (showDrinkingWater && newWaterData.length > 0) {
-          setDrinkingWaterData((prev) => {
-            // Create a Set of existing IDs for fast lookup - handle missing IDs gracefully
-            const existingIds = new Set(
-              prev
-                .map((point) => point.properties?.id)
-                .filter((id) => id !== undefined),
-            );
-
-            // Filter out points that already exist - only dedupe if ID exists
-            const uniqueNewData = newWaterData.filter((point) => {
-              const id = point.properties?.id;
-              return id === undefined || !existingIds.has(id);
-            });
-
-            const updatedData = [...prev, ...uniqueNewData];
-
-            // Update drinking water map source with the correct updated data
-            const waterSource = mapRef.current!.getSource(
-              "drinking-water",
-            ) as maplibregl.GeoJSONSource;
-            if (waterSource) {
-              waterSource.setData({
-                type: "FeatureCollection",
-                features: updatedData,
-              });
-            }
-
-            return updatedData;
-          });
-        }
-
-        // Add new toilet data to existing data (only if enabled)
-        if (showToilets && newToiletData.length > 0) {
-          setToiletData((prev) => {
-            // Create a Set of existing IDs for fast lookup - handle missing IDs gracefully
-            const existingIds = new Set(
-              prev
-                .map((point) => point.properties?.id)
-                .filter((id) => id !== undefined),
-            );
-
-            // Filter out points that already exist - only dedupe if ID exists
-            const uniqueNewData = newToiletData.filter((point) => {
-              const id = point.properties?.id;
-              return id === undefined || !existingIds.has(id);
-            });
-
-            const updatedData = [...prev, ...uniqueNewData];
-
-            // Update toilet map source with the correct updated data
-            const toiletSource = mapRef.current!.getSource(
-              "toilets",
-            ) as maplibregl.GeoJSONSource;
-            if (toiletSource) {
-              toiletSource.setData({
-                type: "FeatureCollection",
-                features: updatedData,
-              });
-            }
-
-            return updatedData;
-          });
-        }
-      } catch (error) {
-        console.error("Error loading prefecture data:", error);
-        // Clear loading flags on error
-        newWaterPrefectures.forEach((p) =>
-          loadingWaterPrefectures.current.delete(p),
-        );
-        newToiletPrefectures.forEach((p) =>
-          loadingToiletPrefectures.current.delete(p),
-        );
-      }
     };
 
     // Store the function in ref for access from other useEffects
@@ -856,11 +749,10 @@ export function Map({
     }
   }, [center, zoom]);
 
-  // Update layer visibility and clear data when props change
+  // Update layer visibility when props change
   useEffect(() => {
     if (mapRef.current) {
       const map = mapRef.current;
-      let shouldLoadData = false;
 
       // Drinking water layers
       const waterLayers = [
@@ -878,26 +770,6 @@ export function Map({
         }
       });
 
-      // Clear drinking water data and reset source when disabled
-      if (!showDrinkingWater) {
-        setDrinkingWaterData([]);
-        const waterSource = map.getSource(
-          "drinking-water",
-        ) as maplibregl.GeoJSONSource;
-        if (waterSource) {
-          waterSource.setData({
-            type: "FeatureCollection",
-            features: [],
-          });
-        }
-        // Reset loaded water prefectures so data can be reloaded when re-enabled
-        setLoadedWaterPrefectures(new Set());
-        loadingWaterPrefectures.current.clear();
-      } else {
-        // When re-enabling drinking water layer, trigger data loading
-        shouldLoadData = true;
-      }
-
       // Toilet layers
       const toiletLayers = [
         "toilet-clusters",
@@ -914,35 +786,8 @@ export function Map({
         }
       });
 
-      // Clear toilet data and reset source when disabled
-      if (!showToilets) {
-        setToiletData([]);
-        const toiletSource = map.getSource(
-          "toilets",
-        ) as maplibregl.GeoJSONSource;
-        if (toiletSource) {
-          toiletSource.setData({
-            type: "FeatureCollection",
-            features: [],
-          });
-        }
-        // Reset loaded toilet prefectures so data can be reloaded when re-enabled
-        setLoadedToiletPrefectures(new Set());
-        loadingToiletPrefectures.current.clear();
-      } else {
-        // When re-enabling toilet layer, trigger data loading
-        shouldLoadData = true;
-      }
-
-      // Load data for current viewport when layers are re-enabled
-      if (shouldLoadData) {
-        // Use setTimeout to ensure state updates are processed first
-        setTimeout(() => {
-          if (loadDataForViewportRef.current) {
-            loadDataForViewportRef.current();
-          }
-        }, 0);
-      }
+      // Load what a re-enabled layer missed while it was hidden
+      loadDataForViewportRef.current?.();
     }
   }, [showDrinkingWater, showToilets]);
 
