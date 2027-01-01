@@ -13,6 +13,8 @@ import {
 } from "../utils/amenityProperties";
 import { getPrefecturesInViewport } from "../utils/prefectureBounds";
 import { updateURLWithLocationDebounced } from "../utils/urlParams";
+import { getLocationErrorMessage } from "../utils/geolocation";
+import { LocationStatus, useUserLocation } from "../hooks/useUserLocation";
 
 // Also the ids of the map sources
 type AmenitySource = "drinking-water" | "toilets";
@@ -23,6 +25,13 @@ const AMENITY_LOADERS: Record<
 > = {
   "drinking-water": loadPrefectureData,
   toilets: loadToiletData,
+};
+
+const LOCATION_BUTTON_STYLES: Record<LocationStatus, string> = {
+  off: "bg-white border-gray-200 text-gray-700 hover:bg-gray-50",
+  locating: "bg-white border-gray-200 text-blue-600 animate-pulse",
+  following: "bg-blue-600 border-blue-600 text-white",
+  tracking: "bg-white border-gray-200 text-blue-600 hover:bg-gray-50",
 };
 
 interface MapProps {
@@ -44,7 +53,9 @@ export function Map({
 }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const userLocationAnimationRef = useRef<number | null>(null);
+  const userLocation = useUserLocation(mapRef, (error) =>
+    alert(getLocationErrorMessage(error, locale)),
+  );
 
   // Refs rather than state, because the map's event handlers are only created
   // once and would keep seeing the initial state
@@ -73,13 +84,11 @@ export function Map({
       zoomIn: "Zoom In",
       zoomOut: "Zoom Out",
       myLocation: "My Location",
+      stopTracking: "Stop Tracking My Location",
       openInMaps: "Open in Maps",
       location: "Location",
       drinkingWater: "Drinking Water",
       toilet: "Toilet",
-      geolocationNotSupported: "Geolocation is not supported by this browser.",
-      locationError:
-        "Unable to get your location. Please check your location settings.",
       fieldLabels: {
         operator: "Operator",
         wheelchair: "Wheelchair Access",
@@ -103,13 +112,11 @@ export function Map({
       zoomIn: "ズームイン",
       zoomOut: "ズームアウト",
       myLocation: "現在位置",
+      stopTracking: "現在位置の追跡を停止",
       openInMaps: "マップで開く",
       location: "位置",
       drinkingWater: "飲料水",
       toilet: "トイレ",
-      geolocationNotSupported: "このブラウザは位置情報をサポートしていません。",
-      locationError:
-        "あなたの位置を取得できません。位置情報設定を確認してください。",
       fieldLabels: {
         operator: "運営者",
         wheelchair: "車椅子アクセス",
@@ -232,25 +239,49 @@ export function Map({
         border-top-color: white !important;
       }
       
-      @keyframes user-location-pulse {
-        0% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.6;
-          transform: scale(1.2);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
+      .custom-popup {
+        z-index: 1; /* Above the user location */
       }
-      
+
+      .user-location {
+        width: 96px;
+        height: 96px;
+        pointer-events: none;
+      }
+
+      .user-location-heading {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle,
+          rgba(239, 68, 68, 0.7) 10px,
+          rgba(239, 68, 68, 0) 48px
+        );
+        clip-path: polygon(50% 50%, 18% 0, 82% 0);
+      }
+
+      .user-location.has-heading .user-location-heading {
+        display: block;
+      }
+
+      /* Red to distinguish it from the blue water and gray toilet icons */
       .user-location-dot {
+        position: absolute;
+        inset: 38px;
+        border: 2px solid white;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
         animation: user-location-pulse 2s ease-in-out infinite;
       }
-      
+
+      @keyframes user-location-pulse {
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
       @media (max-width: 480px) {
         .custom-popup .maplibregl-popup-content {
           max-width: 90vw !important;
@@ -331,15 +362,6 @@ export function Map({
         cluster: true,
         clusterMaxZoom: 12, // Max zoom to cluster points on
         clusterRadius: 60, // Radius of each cluster when clustering points (reduced for better readability)
-      });
-
-      // Add user location source (no clustering needed for single point)
-      map.addSource("user-location", {
-        type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: [],
-        },
       });
 
       // Add cluster circles layer
@@ -470,23 +492,6 @@ export function Map({
         },
       });
 
-      // Add user location dot layer with pulsing animation
-      map.addLayer({
-        id: "user-location-dot",
-        type: "circle",
-        source: "user-location",
-        paint: {
-          "circle-color": "#ef4444", // Red color to distinguish from blue water and gray toilet icons
-          "circle-radius": 8,
-          "circle-stroke-width": 2,
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-opacity": 0.8,
-        },
-        layout: {
-          visibility: "none", // Initially hidden
-        },
-      });
-
       // Add click handler for drinking water points
       map.on("click", "drinking-water-points", (e) => {
         if (e.features && e.features[0]) {
@@ -535,6 +540,7 @@ export function Map({
             const expansionZoom =
               await source.getClusterExpansionZoom(clusterId);
 
+            userLocation.stopFollowing();
             map.easeTo({
               center: (features[0].geometry as any).coordinates,
               zoom: expansionZoom + 1,
@@ -609,6 +615,7 @@ export function Map({
             const expansionZoom =
               await source.getClusterExpansionZoom(clusterId);
 
+            userLocation.stopFollowing();
             map.easeTo({
               center: (features[0].geometry as any).coordinates,
               zoom: expansionZoom + 1,
@@ -728,8 +735,6 @@ export function Map({
       if (popupRef.current) {
         popupRef.current.remove();
       }
-      // Stop user location animation
-      stopUserLocationAnimation();
       // Clean up global function
       delete (window as any).openInMaps;
       // Clean up styles
@@ -744,6 +749,7 @@ export function Map({
   // Update map center and zoom when props change
   useEffect(() => {
     if (mapRef.current) {
+      userLocation.stopFollowing();
       mapRef.current.setCenter([center[1], center[0]]);
       mapRef.current.setZoom(zoom);
     }
@@ -890,118 +896,10 @@ export function Map({
     }
   };
 
-  const animateUserLocationDot = () => {
-    if (!mapRef.current) return;
-
-    const map = mapRef.current;
-    let startTime: number;
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-
-      // Create pulsing effect with sine wave
-      const phase = (elapsed / 2000) * 2 * Math.PI; // 2 second cycle (slower)
-      const pulseRadius = 7 + 0.5 * Math.sin(phase); // Pulse between 7 and 8.5px radius (more subtle)
-      const pulseOpacity = 0.9 + 0.1 * Math.sin(phase); // Pulse opacity between 0.8 and 1 (more subtle)
-
-      try {
-        // Only update if the layer exists and is visible
-        if (
-          map.getLayer("user-location-dot") &&
-          map.getLayoutProperty("user-location-dot", "visibility") === "visible"
-        ) {
-          map.setPaintProperty(
-            "user-location-dot",
-            "circle-radius",
-            pulseRadius,
-          );
-          map.setPaintProperty(
-            "user-location-dot",
-            "circle-opacity",
-            pulseOpacity,
-          );
-
-          userLocationAnimationRef.current = requestAnimationFrame(animate);
-        }
-      } catch (error) {
-        // Layer might not be ready yet, stop animation
-        console.warn("User location animation error:", error);
-      }
-    };
-
-    userLocationAnimationRef.current = requestAnimationFrame(animate);
-  };
-
-  const stopUserLocationAnimation = () => {
-    if (userLocationAnimationRef.current) {
-      cancelAnimationFrame(userLocationAnimationRef.current);
-      userLocationAnimationRef.current = null;
-    }
-  };
-
-  const handleMyLocation = () => {
-    if (!navigator.geolocation) {
-      alert(t.geolocationNotSupported);
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        if (mapRef.current) {
-          // Fly to user location
-          mapRef.current.flyTo({
-            center: [longitude, latitude],
-            zoom: 16,
-          });
-
-          // Add user location dot to the map
-          const userLocationSource = mapRef.current.getSource(
-            "user-location",
-          ) as maplibregl.GeoJSONSource;
-          if (userLocationSource) {
-            userLocationSource.setData({
-              type: "FeatureCollection",
-              features: [
-                {
-                  type: "Feature",
-                  geometry: {
-                    type: "Point",
-                    coordinates: [longitude, latitude],
-                  },
-                  properties: {},
-                },
-              ],
-            });
-
-            // Show the user location dot layer
-            mapRef.current.setLayoutProperty(
-              "user-location-dot",
-              "visibility",
-              "visible",
-            );
-
-            // Start pulsing animation
-            stopUserLocationAnimation(); // Stop any existing animation
-            animateUserLocationDot();
-          }
-
-          // Update URL immediately for location button usage
-          updateURLWithLocationDebounced(latitude, longitude, 16, 100);
-        }
-      },
-      (error) => {
-        console.error("Error getting location:", error);
-        alert(t.locationError);
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 60000,
-      },
-    );
-  };
+  const locationLabel =
+    userLocation.status === "following" || userLocation.status === "locating"
+      ? t.stopTracking
+      : t.myLocation;
 
   return (
     <div className="w-full h-full relative">
@@ -1028,10 +926,10 @@ export function Map({
           </button>
         </div>
         <button
-          aria-label={t.myLocation}
-          onClick={handleMyLocation}
-          className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors border border-gray-200 cursor-pointer"
-          title={t.myLocation}
+          aria-label={locationLabel}
+          onClick={userLocation.toggle}
+          className={`w-10 h-10 rounded-md shadow-md flex items-center justify-center transition-colors border cursor-pointer ${LOCATION_BUTTON_STYLES[userLocation.status]}`}
+          title={locationLabel}
         >
           <svg
             width="16"
