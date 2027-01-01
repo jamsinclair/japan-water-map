@@ -31,7 +31,7 @@ This script queries OpenStreetMap for:
 - `amenity=drinking_water` (water fountains)
 - `amenity=toilets` (public toilets)
 
-Data is saved as GeoJSON files in `public/data/` for each prefecture.
+Data is saved as GeoJSON files in `public/data/` for each prefecture. The production build removes the OSM tags that the app doesn't show (see `src/utils/amenityProperties.ts`).
 
 ## Tech Stack
 

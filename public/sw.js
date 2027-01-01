@@ -1,5 +1,5 @@
 const CACHE_NAME = "water-map-data-v1";
-const DATA_CACHE_NAME = "water-map-data-cache-v1";
+const DATA_CACHE_NAME = "water-map-data-cache-v2";
 
 // Cache strategies for different types of resources
 const DATA_FILES_PATTERN = /\/data\/.*\.json$/;
@@ -37,43 +37,29 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Handle data files with Cache First strategy (long-term caching)
+  // Handle data files with Stale While Revalidate strategy: respond from the
+  // cache right away, and update the cache for the next visit
   if (DATA_FILES_PATTERN.test(url.pathname)) {
-    event.respondWith(
-      caches.open(DATA_CACHE_NAME).then((cache) => {
-        return cache.match(request).then((response) => {
-          if (response) {
-            // Return cached version
-            return response;
+    const cachePromise = caches.open(DATA_CACHE_NAME);
+    // "no-cache" revalidates with the server, which sends no body if unchanged
+    const networkPromise = fetch(request, { cache: "no-cache" });
+
+    event.waitUntil(
+      Promise.all([cachePromise, networkPromise])
+        .then(([cache, response]) => {
+          if (response.status === 200 && response.type === "basic") {
+            return cache.put(request, response.clone());
           }
+        })
+        .catch(() => {
+          // Offline: keep the cached version
+        }),
+    );
 
-          // Fetch and cache for future use
-          return fetch(request)
-            .then((fetchResponse) => {
-              // Check if we received a valid response
-              if (
-                !fetchResponse ||
-                fetchResponse.status !== 200 ||
-                fetchResponse.type !== "basic"
-              ) {
-                return fetchResponse;
-              }
-
-              // Clone the response since it can only be consumed once
-              const responseToCache = fetchResponse.clone();
-              cache.put(request, responseToCache);
-              return fetchResponse;
-            })
-            .catch(() => {
-              // Return a fallback or empty response if network fails
-              return new Response("{}", {
-                status: 200,
-                statusText: "OK",
-                headers: { "Content-Type": "application/json" },
-              });
-            });
-        });
-      }),
+    event.respondWith(
+      cachePromise
+        .then((cache) => cache.match(request))
+        .then((cached) => cached || networkPromise.then((r) => r.clone())),
     );
   }
 
