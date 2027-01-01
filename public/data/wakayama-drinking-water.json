@@ -100,6 +100,48 @@
         "id": 13105384222,
         "amenity": "drinking_water"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.3774852,
+          33.726359
+        ]
+      },
+      "properties": {
+        "id": 14322424640,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.3673503,
+          33.7330967
+        ]
+      },
+      "properties": {
+        "id": 14322512701,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.6070944,
+          33.8130383
+        ]
+      },
+      "properties": {
+        "id": 14324731530,
+        "amenity": "drinking_water"
+      }
     }
   ]
 }

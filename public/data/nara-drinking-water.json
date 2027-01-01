@@ -58,6 +58,7 @@
       "properties": {
         "id": 3262818262,
         "amenity": "drinking_water",
+        "check_date": "2026-09-27",
         "name": "水飲み場",
         "source": "survey"
       }
@@ -192,7 +193,8 @@
       },
       "properties": {
         "id": 7597794566,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-08-25"
       }
     },
     {
@@ -234,7 +236,8 @@
       },
       "properties": {
         "id": 11219358937,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
       }
     },
     {
@@ -264,6 +267,20 @@
       },
       "properties": {
         "id": 12186123619,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.8486859,
+          34.5751671
+        ]
+      },
+      "properties": {
+        "id": 14337463901,
         "amenity": "drinking_water"
       }
     }

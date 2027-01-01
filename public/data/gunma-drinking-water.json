@@ -282,7 +282,9 @@
       },
       "properties": {
         "id": 4920708718,
-        "amenity": "drinking_water"
+        "access": "yes",
+        "amenity": "drinking_water",
+        "bottle": "yes"
       }
     },
     {
@@ -1420,7 +1422,9 @@
         "id": 12979839980,
         "access": "permissive",
         "amenity": "drinking_water",
-        "note": "bamboo pipe and bucket"
+        "fee": "no",
+        "note": "bamboo pipe and bucket",
+        "seasonal": "yes"
       }
     },
     {
@@ -1611,6 +1615,22 @@
       "properties": {
         "id": 13290049072,
         "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.2002746,
+          36.8902466
+        ]
+      },
+      "properties": {
+        "id": 14104995310,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
       }
     }
   ]

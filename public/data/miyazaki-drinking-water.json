@@ -1230,6 +1230,102 @@
         "id": 13371606091,
         "amenity": "drinking_water"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0124276,
+          31.7507852
+        ]
+      },
+      "properties": {
+        "id": 13695567202,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0640869,
+          31.735011
+        ]
+      },
+      "properties": {
+        "id": 13907485927,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0673773,
+          31.7383648
+        ]
+      },
+      "properties": {
+        "id": 13907485943,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.060181,
+          31.7241678
+        ]
+      },
+      "properties": {
+        "id": 13965641255,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0600683,
+          31.7245682
+        ]
+      },
+      "properties": {
+        "id": 13965641256,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0940237,
+          31.7739057
+        ]
+      },
+      "properties": {
+        "id": 14189497667,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
     }
   ]
 }

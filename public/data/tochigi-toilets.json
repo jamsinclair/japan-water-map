@@ -691,7 +691,9 @@
       "properties": {
         "id": 3429730623,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "customers",
+        "amenity": "toilets",
+        "check_date": "2026-11-06"
       }
     },
     {
@@ -908,8 +910,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8635192,
-          36.4468637
+          139.8636086,
+          36.4469356
         ]
       },
       "properties": {
@@ -917,7 +919,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "opening_hours": "24/7",
-        "operator": "文教公園トイレ"
+        "operator": "文教公園"
       }
     },
     {
@@ -1225,8 +1227,6 @@
         "id": 4381979990,
         "element_type": "node",
         "amenity": "toilets",
-        "name": "道の駅しもつけ トイレ",
-        "name:ja": "道の駅しもつけ トイレ",
         "opening_hours": "24/7"
       }
     },
@@ -1597,8 +1597,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5970769,
-          36.7548431
+          139.5971171,
+          36.7548087
         ]
       },
       "properties": {
@@ -3180,7 +3180,8 @@
       "properties": {
         "id": 11101827670,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-08-09"
       }
     },
     {
@@ -3214,21 +3215,6 @@
         "amenity": "toilets",
         "female": "yes",
         "male": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.5161055,
-          36.7367869
-        ]
-      },
-      "properties": {
-        "id": 11262154786,
-        "element_type": "node",
-        "amenity": "toilets"
       }
     },
     {
@@ -3273,7 +3259,8 @@
       "properties": {
         "id": 11836123638,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "fee": "no"
       }
     },
     {
@@ -3737,6 +3724,191 @@
         "element_type": "node",
         "amenity": "toilets",
         "check_date": "2025-12-28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7037923,
+          36.8845408
+        ]
+      },
+      "properties": {
+        "id": 14008406623,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "level": "1",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7124184,
+          36.8079565
+        ]
+      },
+      "properties": {
+        "id": 14355844455,
+        "element_type": "node",
+        "access": "customers",
+        "amenity": "toilets",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7093239,
+          36.8086596
+        ]
+      },
+      "properties": {
+        "id": 14355852049,
+        "element_type": "node",
+        "access": "customers",
+        "amenity": "toilets",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7125488,
+          36.8060115
+        ]
+      },
+      "properties": {
+        "id": 14355867060,
+        "element_type": "node",
+        "access": "customers",
+        "amenity": "toilets",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7104405,
+          36.8084196
+        ]
+      },
+      "properties": {
+        "id": 14356001901,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5009623,
+          36.7392043
+        ]
+      },
+      "properties": {
+        "id": 14358932406,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8463991,
+          36.8006388
+        ]
+      },
+      "properties": {
+        "id": 14514418220,
+        "element_type": "node",
+        "access": "customers",
+        "addr:postcode": "329-2213",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "check_date": "2026-12-23",
+        "description": "利用者専用",
+        "fee": "no",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://www.shioya-kumanoki.com/%E5%AE%BF%E6%B3%8A%E3%81%94%E5%88%A9%E7%94%A8/%E5%AE%BF%E6%B3%8A%E5%AE%A4/",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8469563,
+          36.8005965
+        ]
+      },
+      "properties": {
+        "id": 14514418221,
+        "element_type": "node",
+        "access": "customers",
+        "addr:postcode": "329-2213",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "check_date": "2026-12-23",
+        "description": "宿泊者専用",
+        "fee": "no",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://www.shioya-kumanoki.com/%E5%AE%BF%E6%B3%8A%E3%81%94%E5%88%A9%E7%94%A8/%E5%AE%BF%E6%B3%8A%E5%AE%A4/",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8466726,
+          36.8000613
+        ]
+      },
+      "properties": {
+        "id": 14520242743,
+        "element_type": "node",
+        "access": "customers",
+        "addr:postcode": "329-2213",
+        "amenity": "toilets",
+        "check_date": "2026-12-25",
+        "description": "原則施設利用者専用。男女共用個室型。\n防犯上の理由から、天体観測、BBQ等、屋外活動時以外は施錠のこともあり。冬季使用不可。",
+        "email": "info@kumanoki.or.jp",
+        "fee": "no",
+        "opening_hours": "00:00-24:00; Jan 01-Mar 31,Dec 01-31 off",
+        "phone": "+81 28-7450-061",
+        "portable": "no",
+        "stroller": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated",
+        "wheelchair": "no"
       }
     },
     {
@@ -4215,6 +4387,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.51617876,
+          36.73680582
+        ]
+      },
+      "properties": {
+        "id": 432840122,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "source": "bing"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.49611529999999,
           36.739441400000004
         ]
@@ -4277,7 +4466,7 @@
         "id": 441619982,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
+        "building": "toilets",
         "fee": "no",
         "wheelchair": "yes"
       }
@@ -5359,8 +5548,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.44436772,
-          36.29686556
+          139.44437288,
+          36.29687507999999
         ]
       },
       "properties": {
@@ -5833,6 +6022,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          139.500944,
+          36.739215019999996
+        ]
+      },
+      "properties": {
+        "id": 917594780,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           139.61452127777775,
           36.75056032222223
         ]
@@ -5841,7 +6046,8 @@
         "id": 917747019,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
+        "building": "toilets",
+        "fee": "no",
         "female": "yes",
         "male": "yes",
         "wheelchair": "designated"
@@ -5859,8 +6065,10 @@
       "properties": {
         "id": 939333193,
         "element_type": "way",
+        "access": "customers",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "wheelchair": "limited"
       }
     },
     {
@@ -6087,7 +6295,9 @@
         "id": 985077840,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no",
+        "wheelchair": "no"
       }
     },
     {
@@ -6119,7 +6329,9 @@
         "id": 994946883,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -6135,7 +6347,9 @@
         "id": 995315870,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -6916,7 +7130,9 @@
         "id": 1415099262,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -7147,6 +7363,123 @@
         "toilets:disposal": "flush",
         "unisex": "yes",
         "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.597141,
+          36.754815140000005
+        ]
+      },
+      "properties": {
+        "id": 1499181367,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.51763221666667,
+          36.73682391666667
+        ]
+      },
+      "properties": {
+        "id": 1536493477,
+        "element_type": "way",
+        "access": "yes",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.45947089999999,
+          36.88105607999999
+        ]
+      },
+      "properties": {
+        "id": 1537956319,
+        "element_type": "way",
+        "access": "yes",
+        "amenity": "toilets",
+        "building": "yes",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.50338122,
+          36.73982736000001
+        ]
+      },
+      "properties": {
+        "id": 1569139542,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.50375614,
+          36.73899412
+        ]
+      },
+      "properties": {
+        "id": 1569139546,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.52736274,
+          36.73851886
+        ]
+      },
+      "properties": {
+        "id": 1574985883,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "female": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.52749097999998,
+          36.738449939999995
+        ]
+      },
+      "properties": {
+        "id": 1574985884,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "male": "yes"
       }
     }
   ]

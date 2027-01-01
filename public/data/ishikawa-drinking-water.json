@@ -303,7 +303,10 @@
       },
       "properties": {
         "id": 6410508402,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
+        "wheelchair": "limited"
       }
     },
     {
@@ -405,6 +408,7 @@
       "properties": {
         "id": 10068906619,
         "amenity": "drinking_water",
+        "bottle": "no",
         "man_made": "water_tap"
       }
     },
@@ -521,6 +525,88 @@
       "properties": {
         "id": 13305422378,
         "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6727923,
+          36.5707352
+        ]
+      },
+      "properties": {
+        "id": 13841884803,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6624885,
+          36.5639759
+        ]
+      },
+      "properties": {
+        "id": 13956955493,
+        "access": "customers",
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6589677,
+          36.5953395
+        ]
+      },
+      "properties": {
+        "id": 14026463448,
+        "amenity": "drinking_water",
+        "indoor": "no",
+        "man_made": "water_tap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6692618,
+          36.572643
+        ]
+      },
+      "properties": {
+        "id": 14366038817,
+        "amenity": "drinking_water",
+        "covered": "no",
+        "fee": "no",
+        "indoor": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.9554732,
+          37.0234612
+        ]
+      },
+      "properties": {
+        "id": 14442193191,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "covered": "no",
+        "fountain": "bubbler",
+        "indoor": "no",
+        "lit": "yes"
       }
     }
   ]

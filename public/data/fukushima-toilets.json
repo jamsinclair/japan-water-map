@@ -98,7 +98,9 @@
       "properties": {
         "id": 300812765,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-08-20",
+        "fee": "no"
       }
     },
     {
@@ -1039,8 +1041,8 @@
       "properties": {
         "id": 2378851010,
         "element_type": "node",
+        "addr:housename": "子どもの森スキー場",
         "amenity": "toilets",
-        "name": "子どもの森スキー場",
         "wheelchair": "no"
       }
     },
@@ -2170,7 +2172,11 @@
       "properties": {
         "id": 3105257854,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-09-27",
+        "check_date:wheelchair": "2026-09-27",
+        "fee": "no",
+        "wheelchair": "limited"
       }
     },
     {
@@ -2396,6 +2402,7 @@
         "id": 3451956433,
         "element_type": "node",
         "amenity": "toilets",
+        "fee": "no",
         "toilets:wheelchair": "yes",
         "wheelchair": "yes"
       }
@@ -2848,8 +2855,8 @@
       "properties": {
         "id": 3778410257,
         "element_type": "node",
+        "addr:housename": "七日町駅",
         "amenity": "toilets",
-        "name": "JR東日本　七日町駅",
         "opening_hours": "Mo-Su 05:30-23:20",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -2921,9 +2928,9 @@
       "properties": {
         "id": 3778410261,
         "element_type": "node",
+        "addr:housename": "あいづ総合体育館",
         "amenity": "toilets",
-        "name": "あいづ総合体育館",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3026,9 +3033,9 @@
       "properties": {
         "id": 3778410266,
         "element_type": "node",
+        "addr:housename": "会津労働基準監督署",
         "amenity": "toilets",
-        "name": "会津労働基準監督署",
-        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3046,7 +3053,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "description": "女子と共用　第四木曜日休み",
-        "opening_hours": "Tu-Fr 10:00-18:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 10:00-18:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3063,7 +3070,7 @@
         "id": 3778410268,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "Mo-Su 08:00-18:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 08:00-18:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3079,10 +3086,10 @@
       "properties": {
         "id": 3778410269,
         "element_type": "node",
+        "addr:housename": "会津町方伝承館",
         "amenity": "toilets",
         "description": "和式",
-        "name": "会津町方伝承館",
-        "opening_hours": "Tu-Fr 09:00-18:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 09:00-18:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "squat"
       }
@@ -3099,9 +3106,9 @@
       "properties": {
         "id": 3778410270,
         "element_type": "node",
+        "addr:housename": "会津総合運動公園あいづドーム",
         "amenity": "toilets",
-        "name": "会津総合運動公園あいづドーム",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3135,9 +3142,9 @@
       "properties": {
         "id": 3778410272,
         "element_type": "node",
+        "addr:housename": "会津若松合同庁舎",
         "amenity": "toilets",
-        "name": "会津若松合同庁舎",
-        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3157,7 +3164,7 @@
         "amenity": "toilets",
         "description": "和式 トイレの数x2",
         "name": "会津若松商工会議所",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.aizu-cci.or.jp/ And http://www.data4citizen.jp/app/users/",
         "toilets:position": "squat"
       }
@@ -3174,10 +3181,10 @@
       "properties": {
         "id": 3778410274,
         "element_type": "node",
+        "addr:housename": "会津若松市一箕公民館（一箕市民センター）",
         "amenity": "toilets",
         "check_date": "2024-11-26",
-        "name": "会津若松市一箕公民館（一箕市民センター）",
-        "opening_hours": "Mo-Su 08:30-19:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 08:30-19:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3212,9 +3219,9 @@
       "properties": {
         "id": 3778410276,
         "element_type": "node",
+        "addr:housename": "会津若松市中央公民館神指分館",
         "amenity": "toilets",
-        "name": "会津若松市中央公民館神指分館",
-        "opening_hours": "Mo-Fr 09:00-22:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Fr 09:00-22:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3230,10 +3237,10 @@
       "properties": {
         "id": 3778410277,
         "element_type": "node",
+        "addr:housename": "会津若松市北会津保健センター",
         "amenity": "toilets",
         "description": "月曜・月曜が祝日なら次の日・12月29日～1月3日（デイサービスのみ）",
-        "name": "会津若松市北会津保健センター",
-        "opening_hours": "Mo-Fr 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3250,11 +3257,11 @@
       "properties": {
         "id": 3778410278,
         "element_type": "node",
+        "addr:housename": "会津若松市北会津公民館",
         "amenity": "toilets",
-        "description": "女子と共用",
-        "name": "会津若松市北会津公民館",
-        "opening_hours": "Mo-Su 09:00-22:00; Dec 29-31 off; Jun 1-3 off",
-        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
+        "opening_hours": "Mo-Su 09:00-22:00; Dec 29-31 off; Jun 01-03 off",
+        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
+        "unisex": "yes"
       }
     },
     {
@@ -3269,9 +3276,9 @@
       "properties": {
         "id": 3778410279,
         "element_type": "node",
+        "addr:housename": "会津若松市北公民館（北市民センター）",
         "amenity": "toilets",
-        "name": "会津若松市北公民館（北市民センター）",
-        "opening_hours": "Mo-Fr 08:30-22:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-22:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3287,9 +3294,9 @@
       "properties": {
         "id": 3778410280,
         "element_type": "node",
+        "addr:housename": "会津若松市南公民館（南市民センター）",
         "amenity": "toilets",
-        "name": "会津若松市南公民館（南市民センター）",
-        "opening_hours": "Mo-Su 08:30-17:15; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 08:30-17:15; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3306,10 +3313,10 @@
         "id": 3778410281,
         "element_type": "node",
         "amenity": "toilets",
-        "description": "女子と共用",
         "name": "会津若松市基幹集落センター",
-        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 1-3 off; PH off",
-        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
+        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 01-03 off; PH off",
+        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
+        "unisex": "yes"
       }
     },
     {
@@ -3317,16 +3324,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.925063,
-          37.4905888
+          139.92506,
+          37.4905727
         ]
       },
       "properties": {
         "id": 3778410282,
         "element_type": "node",
+        "addr:housename": "会津若松市夜間急病センター",
         "amenity": "toilets",
         "description": "おむつ交換台は女子トイレのみ おむつ台x1",
-        "name": "会津若松市夜間急病センター",
         "opening_hours": "Mo-Su 19:00-22:30",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3343,8 +3350,8 @@
       "properties": {
         "id": 3778410284,
         "element_type": "node",
+        "addr:housename": "会津若松市役所北会津支所",
         "amenity": "toilets",
-        "name": "会津若松市役所北会津支所",
         "opening_hours": "Mo-Su 09:00-18:00",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3363,7 +3370,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "会津若松市役所栄町第一庁舎",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3379,10 +3386,10 @@
       "properties": {
         "id": 3778410286,
         "element_type": "node",
+        "addr:housename": "会津若松市役所栄町第二庁舎",
         "amenity": "toilets",
         "description": "トイレにはベッド無し、窓口近くに有",
-        "name": "会津若松市役所栄町第二庁舎",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3401,7 +3408,7 @@
         "amenity": "toilets",
         "description": "女子と共用",
         "name": "会津若松市役所河東支所",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3419,7 +3426,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "description": "月曜・月曜が祝日の場合は翌日・12月29日～1月3日",
-        "opening_hours": "Mo-Su 09:00-22:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-22:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal",
         "wheelchair": "yes"
@@ -3437,9 +3444,9 @@
       "properties": {
         "id": 3778410289,
         "element_type": "node",
+        "addr:housename": "会津若松市東公民館（東市民センター）",
         "amenity": "toilets",
-        "name": "会津若松市東公民館（東市民センター）",
-        "opening_hours": "Mo-Su 08:30-22:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 08:30-22:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3459,7 +3466,7 @@
         "check_date": "2025-05-19",
         "fee": "no",
         "name": "会津若松市民ふれあいスポーツ広場　ふれあい体育館",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3475,9 +3482,9 @@
       "properties": {
         "id": 3778410291,
         "element_type": "node",
+        "addr:housename": "会津若松市水道部",
         "amenity": "toilets",
-        "name": "会津若松市水道部",
-        "opening_hours": "Mo-Su 09:00-19:15; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-19:15; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3493,11 +3500,12 @@
       "properties": {
         "id": 3778410292,
         "element_type": "node",
+        "addr:housename": "会津若松市河東保健センター",
         "amenity": "toilets",
-        "description": "事業がある日以外の日が開館時間 女子と共用",
-        "name": "会津若松市河東保健センター",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
-        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
+        "description": "事業がある日以外の日が開館時間",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
+        "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
+        "unisex": "yes"
       }
     },
     {
@@ -3514,7 +3522,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "会津若松市河東総合体育館",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3530,9 +3538,9 @@
       "properties": {
         "id": 3778410294,
         "element_type": "node",
+        "addr:housename": "会津若松市社会福祉協議会河東支所",
         "amenity": "toilets",
-        "name": "会津若松市社会福祉協議会河東支所",
-        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:15; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3548,9 +3556,9 @@
       "properties": {
         "id": 3778410296,
         "element_type": "node",
+        "addr:housename": "会津若松消防署",
         "amenity": "toilets",
         "description": "和式 トイレの数x2",
-        "name": "会津若松消防署",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "squat"
@@ -3568,9 +3576,9 @@
       "properties": {
         "id": 3778410297,
         "element_type": "node",
+        "addr:housename": "会津若松税務署",
         "amenity": "toilets",
-        "name": "会津若松税務署",
-        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "http://www.data4citizen.jp/app/users/ and http://www.nta.go.jp/sendai/guide/zeimusho/fukushima/aizu-wakamatsu/"
       }
     },
@@ -3604,8 +3612,8 @@
       "properties": {
         "id": 3778410300,
         "element_type": "node",
+        "addr:housename": "会津若松警察署七日町交番",
         "amenity": "toilets",
-        "name": "会津若松警察署七日町交番",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3623,7 +3631,6 @@
         "id": 3778410301,
         "element_type": "node",
         "amenity": "toilets",
-        "name": "会津若松警察署北会津駐在所",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/ And http://www.police.pref.fukushima.jp/police/wakamatsu/koban.html"
       }
@@ -3640,8 +3647,8 @@
       "properties": {
         "id": 3778410304,
         "element_type": "node",
+        "addr:housename": "会津若松警察署大戸駐在所",
         "amenity": "toilets",
-        "name": "会津若松警察署大戸駐在所",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3658,8 +3665,8 @@
       "properties": {
         "id": 3778410305,
         "element_type": "node",
+        "addr:housename": "会津若松警察署栄町交番",
         "amenity": "toilets",
-        "name": "会津若松警察署栄町交番",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3712,8 +3719,8 @@
       "properties": {
         "id": 3778410308,
         "element_type": "node",
+        "addr:housename": "会津若松警察署門田駐在所",
         "amenity": "toilets",
-        "name": "会津若松警察署門田駐在所",
         "opening_hours": "24/7",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
@@ -3748,8 +3755,8 @@
       "properties": {
         "id": 3778410311,
         "element_type": "node",
+        "addr:housename": "会津鉄道　芦ノ牧温泉駅",
         "amenity": "toilets",
-        "name": "会津鉄道　芦ノ牧温泉駅",
         "opening_hours": "Mo-Su 06:08-22:02",
         "source": "CC BY 2.1 JP http://openstreetmap.org And http://www.data4citizen.jp/app/users/"
       }
@@ -3768,7 +3775,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "公立大学法人　会津大学　体育館棟",
-        "opening_hours": "Mo-Fr 12:00-18:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 12:00-18:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal",
         "wheelchair": "no"
@@ -3789,7 +3796,7 @@
         "amenity": "toilets",
         "description": "(その他)春季、夏季、冬季の休業期間中平日9：00～17：00土曜9：00～12：00）",
         "name": "公立大学法人　会津大学　情報センター附属図書館",
-        "opening_hours": "Mo-Fr 09:00-20:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 09:00-20:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3808,7 +3815,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "公立大学法人　会津大学　産学イノベーションセンター　UBIC",
-        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3828,7 +3835,7 @@
         "amenity": "toilets",
         "description": "おむつ台x1",
         "name": "公立大学法人　会津大学　講堂",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3847,7 +3854,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "公立大学法人　会津大学　講義棟",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3866,7 +3873,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "公立大学法人　会津大学　食堂",
-        "opening_hours": "Mo-Fr 11:00-19:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 11:00-19:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "ODBL And CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -3885,7 +3892,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "城北コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Sa 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Sa 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3901,9 +3908,9 @@
       "properties": {
         "id": 3778410319,
         "element_type": "node",
+        "addr:housename": "城南コミュニティセンター",
         "amenity": "toilets",
-        "name": "城南コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Sa 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Sa 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -3942,9 +3949,9 @@
       "properties": {
         "id": 3778410322,
         "element_type": "node",
+        "addr:housename": "大戸公民館・大戸市民センター",
         "amenity": "toilets",
-        "name": "大戸公民館・大戸市民センター",
-        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -4070,10 +4077,9 @@
       "properties": {
         "id": 3778410328,
         "element_type": "node",
+        "addr:housename": "日新コミュニティセンター",
         "amenity": "toilets",
-        "description": "年末年始・お盆休み",
-        "name": "日新コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4132,7 +4138,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "description": "年末年始・お盆休み",
-        "opening_hours": "Mo-Fr 08:30-18:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-18:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -4274,7 +4280,7 @@
         "amenity": "toilets",
         "description": "年末年始・お盆休み",
         "name": "真宮コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4334,7 +4340,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "福島地方裁判所会津若松支部",
-        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/",
         "toilets:position": "seated;urinal"
       }
@@ -4353,7 +4359,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "福島県会津保健福祉事務所",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4369,9 +4375,9 @@
       "properties": {
         "id": 3778410343,
         "element_type": "node",
+        "addr:housename": "福島県会津若松合同庁舎",
         "amenity": "toilets",
-        "name": "福島県会津若松合同庁舎",
-        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Mo-Fr 08:30-17:30; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4389,7 +4395,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "福島県立博物館",
-        "opening_hours": "Tu-Fr 09:30-17:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 09:30-17:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4431,7 +4437,7 @@
         "amenity": "toilets",
         "description": "年末年始・お盆休み",
         "name": "行仁コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Sa 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Sa 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4470,10 +4476,10 @@
       "properties": {
         "id": 3778410348,
         "element_type": "node",
+        "addr:housename": "謹教コミュニティセンター",
         "amenity": "toilets",
         "description": "年末年始・お盆休み",
-        "name": "謹教コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Sa 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Sa 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4533,7 +4539,7 @@
         "amenity": "toilets",
         "description": "車いす用トイレは３か所有 女子と共用",
         "name": "鶴ケ城体育館",
-        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 1-3 off",
+        "opening_hours": "Mo-Su 09:00-21:00; Dec 29-31 off; Jun 01-03 off",
         "source": "CC BY 2.1 JP http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4588,7 +4594,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "name": "鶴城コミュニティセンター",
-        "opening_hours": "Tu-Fr 13:00-21:00;Sa 09:00-21:00; Dec 29-31 off; Jun 1-3 off; PH off",
+        "opening_hours": "Tu-Fr 13:00-21:00; Sa 09:00-21:00; Dec 29-31 off; Jun 01-03 off; PH off",
         "source": "CC BY 2.1 JP http://www.city.aizuwakamatsu.fukushima.jp/docs/2008091800040/ And http://www.data4citizen.jp/app/users/"
       }
     },
@@ -4906,8 +4912,8 @@
       "properties": {
         "id": 3814952883,
         "element_type": "node",
-        "amenity": "toilets",
-        "name": "会津総合運動公園 あいづ陸上競技場正面"
+        "addr:housename": "会津総合運動公園 あいづ陸上競技場正面",
+        "amenity": "toilets"
       }
     },
     {
@@ -4954,8 +4960,8 @@
       "properties": {
         "id": 3815608533,
         "element_type": "node",
-        "amenity": "toilets",
-        "name": "会津総合運動公園 あいづ陸上競技場北東"
+        "addr:housename": "会津総合運動公園 あいづ陸上競技場北東",
+        "amenity": "toilets"
       }
     },
     {
@@ -5008,7 +5014,9 @@
       "properties": {
         "id": 3870696413,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-10-04",
+        "level": "0"
       }
     },
     {
@@ -5425,22 +5433,6 @@
         "element_type": "node",
         "amenity": "toilets",
         "source": "https://www.mapillary.com/app/?focus=photo&pKey=tDeSbB93C7LI_FYutrp5Nw&lat=37.5335444&lng=139.7255427&z=17"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          140.4651422,
-          37.77025
-        ]
-      },
-      "properties": {
-        "id": 4744600877,
-        "element_type": "node",
-        "amenity": "toilets",
-        "toilets:disposal": "pitlatrine"
       }
     },
     {
@@ -5937,6 +5929,9 @@
         "id": 5960287763,
         "element_type": "node",
         "amenity": "toilets",
+        "changing_table": "yes",
+        "check_date": "2026-08-20",
+        "fee": "no",
         "female": "yes",
         "male": "yes",
         "wheelchair": "yes"
@@ -5955,6 +5950,8 @@
         "id": 5960287769,
         "element_type": "node",
         "amenity": "toilets",
+        "check_date": "2026-08-20",
+        "fee": "no",
         "female": "yes",
         "male": "yes",
         "wheelchair": "yes"
@@ -7107,7 +7104,8 @@
         "id": 10814449161,
         "element_type": "node",
         "amenity": "toilets",
-        "check_date": "2023-04-15"
+        "check_date": "2023-04-15",
+        "fee": "no"
       }
     },
     {
@@ -7628,6 +7626,115 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          140.3959585,
+          37.5420996
+        ]
+      },
+      "properties": {
+        "id": 14099507474,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.3954632,
+          37.5406084
+        ]
+      },
+      "properties": {
+        "id": 14099507476,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.1073841,
+          37.5370776
+        ]
+      },
+      "properties": {
+        "id": 14107099751,
+        "element_type": "node",
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4216208,
+          37.854707
+        ]
+      },
+      "properties": {
+        "id": 14219208045,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4284464,
+          37.850672
+        ]
+      },
+      "properties": {
+        "id": 14219208088,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.3264346,
+          37.5924618
+        ]
+      },
+      "properties": {
+        "id": 14239109871,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9535943,
+          37.4851826
+        ]
+      },
+      "properties": {
+        "id": 14338607642,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           140.25632029230772,
           37.72401196153846
         ]
@@ -7686,7 +7793,8 @@
         "id": 35127592,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no"
       }
     },
     {
@@ -7905,8 +8013,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.46826416000002,
-          37.76664684
+          140.46825428,
+          37.76665504
         ]
       },
       "properties": {
@@ -8338,6 +8446,24 @@
         "source": "GSImaps/std",
         "toilets:disposal": "flush",
         "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.47634005999998,
+          37.74288700000001
+        ]
+      },
+      "properties": {
+        "id": 345804688,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "source": "GSI/KIBAN 2500",
+        "source_ref": "http://wiki.osm.org/wiki/GSI_KIBAN"
       }
     },
     {
@@ -8836,9 +8962,12 @@
       "properties": {
         "id": 697171597,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
         "building": "yes",
         "building:levels": "1",
+        "charge": "100 JPY",
+        "fee": "donation",
         "name": "尾瀬温泉地区公衆トイレ"
       }
     },
@@ -8981,8 +9110,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.37100665999998,
-          37.64472662
+          140.37100674000004,
+          37.64472652
         ]
       },
       "properties": {
@@ -9098,8 +9227,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.46856244999998,
-          37.750914566666665
+          140.4685988375,
+          37.75082005
         ]
       },
       "properties": {
@@ -9377,7 +9506,8 @@
         "id": 1196394406,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no"
       }
     },
     {
@@ -9606,6 +9736,134 @@
       },
       "properties": {
         "id": 1466898314,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.32326974000003,
+          37.59250618
+        ]
+      },
+      "properties": {
+        "id": 1564087508,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.69082448,
+          37.76057146
+        ]
+      },
+      "properties": {
+        "id": 1564443567,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.68922902,
+          37.75894044
+        ]
+      },
+      "properties": {
+        "id": 1564449076,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.5991098,
+          37.81570654000001
+        ]
+      },
+      "properties": {
+        "id": 1566345574,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.61917928,
+          37.73672696
+        ]
+      },
+      "properties": {
+        "id": 1570688030,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.69130086,
+          37.609075180000005
+        ]
+      },
+      "properties": {
+        "id": 1578171073,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4376412,
+          37.831703340000004
+        ]
+      },
+      "properties": {
+        "id": 1586200389,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.46024906,
+          37.716453359999996
+        ]
+      },
+      "properties": {
+        "id": 1588431911,
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes"

@@ -294,7 +294,8 @@
         "amenity": "drinking_water",
         "covered": "no",
         "fee": "no",
-        "indoor": "no"
+        "indoor": "no",
+        "man_made": "water_tap"
       }
     },
     {
@@ -352,6 +353,34 @@
         "fee": "no",
         "indoor": "no",
         "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.9697357,
+          36.0010201
+        ]
+      },
+      "properties": {
+        "id": 13838705801,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2673759,
+          36.20871
+        ]
+      },
+      "properties": {
+        "id": 14467815224,
+        "amenity": "drinking_water"
       }
     }
   ]

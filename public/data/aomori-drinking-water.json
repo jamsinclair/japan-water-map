@@ -119,8 +119,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.442869,
-          40.588738
+          140.442862,
+          40.5887158
         ]
       },
       "properties": {
@@ -829,6 +829,36 @@
       },
       "properties": {
         "id": 12740862801,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.8801136,
+          40.6515628
+        ]
+      },
+      "properties": {
+        "id": 14218373680,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.4521516,
+          40.5949064
+        ]
+      },
+      "properties": {
+        "id": 14361377116,
         "amenity": "drinking_water"
       }
     }

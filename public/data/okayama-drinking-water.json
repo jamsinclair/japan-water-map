@@ -968,8 +968,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.4579239,
-          34.5740909
+          133.457902,
+          34.5740516
         ]
       },
       "properties": {
@@ -1029,6 +1029,48 @@
         "indoor": "yes",
         "level": "0",
         "opening_hours": "09:00-18:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.5027561,
+          34.453331
+        ]
+      },
+      "properties": {
+        "id": 13890785025,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.5608998,
+          34.608537
+        ]
+      },
+      "properties": {
+        "id": 14171047283,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.9189563,
+          34.6795392
+        ]
+      },
+      "properties": {
+        "id": 14533586010,
+        "amenity": "drinking_water"
       }
     }
   ]
