@@ -38,7 +38,7 @@ export function AmenityFilters({
     <div
       role="group"
       aria-label={labels.group}
-      class="absolute top-4 left-4 sm:left-18 z-10 flex gap-2"
+      class="absolute top-14 sm:top-4 left-4 sm:left-18 z-10 flex gap-2"
     >
       {filters.map(({ icon, label, isOn, onToggle }) => (
         <button

@@ -33,13 +33,6 @@ export function App() {
     registerServiceWorker();
   }, []);
 
-  const handleLocaleChange = (value: "en" | "ja") => {
-    // For this simple app, we just reload to the appropriate path. The query
-    // has the map position.
-    const newPath = value === "ja" ? "/ja/" : "/";
-    window.location.href = newPath + window.location.search;
-  };
-
   const handleMapReady = (map: any) => {
     mapInstanceRef.current = map;
   };
@@ -81,11 +74,7 @@ export function App() {
         onToggleDrinkingWater={setShowDrinkingWater}
         onToggleToilets={setShowToilets}
       />
-      <MapDescriptionCard
-        locale={locale}
-        onLocaleChange={handleLocaleChange}
-        onCitySelect={handleCitySelect}
-      />
+      <MapDescriptionCard locale={locale} onCitySelect={handleCitySelect} />
     </div>
   );
 }

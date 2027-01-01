@@ -2,7 +2,6 @@ import { useState, useEffect } from "preact/hooks";
 
 interface MapDescriptionCardProps {
   locale: "en" | "ja";
-  onLocaleChange?: (locale: "en" | "ja") => void;
   onCitySelect?: (lat: number, lng: number, cityName: string) => void;
 }
 
@@ -12,7 +11,6 @@ const isSmallScreen = () =>
 
 export function MapDescriptionCard({
   locale,
-  onLocaleChange,
   onCitySelect,
 }: MapDescriptionCardProps) {
   const currentLocale = locale || "en";
@@ -23,8 +21,9 @@ export function MapDescriptionCard({
     document.documentElement.lang = currentLocale;
   }, [currentLocale]);
 
-  const handleLocaleChange = (locale: "en" | "ja") => {
-    onLocaleChange?.(locale);
+  // Keep the map position, which is in the query, when changing language
+  const keepMapPosition = (event: { currentTarget: HTMLAnchorElement }) => {
+    event.currentTarget.search = window.location.search;
   };
 
   // Top 10 Japanese cities with coordinates
@@ -49,9 +48,9 @@ export function MapDescriptionCard({
 
   const content = {
     en: {
-      title: "Japan Water Map",
+      title: "Japan Toilet & Water Map",
       description:
-        "Interactive map showing drinking water sources and public toilets across Japan. Perfect for planning running routes, cycling, hiking, and outdoor activities. Data sourced from OpenStreetMap contributors.",
+        "Find public toilets and drinking water fountains near you, anywhere in Japan. Handy for sightseeing, running, cycling and hiking. Data sourced from OpenStreetMap contributors.",
       disclaimer:
         "Note: Data reliability may vary and some fountains or toilets may be inaccessible.",
       localeLabel: "Language:",
@@ -62,9 +61,9 @@ export function MapDescriptionCard({
       sourceLink: "Source on GitHub",
     },
     ja: {
-      title: "日本飲用水マップ",
+      title: "公衆トイレ・水飲み場マップ",
       description:
-        "日本全国の飲用水源と公衆トイレを表示するインタラクティブマップ。ランニングルート、サイクリング、ハイキング、アウトドア活動の計画に最適。OpenStreetMapコントリビューターからのデータ。",
+        "日本全国の公衆トイレと水飲み場を地図で検索できます。観光やお出かけ、ランニング、サイクリング、ハイキングにご利用ください。データはOpenStreetMapの協力者によるものです。",
       disclaimer:
         "注意：データの信頼性は様々で、一部の水飲み場やトイレはアクセスできない場合があります。",
       localeLabel: "言語：",
@@ -79,35 +78,27 @@ export function MapDescriptionCard({
   const currentContent = content[currentLocale];
 
   return (
-    <div
-      class={`absolute top-4 z-[1000] transition-all duration-300 ${
-        isCollapsed
-          ? "right-4"
-          : "left-0 right-0 flex justify-center px-4 sm:right-4 sm:left-auto sm:justify-start sm:px-0"
-      }`}
-    >
+    <div class="absolute top-0 inset-x-0 sm:top-4 sm:right-4 sm:left-auto z-[1000]">
       <div
-        class={`bg-white rounded-lg shadow-lg ${
+        class={`bg-white shadow-lg sm:rounded-lg ${
           isCollapsed
-            ? "w-auto"
-            : "w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto"
+            ? ""
+            : "rounded-b-lg sm:max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto"
         }`}
       >
         {/* Always visible header */}
         <div
           class={`flex items-center justify-between ${
-            isCollapsed ? "sm:pl-4" : "pl-4 pr-1 py-1"
+            isCollapsed ? "pl-4" : "pl-4 sm:pr-1 sm:py-1"
           }`}
         >
-          <h2
+          <h1
             class={`font-bold text-blue-900 ${
-              isCollapsed
-                ? "sr-only sm:not-sr-only text-sm"
-                : "text-base sm:text-lg"
+              isCollapsed ? "text-base sm:text-sm" : "text-base sm:text-lg"
             }`}
           >
             {currentContent.title} 🌏💦
-          </h2>
+          </h1>
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
             class="w-11 h-11 flex shrink-0 items-center justify-center text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
@@ -139,80 +130,87 @@ export function MapDescriptionCard({
           </button>
         </div>
 
-        {/* Collapsible content */}
-        {!isCollapsed && (
-          <div class="p-4 pt-0 space-y-3">
-            {/* Description */}
-            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
-              {currentContent.description}
-            </p>
+        {/* Collapsible content. Search engines see the small screen layout, so
+            this is hidden instead of removed when collapsed. */}
+        <div class="p-4 pt-0 space-y-3" hidden={isCollapsed}>
+          {/* Description */}
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+            {currentContent.description}
+          </p>
 
-            {/* Disclaimer */}
-            <p class="text-xs text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">
-              {currentContent.disclaimer}
-            </p>
+          {/* Disclaimer */}
+          <p class="text-xs text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">
+            {currentContent.disclaimer}
+          </p>
 
-            {/* Quick Cities */}
-            <div class="border-t border-gray-200 pt-3">
-              <div class="text-xs text-gray-600 mb-2">
-                {currentContent.quickCities}
-              </div>
-              <div class="grid grid-cols-2 gap-1">
-                {topCities.map((city, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleCityClick(city)}
-                    class="text-sm sm:text-xs px-3 sm:px-2 min-h-11 sm:min-h-8 bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors text-left cursor-pointer"
-                  >
-                    {currentLocale === "ja" ? city.ja : city.en}
-                  </button>
-                ))}
-              </div>
+          {/* Quick Cities */}
+          <div class="border-t border-gray-200 pt-3">
+            <div class="text-xs text-gray-600 mb-2">
+              {currentContent.quickCities}
             </div>
-
-            {/* Language Selector */}
-            <div class="border-t border-gray-200 pt-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs text-gray-600">
-                  {currentContent.localeLabel}
-                </span>
-                <div class="flex space-x-1">
-                  <button
-                    onClick={() => handleLocaleChange("en")}
-                    class={`min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
-                      currentLocale === "en"
-                        ? "bg-blue-100 text-blue-800 font-medium"
-                        : "text-gray-500 hover:text-blue-600"
-                    }`}
-                  >
-                    EN
-                  </button>
-                  <button
-                    onClick={() => handleLocaleChange("ja")}
-                    class={`min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
-                      currentLocale === "ja"
-                        ? "bg-blue-100 text-blue-800 font-medium"
-                        : "text-gray-500 hover:text-blue-600"
-                    }`}
-                  >
-                    日本語
-                  </button>
-                </div>
-              </div>
+            <div class="grid grid-cols-2 gap-1">
+              {topCities.map((city, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleCityClick(city)}
+                  class="text-sm sm:text-xs px-3 sm:px-2 min-h-11 sm:min-h-8 bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors text-left cursor-pointer"
+                >
+                  {currentLocale === "ja" ? city.ja : city.en}
+                </button>
+              ))}
             </div>
-            <footer class="text-xs text-gray-400 text-center p-2 border-t border-gray-200">
-              {currentContent.madeBy} •{" "}
-              <a
-                href="https://github.com/jamsinclair/japan-water-map"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-blue-500 hover:text-blue-700"
-              >
-                {currentContent.sourceLink}
-              </a>
-            </footer>
           </div>
-        )}
+
+          {/* Language Selector */}
+          <div class="border-t border-gray-200 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-gray-600">
+                {currentContent.localeLabel}
+              </span>
+              <div class="flex space-x-1">
+                <a
+                  href="/"
+                  hreflang="en"
+                  lang="en"
+                  aria-current={currentLocale === "en" ? "page" : undefined}
+                  onClick={keepMapPosition}
+                  class={`flex items-center justify-center min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
+                    currentLocale === "en"
+                      ? "bg-blue-100 text-blue-800 font-medium"
+                      : "text-gray-500 hover:text-blue-600"
+                  }`}
+                >
+                  EN
+                </a>
+                <a
+                  href="/ja/"
+                  hreflang="ja"
+                  lang="ja"
+                  aria-current={currentLocale === "ja" ? "page" : undefined}
+                  onClick={keepMapPosition}
+                  class={`flex items-center justify-center min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
+                    currentLocale === "ja"
+                      ? "bg-blue-100 text-blue-800 font-medium"
+                      : "text-gray-500 hover:text-blue-600"
+                  }`}
+                >
+                  日本語
+                </a>
+              </div>
+            </div>
+          </div>
+          <footer class="text-xs text-gray-400 text-center p-2 border-t border-gray-200">
+            {currentContent.madeBy} •{" "}
+            <a
+              href="https://github.com/jamsinclair/japan-water-map"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-blue-500 hover:text-blue-700"
+            >
+              {currentContent.sourceLink}
+            </a>
+          </footer>
+        </div>
       </div>
     </div>
   );
