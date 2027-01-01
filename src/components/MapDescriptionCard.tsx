@@ -4,23 +4,19 @@ interface MapDescriptionCardProps {
   locale: "en" | "ja";
   onLocaleChange?: (locale: "en" | "ja") => void;
   onCitySelect?: (lat: number, lng: number, cityName: string) => void;
-  showDrinkingWater?: boolean;
-  showToilets?: boolean;
-  onToggleDrinkingWater?: (show: boolean) => void;
-  onToggleToilets?: (show: boolean) => void;
 }
+
+// The open card covers most of the map on phones, in either orientation
+const isSmallScreen = () =>
+  !window.matchMedia("(min-width: 640px) and (min-height: 600px)").matches;
 
 export function MapDescriptionCard({
   locale,
   onLocaleChange,
   onCitySelect,
-  showDrinkingWater = true,
-  showToilets = true,
-  onToggleDrinkingWater,
-  onToggleToilets,
 }: MapDescriptionCardProps) {
   const currentLocale = locale || "en";
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(isSmallScreen);
 
   useEffect(() => {
     // Apply locale to document for global access
@@ -48,6 +44,7 @@ export function MapDescriptionCard({
   const handleCityClick = (city: (typeof topCities)[0]) => {
     const cityName = currentLocale === "ja" ? city.ja : city.en;
     onCitySelect?.(city.lat, city.lng, cityName);
+    if (isSmallScreen()) setIsCollapsed(true);
   };
 
   const content = {
@@ -61,9 +58,6 @@ export function MapDescriptionCard({
       collapse: "Minimize",
       expand: "Show Details",
       quickCities: "Quick Jump to Cities:",
-      layerControls: "Map Layers:",
-      drinkingWater: "Drinking Water",
-      toilets: "Public Toilets",
       madeBy: "Made by Jamie Sinclair",
       sourceLink: "Source on GitHub",
     },
@@ -77,9 +71,6 @@ export function MapDescriptionCard({
       collapse: "最小化",
       expand: "詳細を表示",
       quickCities: "都市への素早いジャンプ：",
-      layerControls: "マップレイヤー：",
-      drinkingWater: "飲用水",
-      toilets: "公衆トイレ",
       madeBy: "制作者：ジェイミー・シンクレア",
       sourceLink: "GitHubでソースコード",
     },
@@ -97,27 +88,39 @@ export function MapDescriptionCard({
     >
       <div
         class={`bg-white rounded-lg shadow-lg ${
-          isCollapsed ? "w-auto" : "w-full max-w-sm"
+          isCollapsed
+            ? "w-auto"
+            : "w-full max-w-sm max-h-[calc(100dvh-2rem)] overflow-y-auto"
         }`}
       >
         {/* Always visible header */}
-        <div class="flex items-center justify-between p-4 ${!isCollapsed ? 'border-b border-gray-200' : ''}">
+        <div
+          class={`flex items-center justify-between ${
+            isCollapsed ? "sm:pl-4" : "pl-4 pr-1 py-1"
+          }`}
+        >
           <h2
             class={`font-bold text-blue-900 ${
-              isCollapsed ? "text-sm" : "text-base sm:text-lg"
+              isCollapsed
+                ? "sr-only sm:not-sr-only text-sm"
+                : "text-base sm:text-lg"
             }`}
           >
             {currentContent.title} 🌏💦
           </h2>
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            class="p-1 text-gray-400 hover:text-gray-600 transition-colors ml-2"
+            class="w-11 h-11 flex shrink-0 items-center justify-center text-gray-600 hover:text-gray-900 transition-colors cursor-pointer"
+            aria-expanded={!isCollapsed}
+            aria-label={
+              isCollapsed ? currentContent.expand : currentContent.collapse
+            }
             title={
               isCollapsed ? currentContent.expand : currentContent.collapse
             }
           >
             <svg
-              class="w-4 h-4"
+              class="w-5 h-5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -126,7 +129,11 @@ export function MapDescriptionCard({
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d={isCollapsed ? "M19 9l-7 7-7-7" : "M5 15l7-7 7 7"}
+                d={
+                  isCollapsed
+                    ? "M12 11v5m0-8h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0"
+                    : "M5 15l7-7 7 7"
+                }
               />
             </svg>
           </button>
@@ -155,44 +162,11 @@ export function MapDescriptionCard({
                   <button
                     key={index}
                     onClick={() => handleCityClick(city)}
-                    class="text-xs px-2 py-1 bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors text-left cursor-pointer"
+                    class="text-sm sm:text-xs px-3 sm:px-2 min-h-11 sm:min-h-8 bg-gray-50 hover:bg-blue-50 hover:text-blue-600 rounded transition-colors text-left cursor-pointer"
                   >
                     {currentLocale === "ja" ? city.ja : city.en}
                   </button>
                 ))}
-              </div>
-            </div>
-
-            {/* Layer Controls */}
-            <div class="border-t border-gray-200 pt-3">
-              <div class="text-xs text-gray-600 mb-2">
-                {currentContent.layerControls}
-              </div>
-              <div class="space-y-2">
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={showDrinkingWater}
-                    onChange={(e) =>
-                      onToggleDrinkingWater?.(e.currentTarget.checked)
-                    }
-                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
-                  />
-                  <span class="text-xs text-gray-700">
-                    💧 {currentContent.drinkingWater}
-                  </span>
-                </label>
-                <label class="flex items-center space-x-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={showToilets}
-                    onChange={(e) => onToggleToilets?.(e.currentTarget.checked)}
-                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
-                  />
-                  <span class="text-xs text-gray-700">
-                    🚻 {currentContent.toilets}
-                  </span>
-                </label>
               </div>
             </div>
 
@@ -205,7 +179,7 @@ export function MapDescriptionCard({
                 <div class="flex space-x-1">
                   <button
                     onClick={() => handleLocaleChange("en")}
-                    class={`px-2 py-1 text-xs rounded transition-colors cursor-pointer ${
+                    class={`min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
                       currentLocale === "en"
                         ? "bg-blue-100 text-blue-800 font-medium"
                         : "text-gray-500 hover:text-blue-600"
@@ -215,13 +189,13 @@ export function MapDescriptionCard({
                   </button>
                   <button
                     onClick={() => handleLocaleChange("ja")}
-                    class={`px-2 py-1 text-xs rounded transition-colors cursor-pointer ${
+                    class={`min-w-11 min-h-11 sm:min-h-8 px-2 text-sm sm:text-xs rounded transition-colors cursor-pointer ${
                       currentLocale === "ja"
                         ? "bg-blue-100 text-blue-800 font-medium"
                         : "text-gray-500 hover:text-blue-600"
                     }`}
                   >
-                    日本
+                    日本語
                   </button>
                 </div>
               </div>

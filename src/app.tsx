@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "preact/hooks";
 import { Map } from "./components/Map";
+import { AmenityFilters } from "./components/AmenityFilters";
 import { MapDescriptionCard } from "./components/MapDescriptionCard";
 import {
   parseLocationFromURL,
@@ -32,9 +33,10 @@ export function App() {
   }, []);
 
   const handleLocaleChange = (value: "en" | "ja") => {
-    // For this simple app, we just reload to the appropriate path
+    // For this simple app, we just reload to the appropriate path. The query
+    // has the map position.
     const newPath = value === "ja" ? "/ja/" : "/";
-    window.location.pathname = newPath;
+    window.location.href = newPath + window.location.search;
   };
 
   const handleMapReady = (map: any) => {
@@ -61,7 +63,7 @@ export function App() {
   };
 
   return (
-    <div class="h-screen w-screen relative">
+    <div class="h-dvh w-screen relative">
       <Map
         locale={locale}
         center={mapCenter}
@@ -70,14 +72,17 @@ export function App() {
         showDrinkingWater={showDrinkingWater}
         showToilets={showToilets}
       />
-      <MapDescriptionCard
+      <AmenityFilters
         locale={locale}
-        onLocaleChange={handleLocaleChange}
-        onCitySelect={handleCitySelect}
         showDrinkingWater={showDrinkingWater}
         showToilets={showToilets}
         onToggleDrinkingWater={setShowDrinkingWater}
         onToggleToilets={setShowToilets}
+      />
+      <MapDescriptionCard
+        locale={locale}
+        onLocaleChange={handleLocaleChange}
+        onCitySelect={handleCitySelect}
       />
     </div>
   );
