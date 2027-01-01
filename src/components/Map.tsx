@@ -1,29 +1,50 @@
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
-  loadPrefectureData,
-  loadToiletData,
+  loadAmenityPoints,
   mergePoints,
   AmenityPoint,
+  AmenitySource,
 } from "../utils/dataLoader";
-import {
-  TOILET_PROPERTIES_TO_SHOW,
-  WATER_PROPERTIES_TO_SHOW,
-} from "../utils/amenityProperties";
+import { addAmenityIcons, ICON_IMAGE } from "../utils/amenityIcons";
 import { getPrefecturesInViewport } from "../utils/prefectureBounds";
 import { updateURLWithLocationDebounced } from "../utils/urlParams";
+import {
+  addClusterBackground,
+  CLUSTER_PROPERTIES,
+  getClusterLayout,
+} from "../utils/clusterStyle";
+import { getLocationErrorMessage } from "../utils/geolocation";
+import { LocationStatus, useUserLocation } from "../hooks/useUserLocation";
+import { useNearestPlaces } from "../hooks/useNearestPlaces";
+import { PlaceSheet } from "./PlaceSheet";
 
-// Also the ids of the map sources
-type AmenitySource = "drinking-water" | "toilets";
+const AMENITIES: AmenitySource[] = ["drinking-water", "toilets"];
 
-const AMENITY_LOADERS: Record<
-  AmenitySource,
-  (prefecture: string) => Promise<{ features: AmenityPoint[] } | null>
-> = {
-  "drinking-water": loadPrefectureData,
-  toilets: loadToiletData,
+// Points are only clustered up to this zoom level
+const CLUSTER_MAX_ZOOM = 12;
+
+const LOCATION_BUTTON_STYLES: Record<LocationStatus, string> = {
+  off: "bg-white border-gray-200 text-gray-700 hover:bg-gray-50",
+  locating: "bg-white border-gray-200 text-blue-600 animate-pulse",
+  following: "bg-blue-600 border-blue-600 text-white",
+  tracking: "bg-white border-gray-200 text-blue-600 hover:bg-gray-50",
 };
+
+// Extra pixels around a tap that still count as hitting an icon
+const TAP_TOLERANCE = 12;
+
+// Space to keep around places that the map moves to show. The filters are at the
+// top.
+const VIEW_MARGIN = { top: 90, side: 60 };
+
+// The description card starts open on wide screens, and covers the right side
+const WIDE_SCREEN = 1024;
+const CARD_WIDTH = 400;
+
+// How long the map credits stay open on small screens
+const ATTRIBUTION_DURATION = 6000;
 
 interface MapProps {
   center: [number, number];
@@ -32,6 +53,8 @@ interface MapProps {
   locale?: "en" | "ja";
   showDrinkingWater?: boolean;
   showToilets?: boolean;
+  // Go to the user's location when the map opens, if that needs no permission
+  startAtUser?: boolean;
 }
 
 export function Map({
@@ -41,10 +64,13 @@ export function Map({
   locale = "en",
   showDrinkingWater = true,
   showToilets = true,
+  startAtUser = false,
 }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const userLocationAnimationRef = useRef<number | null>(null);
+  const userLocation = useUserLocation(mapRef, (error) =>
+    alert(getLocationErrorMessage(error, locale)),
+  );
 
   // Refs rather than state, because the map's event handlers are only created
   // once and would keep seeing the initial state
@@ -63,9 +89,19 @@ export function Map({
     "drinking-water": showDrinkingWater,
     toilets: showToilets,
   };
-  const popupRef = useRef<maplibregl.Popup | null>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  // Places that the user tapped
+  const [selected, setSelected] = useState<AmenityPoint[] | null>(null);
+  const [isNearestOpen, setIsNearestOpen] = useState(false);
+  const isSheetOpen = selected !== null || isNearestOpen;
+  const nearest = useNearestPlaces(
+    isNearestOpen,
+    userLocation.position,
+    AMENITIES.filter((amenity) => visibleAmenities.current[amenity]),
+  );
   const loadDataTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const loadDataForViewportRef = useRef<(() => Promise<void>) | null>(null);
+  const [orientation, setOrientation] = useState({ bearing: 0, pitch: 0 });
 
   // Translations for UI elements
   const translations = {
@@ -73,112 +109,38 @@ export function Map({
       zoomIn: "Zoom In",
       zoomOut: "Zoom Out",
       myLocation: "My Location",
-      openInMaps: "Open in Maps",
-      location: "Location",
-      drinkingWater: "Drinking Water",
-      toilet: "Toilet",
-      geolocationNotSupported: "Geolocation is not supported by this browser.",
-      locationError:
-        "Unable to get your location. Please check your location settings.",
-      fieldLabels: {
-        operator: "Operator",
-        wheelchair: "Wheelchair Access",
-        fee: "Fee Required",
-        bottle: "Bottle Filling",
-        fountain: "Fountain Type",
-        access: "Access",
-        indoor: "Indoor",
-        covered: "Covered",
-        cold_water: "Cold Water",
-        hot_water: "Hot Water",
-        check_date: "Last Checked",
-        description: "Description",
-        changing_table: "Baby Changing",
-        unisex: "Unisex",
-        male: "Male",
-        female: "Female",
-      },
+      resetNorth: "Reset to North",
+      stopTracking: "Stop Tracking My Location",
+      findNearest: "Find Nearest",
+      showDirection: "Show My Direction",
     },
     ja: {
       zoomIn: "ズームイン",
       zoomOut: "ズームアウト",
       myLocation: "現在位置",
-      openInMaps: "マップで開く",
-      location: "位置",
-      drinkingWater: "飲料水",
-      toilet: "トイレ",
-      geolocationNotSupported: "このブラウザは位置情報をサポートしていません。",
-      locationError:
-        "あなたの位置を取得できません。位置情報設定を確認してください。",
-      fieldLabels: {
-        operator: "運営者",
-        wheelchair: "車椅子アクセス",
-        fee: "料金",
-        bottle: "ボトル補充",
-        fountain: "噴水タイプ",
-        access: "アクセス",
-        indoor: "屋内",
-        covered: "屋根付き",
-        cold_water: "冷水",
-        hot_water: "温水",
-        check_date: "最終確認日",
-        description: "説明",
-        changing_table: "おむつ交換台",
-        unisex: "男女共用",
-        male: "男性用",
-        female: "女性用",
-      },
+      resetNorth: "北を上にする",
+      stopTracking: "現在位置の追跡を停止",
+      findNearest: "近くを探す",
+      showDirection: "向きを表示",
     },
   };
 
   const t = translations[locale];
 
-  // Close existing popup and update click handlers when locale changes
-  useEffect(() => {
-    if (popupRef.current) {
-      popupRef.current.remove();
-      popupRef.current = null;
-    }
-
-    // Update click handlers for existing map
-    if (mapRef.current) {
-      const map = mapRef.current;
-
-      // Remove existing click handlers - MapLibre doesn't support removing specific layer handlers
-      // so we'll let the new handler override the old one
-
-      // Add new click handler with current locale
-      map.on("click", "drinking-water-points", (e) => {
-        if (e.features && e.features[0]) {
-          const feature = e.features[0] as any;
-          const coordinates = feature.geometry.coordinates.slice();
-          const properties = feature.properties;
-
-          // Close existing popup
-          if (popupRef.current) {
-            popupRef.current.remove();
-          }
-
-          // Create popup content with current locale
-          const popupContent = createPopupContent(properties, coordinates);
-
-          // Create and show popup with mobile-friendly options
-          const popup = new maplibregl.Popup({
-            offset: 15,
-            className: "custom-popup",
-            closeButton: true,
-            closeOnClick: false,
-            maxWidth: "300px",
-          })
-            .setLngLat(coordinates)
-            .setHTML(popupContent)
-            .addTo(map);
-
-          popupRef.current = popup;
-        }
-      });
-    }
-  }, [locale]);
+  // Put the loaded points of the visible amenities on the map
+  const showLoadedPoints = () => {
+    const source = mapRef.current?.getSource("amenities") as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    source?.setData({
+      type: "FeatureCollection",
+      features: AMENITIES.filter(
+        (amenity) => visibleAmenities.current[amenity],
+      ).flatMap((amenity) =>
+        mergePoints(Object.values(loadedPoints.current[amenity])),
+      ),
+    });
+  };
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -193,452 +155,180 @@ export function Map({
 
     mapRef.current = map;
 
-    // Add custom popup styles for mobile accessibility and user location dot animation
-    const popupStyleElement = document.createElement("style");
-    popupStyleElement.textContent = `
-      .custom-popup .maplibregl-popup-content {
-        padding: 16px !important;
-        border-radius: 8px !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
-        font-size: 14px !important;
-        line-height: 1.4 !important;
-        max-width: 280px !important;
+    // Add styles for the markers
+    const styleElement = document.createElement("style");
+    styleElement.textContent = `
+      .selected-place {
+        width: 36px;
+        height: 36px;
+        border: 3px solid #2563eb;
+        border-radius: 50%;
+        background: rgba(37, 99, 235, 0.15) center / 20px no-repeat;
+        pointer-events: none;
       }
-      
-      .custom-popup .maplibregl-popup-close-button {
-        font-size: 20px !important;
-        width: 32px !important;
-        height: 32px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: rgba(0, 0, 0, 0.1) !important;
-        border-radius: 4px !important;
-        margin: 4px !important;
-        color: #666 !important;
-        cursor: pointer !important;
-        transition: all 0.2s ease !important;
-        line-height: 1 !important;
-        text-align: center !important;
-        font-family: Arial, sans-serif !important;
+
+      .user-location {
+        width: 96px;
+        height: 96px;
+        pointer-events: none;
       }
-      
-      .custom-popup .maplibregl-popup-close-button:hover {
-        background: rgba(0, 0, 0, 0.2) !important;
-        color: #333 !important;
+
+      .user-location-heading {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle,
+          rgba(239, 68, 68, 0.7) 10px,
+          rgba(239, 68, 68, 0) 48px
+        );
+        clip-path: polygon(50% 50%, 18% 0, 82% 0);
       }
-      
-      .custom-popup .maplibregl-popup-tip {
-        border-top-color: white !important;
+
+      .user-location.has-heading .user-location-heading {
+        display: block;
       }
-      
-      @keyframes user-location-pulse {
-        0% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.6;
-          transform: scale(1.2);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-      
+
+      /* Red to distinguish it from the blue water and gray toilet icons */
       .user-location-dot {
+        position: absolute;
+        inset: 38px;
+        border: 2px solid white;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
         animation: user-location-pulse 2s ease-in-out infinite;
       }
-      
-      @media (max-width: 480px) {
-        .custom-popup .maplibregl-popup-content {
-          max-width: 90vw !important;
-          font-size: 16px !important;
-        }
-        
-        .custom-popup .maplibregl-popup-close-button {
-          font-size: 24px !important;
-          width: 36px !important;
-          height: 36px !important;
+
+      @keyframes user-location-pulse {
+        50% {
+          transform: scale(1.1);
         }
       }
     `;
-    document.head.appendChild(popupStyleElement);
+    document.head.appendChild(styleElement);
 
-    // Add global function for opening maps
-    (window as any).openInMaps = (lat: number, lng: number) => {
-      const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-
-      // Check if we're on mobile using modern detection methods
-      const isMobile =
-        "ontouchstart" in window &&
-        window.matchMedia("(pointer: coarse)").matches;
-
-      if (isMobile) {
-        // On mobile, always use geo deep link
-        const geoUrl = `geo:${lat},${lng}?q=${lat},${lng}`;
-        window.location.href = geoUrl;
-      } else {
-        // On desktop, directly open Google Maps
-        window.open(googleMapsUrl, "_blank");
-      }
-    };
+    const updateOrientation = () =>
+      setOrientation({ bearing: map.getBearing(), pitch: map.getPitch() });
+    map.on("rotate", updateOrientation);
+    map.on("pitch", updateOrientation);
 
     // Call onMapReady callback when map is loaded
     map.on("load", () => {
-      // Load PNG icons
-      map
-        .loadImage("/droplet.png")
-        .then((response) => {
-          if (response.data) {
-            map.addImage("droplet-icon", response.data);
-          }
-        })
-        .catch((error) => {
-          console.error("Error loading droplet icon:", error);
-        });
+      addAmenityIcons(map);
+      addClusterBackground(map);
 
-      map
-        .loadImage("/toilet.png")
-        .then((response) => {
-          if (response.data) {
-            map.addImage("toilet-icon", response.data);
-          }
-        })
-        .catch((error) => {
-          console.error("Error loading toilet icon:", error);
-        });
-      // Add drinking water data source with clustering enabled
-      map.addSource("drinking-water", {
+      // One source for all amenities, so that their clusters don't overlap
+      map.addSource("amenities", {
         type: "geojson",
         data: {
           type: "FeatureCollection",
           features: [],
         },
         cluster: true,
-        clusterMaxZoom: 12, // Max zoom to cluster points on
-        clusterRadius: 60, // Radius of each cluster when clustering points (reduced for better readability)
+        clusterMaxZoom: CLUSTER_MAX_ZOOM,
+        clusterRadius: 75, // Leaves room for the cluster boxes
+        clusterProperties: CLUSTER_PROPERTIES,
       });
 
-      // Add toilet data source with clustering enabled
-      map.addSource("toilets", {
-        type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: [],
-        },
-        cluster: true,
-        clusterMaxZoom: 12, // Max zoom to cluster points on
-        clusterRadius: 60, // Radius of each cluster when clustering points (reduced for better readability)
-      });
-
-      // Add user location source (no clustering needed for single point)
-      map.addSource("user-location", {
-        type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: [],
-        },
-      });
-
-      // Add cluster circles layer
       map.addLayer({
         id: "clusters",
-        type: "circle",
-        source: "drinking-water",
+        type: "symbol",
+        source: "amenities",
         filter: ["has", "point_count"],
-        paint: {
-          "circle-color": [
-            "step",
-            ["get", "point_count"],
-            "#3b82f6",
-            10,
-            "#1e40af",
-            30,
-            "#1e3a8a",
-          ],
-          "circle-radius": ["step", ["get", "point_count"], 15, 8, 16, 22, 22],
-        },
+        layout: getClusterLayout(locale),
+        paint: { "text-color": "#1f2937" },
       });
 
-      // Add cluster count labels
       map.addLayer({
-        id: "cluster-count",
+        id: "amenity-points",
         type: "symbol",
-        source: "drinking-water",
-        filter: ["has", "point_count"],
-        layout: {
-          "text-field":
-            locale === "ja"
-              ? [
-                  "case",
-                  [">=", ["get", "point_count"], 10000],
-                  [
-                    "concat",
-                    [
-                      "to-string",
-                      ["round", ["/", ["get", "point_count"], 10000]],
-                    ],
-                    "万",
-                  ],
-                  ["to-string", ["get", "point_count"]],
-                ]
-              : "{point_count_abbreviated}",
-          "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
-          "text-size": 12,
-        },
-        paint: {
-          "text-color": "#ffffff",
-        },
-      });
-
-      // Add drinking water points layer (only unclustered points) with icon
-      map.addLayer({
-        id: "drinking-water-points",
-        type: "symbol",
-        source: "drinking-water",
+        source: "amenities",
         filter: ["!", ["has", "point_count"]],
         layout: {
-          "icon-image": "droplet-icon",
-          "icon-size": 0.5, // Scale down the 64px icon
+          "icon-image": ICON_IMAGE,
           "icon-allow-overlap": true,
+          // Water is drawn last, because the toilet icon would cover it
+          "symbol-sort-key": ["match", ["get", "amenity"], "toilets", 0, 1],
         },
       });
 
-      // Add toilet cluster circles layer
-      map.addLayer({
-        id: "toilet-clusters",
-        type: "circle",
-        source: "toilets",
-        filter: ["has", "point_count"],
-        paint: {
-          "circle-color": [
-            "step",
-            ["get", "point_count"],
-            "#6b7280", // Gray-500
-            10,
-            "#4b5563", // Gray-600
-            30,
-            "#374151", // Gray-700
+      map.on("click", (e) => {
+        const { x, y } = e.point;
+        const features = map.queryRenderedFeatures(
+          [
+            [x - TAP_TOLERANCE, y - TAP_TOLERANCE],
+            [x + TAP_TOLERANCE, y + TAP_TOLERANCE],
           ],
-          "circle-radius": ["step", ["get", "point_count"], 15, 8, 16, 22, 22],
-        },
-      });
+          { layers: ["clusters", "amenity-points"] },
+        ) as any[];
+        const distance = (feature: any) =>
+          map.project(feature.geometry.coordinates).dist(e.point);
+        features.sort((a, b) => distance(a) - distance(b));
 
-      // Add toilet cluster count labels
-      map.addLayer({
-        id: "toilet-cluster-count",
-        type: "symbol",
-        source: "toilets",
-        filter: ["has", "point_count"],
-        layout: {
-          "text-field":
-            locale === "ja"
-              ? [
-                  "case",
-                  [">=", ["get", "point_count"], 10000],
-                  [
-                    "concat",
-                    [
-                      "to-string",
-                      ["round", ["/", ["get", "point_count"], 10000]],
-                    ],
-                    "万",
-                  ],
-                  ["to-string", ["get", "point_count"]],
-                ]
-              : "{point_count_abbreviated}",
-          "text-font": ["Open Sans Semibold", "Arial Unicode MS Bold"],
-          "text-size": 12,
-        },
-        paint: {
-          "text-color": "#ffffff",
-        },
-      });
-
-      // Add toilet points layer (only unclustered points) with icon
-      map.addLayer({
-        id: "toilet-points",
-        type: "symbol",
-        source: "toilets",
-        filter: ["!", ["has", "point_count"]],
-        layout: {
-          "icon-image": "toilet-icon",
-          "icon-size": 0.5, // Scale down the 64px icon
-          "icon-allow-overlap": true,
-        },
-      });
-
-      // Add user location dot layer with pulsing animation
-      map.addLayer({
-        id: "user-location-dot",
-        type: "circle",
-        source: "user-location",
-        paint: {
-          "circle-color": "#ef4444", // Red color to distinguish from blue water and gray toilet icons
-          "circle-radius": 8,
-          "circle-stroke-width": 2,
-          "circle-stroke-color": "#ffffff",
-          "circle-stroke-opacity": 0.8,
-        },
-        layout: {
-          visibility: "none", // Initially hidden
-        },
-      });
-
-      // Add click handler for drinking water points
-      map.on("click", "drinking-water-points", (e) => {
-        if (e.features && e.features[0]) {
-          const feature = e.features[0] as any;
-          const coordinates = feature.geometry.coordinates.slice();
-          const properties = feature.properties;
-
-          // Close existing popup
-          if (popupRef.current) {
-            popupRef.current.remove();
-          }
-
-          // Create popup content
-          const popupContent = createPopupContent(properties, coordinates);
-
-          // Create and show popup with mobile-friendly options
-          const popup = new maplibregl.Popup({
-            offset: 15,
-            className: "custom-popup",
-            closeButton: true,
-            closeOnClick: false,
-            maxWidth: "300px",
-          })
-            .setLngLat(coordinates)
-            .setHTML(popupContent)
-            .addTo(map);
-
-          popupRef.current = popup;
+        if (features.length === 0) {
+          setSelected(null);
+          setIsNearestOpen(false);
+          return;
         }
-      });
-
-      // Add click handler for clusters
-      map.on("click", "clusters", async (e) => {
-        const features = map.queryRenderedFeatures(e.point, {
-          layers: ["clusters"],
-        });
-
-        if (features.length > 0) {
-          const clusterId = features[0].properties?.cluster_id;
-          const source = map.getSource(
-            "drinking-water",
-          ) as maplibregl.GeoJSONSource;
-
-          try {
-            // Get the cluster expansion zoom level
-            const expansionZoom =
-              await source.getClusterExpansionZoom(clusterId);
-
-            map.easeTo({
-              center: (features[0].geometry as any).coordinates,
-              zoom: expansionZoom + 1,
-            });
-          } catch (error) {
-            console.error("Error getting cluster expansion zoom:", error);
-          }
+        if (features[0].properties.cluster) {
+          setSelected(null);
+          zoomToCluster(features[0]);
+          return;
         }
+
+        // Water is often right next to a toilet, so show the nearest of each
+        setSelected(
+          features
+            .filter(
+              ({ properties }, i) =>
+                !properties.cluster &&
+                features.findIndex(
+                  (other) => other.properties.amenity === properties.amenity,
+                ) === i,
+            )
+            .map(({ geometry, properties }) => ({
+              type: "Feature",
+              geometry,
+              properties,
+            })),
+        );
       });
 
-      // Change cursor on hover for clusters
-      map.on("mouseenter", "clusters", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-
-      map.on("mouseleave", "clusters", () => {
-        map.getCanvas().style.cursor = "";
-      });
+      const zoomToCluster = async (cluster: any) => {
+        const source = map.getSource("amenities") as maplibregl.GeoJSONSource;
+        try {
+          const expansionZoom = await source.getClusterExpansionZoom(
+            cluster.properties.cluster_id,
+          );
+          userLocation.stopFollowing();
+          map.easeTo({
+            center: cluster.geometry.coordinates,
+            zoom: expansionZoom + 1,
+          });
+        } catch (error) {
+          console.error("Error getting cluster expansion zoom:", error);
+        }
+      };
 
       // Change cursor on hover
-      map.on("mouseenter", "drinking-water-points", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-
-      map.on("mouseleave", "drinking-water-points", () => {
-        map.getCanvas().style.cursor = "";
-      });
-
-      // Add click handler for toilet points
-      map.on("click", "toilet-points", (e) => {
-        if (e.features && e.features[0]) {
-          const feature = e.features[0] as any;
-          const coordinates = feature.geometry.coordinates.slice();
-          const properties = feature.properties;
-
-          // Close existing popup
-          if (popupRef.current) {
-            popupRef.current.remove();
-          }
-
-          // Create popup content
-          const popupContent = createPopupContent(properties, coordinates);
-
-          // Create and show popup with mobile-friendly options
-          const popup = new maplibregl.Popup({
-            offset: 15,
-            className: "custom-popup",
-            closeButton: true,
-            closeOnClick: false,
-            maxWidth: "300px",
-          })
-            .setLngLat(coordinates)
-            .setHTML(popupContent)
-            .addTo(map);
-
-          popupRef.current = popup;
-        }
-      });
-
-      // Add click handler for toilet clusters
-      map.on("click", "toilet-clusters", async (e) => {
-        const features = map.queryRenderedFeatures(e.point, {
-          layers: ["toilet-clusters"],
+      for (const layer of ["clusters", "amenity-points"]) {
+        map.on("mouseenter", layer, () => {
+          map.getCanvas().style.cursor = "pointer";
         });
+        map.on("mouseleave", layer, () => {
+          map.getCanvas().style.cursor = "";
+        });
+      }
 
-        if (features.length > 0) {
-          const clusterId = features[0].properties?.cluster_id;
-          const source = map.getSource("toilets") as maplibregl.GeoJSONSource;
-
-          try {
-            // Get the cluster expansion zoom level
-            const expansionZoom =
-              await source.getClusterExpansionZoom(clusterId);
-
-            map.easeTo({
-              center: (features[0].geometry as any).coordinates,
-              zoom: expansionZoom + 1,
-            });
-          } catch (error) {
-            console.error(
-              "Error getting toilet cluster expansion zoom:",
-              error,
-            );
-          }
-        }
-      });
-
-      // Change cursor on hover for toilet clusters
-      map.on("mouseenter", "toilet-clusters", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-
-      map.on("mouseleave", "toilet-clusters", () => {
-        map.getCanvas().style.cursor = "";
-      });
-
-      // Change cursor on hover for toilet points
-      map.on("mouseenter", "toilet-points", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-
-      map.on("mouseleave", "toilet-points", () => {
-        map.getCanvas().style.cursor = "";
-      });
+      // Only opens by itself on small screens, where it covers the map
+      setTimeout(() => {
+        mapContainer.current
+          ?.querySelector<HTMLElement>(
+            ".maplibregl-compact-show .maplibregl-ctrl-attrib-button",
+          )
+          ?.click();
+      }, ATTRIBUTION_DURATION);
 
       // Load data for current viewport
       loadDataForViewport();
@@ -680,27 +370,21 @@ export function Map({
 
       newPrefectures.forEach((prefecture) => loading.add(prefecture));
       const results = await Promise.all(
-        newPrefectures.map(AMENITY_LOADERS[amenity]),
+        newPrefectures.map((prefecture) =>
+          loadAmenityPoints(amenity, prefecture),
+        ),
       );
       newPrefectures.forEach((prefecture) => loading.delete(prefecture));
 
       // The source doesn't exist until the map style has loaded. The map's load
       // event calls this again, and gets the data from the loader's cache.
-      const source = mapRef.current?.getSource(amenity) as
-        | maplibregl.GeoJSONSource
-        | undefined;
-      if (!source) return;
+      if (!mapRef.current?.getSource("amenities")) return;
 
       // Failed prefectures are left out so that the next map move retries them
-      results.forEach((data, i) => {
-        if (data) loaded[newPrefectures[i]] = data.features;
+      results.forEach((points, i) => {
+        if (points) loaded[newPrefectures[i]] = points;
       });
-      if (results.some((data) => data !== null)) {
-        source.setData({
-          type: "FeatureCollection",
-          features: mergePoints(Object.values(loaded)),
-        });
-      }
+      if (results.some((points) => points !== null)) showLoadedPoints();
     };
 
     const loadDataForViewport = async () => {
@@ -709,32 +393,26 @@ export function Map({
       const visiblePrefectures = getPrefecturesInViewport(
         mapRef.current.getBounds(),
       );
-      const amenities = Object.keys(AMENITY_LOADERS) as AmenitySource[];
       await Promise.all(
-        amenities
-          .filter((amenity) => visibleAmenities.current[amenity])
-          .map((amenity) => loadAmenity(amenity, visiblePrefectures)),
+        AMENITIES.filter((amenity) => visibleAmenities.current[amenity]).map(
+          (amenity) => loadAmenity(amenity, visiblePrefectures),
+        ),
       );
     };
 
     // Store the function in ref for access from other useEffects
     loadDataForViewportRef.current = loadDataForViewport;
 
+    if (startAtUser) userLocation.startIfAllowed();
+
     // Cleanup on unmount
     return () => {
       if (loadDataTimeoutRef.current) {
         clearTimeout(loadDataTimeoutRef.current);
       }
-      if (popupRef.current) {
-        popupRef.current.remove();
-      }
-      // Stop user location animation
-      stopUserLocationAnimation();
-      // Clean up global function
-      delete (window as any).openInMaps;
       // Clean up styles
-      if (popupStyleElement.parentNode) {
-        popupStyleElement.parentNode.removeChild(popupStyleElement);
+      if (styleElement.parentNode) {
+        styleElement.parentNode.removeChild(styleElement);
       }
       map.remove();
       mapRef.current = null;
@@ -744,138 +422,114 @@ export function Map({
   // Update map center and zoom when props change
   useEffect(() => {
     if (mapRef.current) {
+      userLocation.stopFollowing();
       mapRef.current.setCenter([center[1], center[0]]);
       mapRef.current.setZoom(zoom);
     }
   }, [center, zoom]);
 
-  // Update layer visibility when props change
+  // Update the points when props change
   useEffect(() => {
-    if (mapRef.current) {
-      const map = mapRef.current;
-
-      // Drinking water layers
-      const waterLayers = [
-        "clusters",
-        "cluster-count",
-        "drinking-water-points",
-      ];
-      waterLayers.forEach((layerId) => {
-        if (map.getLayer(layerId)) {
-          map.setLayoutProperty(
-            layerId,
-            "visibility",
-            showDrinkingWater ? "visible" : "none",
-          );
-        }
-      });
-
-      // Toilet layers
-      const toiletLayers = [
-        "toilet-clusters",
-        "toilet-cluster-count",
-        "toilet-points",
-      ];
-      toiletLayers.forEach((layerId) => {
-        if (map.getLayer(layerId)) {
-          map.setLayoutProperty(
-            layerId,
-            "visibility",
-            showToilets ? "visible" : "none",
-          );
-        }
-      });
-
-      // Load what a re-enabled layer missed while it was hidden
-      loadDataForViewportRef.current?.();
-    }
+    showLoadedPoints();
+    // Deselect places that are now hidden
+    setSelected((places) => {
+      const visible = places?.filter(({ properties }) =>
+        properties.amenity === "toilets" ? showToilets : showDrinkingWater,
+      );
+      if (!places || visible?.length === places.length) return places;
+      return visible?.length ? visible : null;
+    });
+    // Load what a re-enabled amenity missed while it was hidden
+    loadDataForViewportRef.current?.();
   }, [showDrinkingWater, showToilets]);
 
-  // Create popup content from properties
-  const createPopupContent = (
-    properties: any,
-    coordinates: [number, number],
-  ): string => {
-    const currentTranslations = translations[locale];
-    const isToilet = properties.amenity === "toilets";
+  // The part of the map that the sheet doesn't cover, as distances from its edges
+  const getFreeArea = () => {
+    const view = mapContainer.current!.getBoundingClientRect();
+    const { top, side } = VIEW_MARGIN;
+    const area = { top, bottom: side, left: side, right: side };
+    if (view.width >= WIDE_SCREEN) area.right += CARD_WIDTH;
+    const sheet = sheetRef.current?.getBoundingClientRect();
+    if (sheet) {
+      // At the bottom on phones, and in the corner on wider screens
+      if (sheet.width === view.width) area.bottom += view.bottom - sheet.top;
+      else area.left += sheet.right - view.left;
+    }
+    return area;
+  };
 
-    const defaultName = isToilet
-      ? currentTranslations.toilet
-      : currentTranslations.drinkingWater;
+  // Mark the selected place, and move the map if the sheet covers it
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !selected) return;
 
-    const name =
-      properties["name:en"] ||
-      properties["name:ja"] ||
-      properties.name ||
-      defaultName;
-
-    // Format coordinates to 4 decimal places, removing trailing zeros
-    const formatCoord = (coord: number): string => {
-      return coord.toFixed(4).replace(/\.?0+$/, "");
+    const { coordinates } = selected[0].geometry;
+    const element = document.createElement("div");
+    element.className = "selected-place";
+    const icon =
+      selected[0].properties.amenity === "toilets" ? "toilet" : "droplet";
+    // The place's own icon may be in a cluster
+    const updateIcon = () => {
+      const isClustered = map.getZoom() < CLUSTER_MAX_ZOOM + 1;
+      element.style.backgroundImage = isClustered ? `url(/${icon}.png)` : "";
     };
+    updateIcon();
+    map.on("zoom", updateIcon);
+    const marker = new maplibregl.Marker({ element })
+      .setLngLat(coordinates)
+      .addTo(map);
 
-    const [lng, lat] = coordinates;
-    const formattedLocation = `${formatCoord(lat)}, ${formatCoord(lng)}`;
-
-    // Choose appropriate button color based on amenity type
-    const buttonColor = isToilet ? "#4b5563" : "#3b82f6"; // Gray-600 for toilet, blue for water
-    const buttonHoverColor = isToilet ? "#374151" : "#2563eb"; // Gray-700 on hover for toilet
-
-    let content = `<div class="popup-content">`;
-    content += `<h3 style="margin: 0 0 12px 0; font-size: 18px; font-weight: 600; color: #1f2937;">${name}</h3>`;
-    content += `<div style="margin-bottom: 12px; color: #6b7280; font-size: 14px;">`;
-    content += `<strong style="color: #374151;">${currentTranslations.location}:</strong> ${formattedLocation}`;
-    content += `<br><button 
-      onclick="openInMaps(${lat}, ${lng})" 
-      style="
-        margin-top: 8px; 
-        padding: 8px 12px; 
-        background: ${buttonColor}; 
-        color: white; 
-        border: none; 
-        border-radius: 6px; 
-        cursor: pointer; 
-        font-size: 14px; 
-        font-weight: 500;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.2s ease;
-        min-height: 36px;
-        touch-action: manipulation;
-      "
-      onmouseover="this.style.background='${buttonHoverColor}'; this.style.transform='translateY(-1px)'" 
-      onmouseout="this.style.background='${buttonColor}'; this.style.transform='translateY(0)'">
-      📍 ${currentTranslations.openInMaps}
-    </button>`;
-    content += `</div>`;
-
-    const fieldLabels = currentTranslations.fieldLabels;
-
-    // Choose appropriate properties to show based on amenity type
-    const propertiesToShow = isToilet
-      ? TOILET_PROPERTIES_TO_SHOW
-      : WATER_PROPERTIES_TO_SHOW;
-
-    for (const property of propertiesToShow) {
-      const value = properties[property];
-      if (value && value !== "unknown") {
-        const label = (fieldLabels as any)[property] || property;
-        content += `<div style="
-          margin-bottom: 8px; 
-          padding: 4px 0;
-          border-bottom: 1px solid #f3f4f6;
-          font-size: 14px;
-          line-height: 1.4;
-        ">
-          <strong style="color: #374151; display: inline-block; min-width: 80px;">${label}:</strong> 
-          <span style="color: #6b7280;">${value}</span>
-        </div>`;
-      }
+    const { x, y } = map.project(coordinates);
+    const area = getFreeArea();
+    const { clientWidth, clientHeight } = map.getContainer();
+    const clamp = (value: number, min: number, max: number) =>
+      Math.max(min, Math.min(max, value));
+    const offset: [number, number] = [
+      x - clamp(x, area.left, clientWidth - area.right),
+      y - clamp(y, area.top, clientHeight - area.bottom),
+    ];
+    if (offset[0] !== 0 || offset[1] !== 0) {
+      userLocation.stopFollowing();
+      map.panBy(offset, { duration: 300 });
     }
 
-    content += `</div>`;
-    return content;
+    return () => {
+      map.off("zoom", updateIcon);
+      marker.remove();
+    };
+  }, [selected]);
+
+  // Show the user and the nearest places when they are found, but don't move
+  // the map again when they change
+  const hasNearest = nearest !== null;
+  useEffect(() => {
+    const map = mapRef.current;
+    const { position } = userLocation;
+    if (!map || !nearest || !position) return;
+
+    const bounds = new maplibregl.LngLatBounds(position, position);
+    for (const places of Object.values(nearest.places)) {
+      if (places.length > 0) bounds.extend(places[0].geometry.coordinates);
+    }
+    userLocation.stopFollowing();
+    map.fitBounds(bounds, { padding: getFreeArea(), maxZoom: 17 });
+  }, [hasNearest]);
+
+  // Nearest needs the user's location
+  useEffect(() => {
+    if (userLocation.status === "off") setIsNearestOpen(false);
+  }, [userLocation.status]);
+
+  const handleFindNearest = () => {
+    setSelected(null);
+    setIsNearestOpen(true);
+    userLocation.locate();
+  };
+
+  const handleCloseSheet = () => {
+    // Closing a place goes back to the nearest places, if it came from there
+    if (selected) setSelected(null);
+    else setIsNearestOpen(false);
   };
 
   const handleZoomIn = () => {
@@ -890,199 +544,164 @@ export function Map({
     }
   };
 
-  const animateUserLocationDot = () => {
-    if (!mapRef.current) return;
-
-    const map = mapRef.current;
-    let startTime: number;
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-
-      // Create pulsing effect with sine wave
-      const phase = (elapsed / 2000) * 2 * Math.PI; // 2 second cycle (slower)
-      const pulseRadius = 7 + 0.5 * Math.sin(phase); // Pulse between 7 and 8.5px radius (more subtle)
-      const pulseOpacity = 0.9 + 0.1 * Math.sin(phase); // Pulse opacity between 0.8 and 1 (more subtle)
-
-      try {
-        // Only update if the layer exists and is visible
-        if (
-          map.getLayer("user-location-dot") &&
-          map.getLayoutProperty("user-location-dot", "visibility") === "visible"
-        ) {
-          map.setPaintProperty(
-            "user-location-dot",
-            "circle-radius",
-            pulseRadius,
-          );
-          map.setPaintProperty(
-            "user-location-dot",
-            "circle-opacity",
-            pulseOpacity,
-          );
-
-          userLocationAnimationRef.current = requestAnimationFrame(animate);
-        }
-      } catch (error) {
-        // Layer might not be ready yet, stop animation
-        console.warn("User location animation error:", error);
-      }
-    };
-
-    userLocationAnimationRef.current = requestAnimationFrame(animate);
+  const handleResetNorth = () => {
+    mapRef.current?.easeTo({ bearing: 0, pitch: 0 });
   };
 
-  const stopUserLocationAnimation = () => {
-    if (userLocationAnimationRef.current) {
-      cancelAnimationFrame(userLocationAnimationRef.current);
-      userLocationAnimationRef.current = null;
-    }
-  };
-
-  const handleMyLocation = () => {
-    if (!navigator.geolocation) {
-      alert(t.geolocationNotSupported);
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        if (mapRef.current) {
-          // Fly to user location
-          mapRef.current.flyTo({
-            center: [longitude, latitude],
-            zoom: 16,
-          });
-
-          // Add user location dot to the map
-          const userLocationSource = mapRef.current.getSource(
-            "user-location",
-          ) as maplibregl.GeoJSONSource;
-          if (userLocationSource) {
-            userLocationSource.setData({
-              type: "FeatureCollection",
-              features: [
-                {
-                  type: "Feature",
-                  geometry: {
-                    type: "Point",
-                    coordinates: [longitude, latitude],
-                  },
-                  properties: {},
-                },
-              ],
-            });
-
-            // Show the user location dot layer
-            mapRef.current.setLayoutProperty(
-              "user-location-dot",
-              "visibility",
-              "visible",
-            );
-
-            // Start pulsing animation
-            stopUserLocationAnimation(); // Stop any existing animation
-            animateUserLocationDot();
-          }
-
-          // Update URL immediately for location button usage
-          updateURLWithLocationDebounced(latitude, longitude, 16, 100);
-        }
-      },
-      (error) => {
-        console.error("Error getting location:", error);
-        alert(t.locationError);
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 60000,
-      },
-    );
-  };
+  const isTracking =
+    userLocation.status === "following" || userLocation.status === "locating";
+  const locationLabel = !isTracking
+    ? t.myLocation
+    : userLocation.needsCompassTap
+      ? t.showDirection
+      : t.stopTracking;
 
   return (
     <div className="w-full h-full relative">
       <div ref={mapContainer} className="w-full h-full" />
 
-      {/* Map Controls */}
-      <div className="absolute bottom-20 right-4 sm:top-4 sm:left-4 sm:bottom-auto sm:right-auto flex flex-col gap-2 z-10">
-        <div className="bg-white rounded-md shadow-md border border-gray-200 overflow-hidden">
-          <button
-            onClick={handleZoomIn}
-            aria-label={t.zoomIn}
-            className="w-10 h-10 flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-200 cursor-pointer"
-            title={t.zoomIn}
+      {/* On phones, the controls are stacked on top of the sheet */}
+      <div className="absolute inset-x-0 bottom-0 flex flex-col pointer-events-none sm:contents">
+        {/* Map Controls */}
+        <div
+          className={`self-end mr-4 ${isSheetOpen ? "mb-3" : "mb-20"} sm:m-0 sm:absolute sm:top-4 sm:left-4 flex flex-col gap-2 z-10 pointer-events-auto`}
+        >
+          {(orientation.bearing !== 0 || orientation.pitch !== 0) && (
+            <button
+              aria-label={t.resetNorth}
+              onClick={handleResetNorth}
+              className="w-11 h-11 bg-white rounded-md shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200 cursor-pointer"
+              title={t.resetNorth}
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                style={{ transform: `rotate(${-orientation.bearing}deg)` }}
+              >
+                <path d="M12 2 L16 12 H8 Z" fill="#ef4444" />
+                <path d="M12 22 L8 12 H16 Z" fill="#9ca3af" />
+              </svg>
+            </button>
+          )}
+          <div
+            className={`bg-white rounded-md shadow-md border border-gray-200 overflow-hidden ${isSheetOpen ? "max-sm:hidden" : ""}`}
           >
-            +
-          </button>
+            <button
+              onClick={handleZoomIn}
+              aria-label={t.zoomIn}
+              className="w-11 h-11 flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-200 cursor-pointer"
+              title={t.zoomIn}
+            >
+              +
+            </button>
+            <button
+              aria-label={t.zoomOut}
+              onClick={handleZoomOut}
+              className="w-11 h-11 flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+              title={t.zoomOut}
+            >
+              −
+            </button>
+          </div>
           <button
-            aria-label={t.zoomOut}
-            onClick={handleZoomOut}
-            className="w-10 h-10 flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
-            title={t.zoomOut}
+            aria-label={locationLabel}
+            onClick={userLocation.toggle}
+            className={`w-11 h-11 rounded-md shadow-md flex items-center justify-center transition-colors border cursor-pointer ${LOCATION_BUTTON_STYLES[userLocation.status]}`}
+            title={locationLabel}
           >
-            −
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+              <circle
+                cx="12"
+                cy="12"
+                r="8"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+              />
+              <line
+                x1="12"
+                y1="2"
+                x2="12"
+                y2="6"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <line
+                x1="12"
+                y1="18"
+                x2="12"
+                y2="22"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <line
+                x1="22"
+                y1="12"
+                x2="18"
+                y2="12"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <line
+                x1="6"
+                y1="12"
+                x2="2"
+                y2="12"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+            </svg>
           </button>
         </div>
-        <button
-          aria-label={t.myLocation}
-          onClick={handleMyLocation}
-          className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-gray-700 hover:bg-gray-50 transition-colors border border-gray-200 cursor-pointer"
-          title={t.myLocation}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+        {!isSheetOpen && (showDrinkingWater || showToilets) && (
+          <button
+            onClick={handleFindNearest}
+            className="absolute left-4 bottom-20 sm:left-18 sm:bottom-6 h-12 px-5 flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-lg cursor-pointer z-10 pointer-events-auto"
           >
-            <circle cx="12" cy="12" r="2" fill="currentColor" />
-            <circle
-              cx="12"
-              cy="12"
-              r="8"
-              stroke="currentColor"
-              strokeWidth="2"
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
               fill="none"
-            />
-            <line
-              x1="12"
-              y1="2"
-              x2="12"
-              y2="6"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <line
-              x1="12"
-              y1="18"
-              x2="12"
-              y2="22"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <line
-              x1="22"
-              y1="12"
-              x2="18"
-              y2="12"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <line
-              x1="6"
-              y1="12"
-              x2="2"
-              y2="12"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-          </svg>
-        </button>
+              aria-hidden="true"
+            >
+              <circle
+                cx="11"
+                cy="11"
+                r="7"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+              <path
+                d="M16 16l5 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+            {t.findNearest}
+          </button>
+        )}
+        {isSheetOpen && (
+          <PlaceSheet
+            locale={locale}
+            sheetRef={sheetRef}
+            selected={selected}
+            isNearestOpen={isNearestOpen}
+            nearest={nearest}
+            position={userLocation.position}
+            onSelect={(place) => setSelected([place])}
+            onClose={handleCloseSheet}
+          />
+        )}
       </div>
     </div>
   );

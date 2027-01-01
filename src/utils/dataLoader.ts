@@ -248,6 +248,35 @@ export async function loadToiletData(
   }
 }
 
+export type AmenitySource = "drinking-water" | "toilets";
+
+const AMENITY_LOADERS: Record<
+  AmenitySource,
+  (prefecture: string) => Promise<{ features: AmenityPoint[] } | null>
+> = {
+  "drinking-water": loadPrefectureData,
+  toilets: loadToiletData,
+};
+
+const pendingRequests = new Map<string, Promise<AmenityPoint[] | null>>();
+
+// Load an amenity's points in a prefecture, or null if that fails. Calls for a
+// file that is already loading share the request.
+export function loadAmenityPoints(
+  amenity: AmenitySource,
+  prefecture: string,
+): Promise<AmenityPoint[] | null> {
+  const key = `${prefecture}-${amenity}`;
+  let request = pendingRequests.get(key);
+  if (!request) {
+    request = AMENITY_LOADERS[amenity](prefecture)
+      .then((data) => data?.features ?? null)
+      .finally(() => pendingRequests.delete(key));
+    pendingRequests.set(key, request);
+  }
+  return request;
+}
+
 // Combine points from several prefectures. Points on a prefecture border are in
 // more than one file, and are matched by id.
 export function mergePoints(pointLists: AmenityPoint[][]): AmenityPoint[] {
