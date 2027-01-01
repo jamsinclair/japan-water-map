@@ -13,7 +13,8 @@
       "properties": {
         "id": 294594195,
         "amenity": "drinking_water",
-        "name": "飲泉場"
+        "name": "飲泉場",
+        "name:en": "Spring water"
       }
     },
     {
@@ -510,6 +511,50 @@
         "id": 13276982737,
         "amenity": "drinking_water",
         "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.599826,
+          35.3378985
+        ]
+      },
+      "properties": {
+        "id": 13814330467,
+        "amenity": "drinking_water",
+        "leisure": "park",
+        "name": "割田高架下公園"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6192798,
+          35.4038271
+        ]
+      },
+      "properties": {
+        "id": 14359367357,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.6751073,
+          35.2432207
+        ]
+      },
+      "properties": {
+        "id": 14359394759,
+        "amenity": "drinking_water"
       }
     }
   ]

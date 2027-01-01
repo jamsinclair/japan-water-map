@@ -570,7 +570,11 @@
       "properties": {
         "id": 5922081555,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-08-16",
+        "check_date:wheelchair": "2026-08-16",
+        "fee": "no",
+        "wheelchair": "limited"
       }
     },
     {
@@ -1062,7 +1066,8 @@
       "properties": {
         "id": 8973081108,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "fee": "no"
       }
     },
     {
@@ -1582,7 +1587,11 @@
       "properties": {
         "id": 13269389026,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "amenity": "toilets",
+        "building": "toilets",
+        "opening_hours": "Apr-Oct 24/7; Nov-Mar off",
+        "wheelchair": "no"
       }
     },
     {
@@ -1664,7 +1673,9 @@
         "id": 13300735518,
         "element_type": "node",
         "access": "yes",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2189,8 +2200,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.857433,
-          38.9161978
+          139.8574023,
+          38.9161603
         ]
       },
       "properties": {
@@ -2223,8 +2234,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8478087,
-          38.9285472
+          139.8478376,
+          38.9285349
         ]
       },
       "properties": {
@@ -2248,7 +2259,7 @@
         "id": 13393044612,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2264,7 +2275,7 @@
         "id": 13393044617,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2280,7 +2291,7 @@
         "id": 13393044622,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2296,7 +2307,7 @@
         "id": 13393044627,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2312,7 +2323,7 @@
         "id": 13393044632,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2328,7 +2339,7 @@
         "id": 13393044633,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2344,7 +2355,7 @@
         "id": 13393044641,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct​"
       }
     },
     {
@@ -2360,7 +2371,7 @@
         "id": 13393044649,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2376,7 +2387,7 @@
         "id": 13393044657,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2384,15 +2395,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8449209,
-          38.9296077
+          139.8449028,
+          38.9290384
         ]
       },
       "properties": {
         "id": 13393044662,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2408,7 +2419,7 @@
         "id": 13393044663,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2424,7 +2435,7 @@
         "id": 13393044668,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2440,7 +2451,7 @@
         "id": 13393044673,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2456,7 +2467,7 @@
         "id": 13393044674,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2472,7 +2483,7 @@
         "id": 13393044675,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​",
+        "opening_hours": "Apr-Oct",
         "wheelchair": "yes"
       }
     },
@@ -2489,7 +2500,7 @@
         "id": 13393044676,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "opening_hours=Apr-Oct​"
+        "opening_hours": "Apr-Oct"
       }
     },
     {
@@ -2787,8 +2798,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8499715,
-          38.9161737
+          139.8499671,
+          38.9161652
         ]
       },
       "properties": {
@@ -2804,8 +2815,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8485947,
-          38.9160195
+          139.8485343,
+          38.9160127
         ]
       },
       "properties": {
@@ -2838,8 +2849,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.84627,
-          38.9095882
+          139.8462239,
+          38.9095711
         ]
       },
       "properties": {
@@ -3047,6 +3058,56 @@
         "id": 13428112167,
         "element_type": "node",
         "access": "yes",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8461922,
+          38.9216529
+        ]
+      },
+      "properties": {
+        "id": 14099804064,
+        "element_type": "node",
+        "amenity": "toilets",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.5323747,
+          38.5659363
+        ]
+      },
+      "properties": {
+        "id": 14330510802,
+        "element_type": "node",
+        "amenity": "toilets",
+        "check_date": "2026-10-29",
+        "check_date:opening_hours": "2026-10-29",
+        "level": "0",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8547869,
+          38.9321733
+        ]
+      },
+      "properties": {
+        "id": 14517778379,
+        "element_type": "node",
         "amenity": "toilets"
       }
     },
@@ -3941,7 +4002,10 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes",
-        "description": "高見台１丁目公園　トイレ"
+        "description": "高見台１丁目公園　トイレ",
+        "opening_hours": "Apr-Oct 24/7; Nov-Mar off",
+        "unisex": "yes",
+        "wheelchair": "no"
       }
     },
     {
@@ -4186,6 +4250,27 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          140.31604453999998,
+          38.2119796
+        ]
+      },
+      "properties": {
+        "id": 1001598108,
+        "element_type": "way",
+        "access": "yes",
+        "amenity": "toilets",
+        "building": "yes",
+        "description": "冬季利用不可。",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           140.2754528111111,
           38.157139344444445
         ]
@@ -4294,6 +4379,27 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.30062322,
+          38.76854584
+        ]
+      },
+      "properties": {
+        "id": 1232100730,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "changing_table": "yes",
+        "name": "横町公衆トイレ",
+        "operator": "新庄市",
+        "toilets:handwashing": "yes",
+        "wheelchair": "yes"
       }
     },
     {
@@ -4534,6 +4640,40 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.50935436,
+          38.40787576
+        ]
+      },
+      "properties": {
+        "id": 1554263068,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.32551406666667,
+          38.68051258333333
+        ]
+      },
+      "properties": {
+        "id": 1557265438,
+        "element_type": "way",
+        "access": "冬季利用不可",
+        "amenity": "toilets",
+        "building": "yes",
+        "wheelchair": "yes"
       }
     }
   ]

@@ -901,8 +901,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.3755307,
-          33.5257967
+          131.3750582,
+          33.5253003
         ]
       },
       "properties": {
@@ -910,6 +910,7 @@
         "element_type": "node",
         "amenity": "toilets",
         "fee": "no",
+        "man_made": "flagpole",
         "wheelchair": "yes"
       }
     },
@@ -1420,7 +1421,11 @@
       "properties": {
         "id": 4944976551,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "check_date": "2026-10-14",
+        "check_date:wheelchair": "2026-10-14",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -1572,8 +1577,10 @@
       "properties": {
         "id": 5805703154,
         "element_type": "node",
+        "access": "customers",
         "amenity": "toilets",
-        "fee": "no"
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2246,7 +2253,10 @@
       "properties": {
         "id": 10188649430,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2424,7 +2434,9 @@
         "id": 11736141069,
         "element_type": "node",
         "amenity": "toilets",
-        "opening_hours": "24/7"
+        "fee": "no",
+        "opening_hours": "24/7",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2516,7 +2528,9 @@
       "properties": {
         "id": 12008850298,
         "element_type": "node",
-        "amenity": "toilets"
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2991,6 +3005,107 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          131.5487133,
+          33.2560234
+        ]
+      },
+      "properties": {
+        "id": 14121624766,
+        "element_type": "node",
+        "amenity": "toilets",
+        "name": "Public Toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9357942,
+          33.3266274
+        ]
+      },
+      "properties": {
+        "id": 14361161993,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "fee": "no",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5895752,
+          33.2375327
+        ]
+      },
+      "properties": {
+        "id": 14514033941,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5925011,
+          33.2273063
+        ]
+      },
+      "properties": {
+        "id": 14520108300,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "fee": "no",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5922904,
+          33.2337541
+        ]
+      },
+      "properties": {
+        "id": 14536388491,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.5927267,
+          33.2325517
+        ]
+      },
+      "properties": {
+        "id": 14536388492,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           131.69389582,
           33.1113186
         ]
@@ -3203,6 +3318,7 @@
         "access": "yes",
         "amenity": "toilets",
         "building": "yes",
+        "check_date": "2026-11-21",
         "fee": "no",
         "female": "yes",
         "gender_segregated": "yes",
@@ -3328,21 +3444,17 @@
       "properties": {
         "id": 413991518,
         "element_type": "way",
+        "addr:block_number": "10",
         "addr:city": "別府市",
         "addr:country": "JP",
-        "addr:full": "大分県別府市浜町10 公衆トイレ（仲良公園）",
-        "addr:housenumber": "10",
+        "addr:housename": "仲良公園",
+        "addr:neighbourhood": "浜町",
         "addr:postcode": "874-0945",
-        "addr:prefecture": "大分県",
-        "addr:street": "浜町",
+        "addr:province": "大分県",
         "amenity": "toilets",
         "building": "yes",
         "building:colour": "#6e7683",
         "building:levels": "1.5",
-        "name": "公衆トイレ（仲良公園）",
-        "name:en": "Public Toilet (Nakayoshi Park)",
-        "name:ja": "公衆トイレ（仲良公園）",
-        "name:ja-Latn": "Kōshū Toire (Nakayoshi Kōen)",
         "roof:colour": "#b8b2b5",
         "toilets:female": "yes",
         "toilets:male": "yes",
@@ -3418,13 +3530,14 @@
       "properties": {
         "id": 421793503,
         "element_type": "way",
+        "addr:block_number": "9",
         "addr:city": "別府市",
         "addr:country": "JP",
         "addr:full": "大分県別府市楠町9-1",
-        "addr:housenumber": "9-1",
+        "addr:housenumber": "1",
+        "addr:neighbourhood": "楠町",
         "addr:postcode": "874-0943",
-        "addr:prefecture": "大分県",
-        "addr:street": "楠町",
+        "addr:province": "大分県",
         "amenity": "toilets",
         "building": "yes",
         "building:colour": "#e4dccc",
@@ -3806,8 +3919,12 @@
       "properties": {
         "id": 505490265,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "changing_table": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -6419,6 +6536,7 @@
       "properties": {
         "id": 1079360729,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
         "building": "yes",
         "fee": "no",
@@ -6633,15 +6751,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.59138435999998,
-          33.231917380000006
+          131.59140073999998,
+          33.23192938
         ]
       },
       "properties": {
         "id": 1157622668,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no"
       }
     },
     {
@@ -6665,15 +6785,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          131.59261462,
-          33.23467196
+          131.59262386,
+          33.2346918
         ]
       },
       "properties": {
         "id": 1157622674,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -6831,14 +6954,13 @@
       "properties": {
         "id": 1388387885,
         "element_type": "way",
+        "addr:block_number": "5",
         "addr:city": "別府市",
         "addr:country": "JP",
-        "addr:full": "大分県別府市元町5-18",
-        "addr:housenumber": "5-18",
+        "addr:housenumber": "18",
+        "addr:neighbourhood": "元町",
         "addr:postcode": "874-0944",
         "addr:province": "大分県",
-        "addr:street": "元町",
-        "addr:suburb": "元町",
         "amenity": "toilets",
         "building": "yes",
         "building:colour": "#918d81",

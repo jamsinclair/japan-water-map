@@ -391,8 +391,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4572309,
-          35.6687898
+          139.4572705,
+          35.6686993
         ]
       },
       "properties": {
@@ -601,7 +601,8 @@
       },
       "properties": {
         "id": 1551883876,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-07-25"
       }
     },
     {
@@ -1038,8 +1039,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.694058,
-          35.6702545
+          139.6941804,
+          35.6701921
         ]
       },
       "properties": {
@@ -1251,21 +1252,6 @@
       "properties": {
         "id": 2059926301,
         "amenity": "drinking_water"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.7600023,
-          35.6894882
-        ]
-      },
-      "properties": {
-        "id": 2060353574,
-        "amenity": "drinking_water",
-        "source": "Survey"
       }
     },
     {
@@ -1940,6 +1926,12 @@
       "properties": {
         "id": 2174252562,
         "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
+        "fountain": "bubbler;water_tap",
+        "mapillary": "1130853958422163",
+        "opening_hours": "24/7",
+        "seasonal": "no",
         "source": "survey, 2012/2; Bing, 1980/1-2007/4"
       }
     },
@@ -2091,6 +2083,7 @@
       "properties": {
         "id": 2234285297,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "wheelchair": "no"
       }
     },
@@ -2207,6 +2200,8 @@
       "properties": {
         "id": 2241597269,
         "amenity": "drinking_water",
+        "check_date": "2026-08-22",
+        "fountain": "bubbler",
         "source": "survey"
       }
     },
@@ -2678,6 +2673,7 @@
         "access": "yes",
         "amenity": "drinking_water",
         "fee": "no",
+        "fountain": "bubbler",
         "wheelchair": "yes"
       }
     },
@@ -3374,7 +3370,9 @@
       },
       "properties": {
         "id": 2285607294,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-07-12",
+        "man_made": "water_tap"
       }
     },
     {
@@ -3447,6 +3445,8 @@
       "properties": {
         "id": 2286580397,
         "amenity": "drinking_water",
+        "check_date": "2026-08-22",
+        "fountain": "bubbler",
         "source": "survey"
       }
     },
@@ -3758,6 +3758,8 @@
       "properties": {
         "id": 2295597792,
         "amenity": "drinking_water",
+        "check_date": "2026-10-21",
+        "fountain": "bubbler",
         "source": "survey"
       }
     },
@@ -5368,21 +5370,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.828657,
-          35.650637
-        ]
-      },
-      "properties": {
-        "id": 2414004079,
-        "amenity": "drinking_water",
-        "covered": "no"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           139.827572,
           35.648619
         ]
@@ -5428,14 +5415,15 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.827348,
-          35.650304
+          139.8272089,
+          35.6502924
         ]
       },
       "properties": {
         "id": 2414004914,
         "amenity": "drinking_water",
-        "covered": "no"
+        "covered": "no",
+        "fountain": "bubbler"
       }
     },
     {
@@ -6535,7 +6523,8 @@
       },
       "properties": {
         "id": 2501402540,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-04-03"
       }
     },
     {
@@ -7306,6 +7295,7 @@
       "properties": {
         "id": 2672728244,
         "amenity": "drinking_water",
+        "man_made": "water_tap",
         "source": "Bing;survey"
       }
     },
@@ -8137,7 +8127,9 @@
       },
       "properties": {
         "id": 2844157517,
-        "amenity": "drinking_water"
+        "access": "yes",
+        "amenity": "drinking_water",
+        "check_date": "2026-08-25"
       }
     },
     {
@@ -8198,6 +8190,7 @@
       "properties": {
         "id": 2886393192,
         "amenity": "drinking_water",
+        "man_made": "water_tap",
         "operator": "大田区",
         "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-05"
@@ -8471,6 +8464,7 @@
         "id": 2916846102,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-06"
       }
     },
@@ -8487,6 +8481,7 @@
         "id": 2916870911,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-06"
       }
     },
@@ -8579,6 +8574,7 @@
         "id": 2924544314,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-06"
       }
     },
@@ -9078,6 +9074,7 @@
         "id": 2959826242,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-07"
       }
     },
@@ -9094,6 +9091,7 @@
         "id": 2959826243,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "Bing,2007-04; survey,2014-07"
       }
     },
@@ -9569,8 +9567,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6973703,
-          35.6713409
+          139.6973448,
+          35.6713928
         ]
       },
       "properties": {
@@ -10492,6 +10490,7 @@
       "properties": {
         "id": 3157752769,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "wheelchair": "yes"
       }
     },
@@ -10507,6 +10506,8 @@
       "properties": {
         "id": 3157752790,
         "amenity": "drinking_water",
+        "fee": "no",
+        "fountain": "bubbler",
         "wheelchair": "yes"
       }
     },
@@ -10774,8 +10775,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7336957,
-          35.5496567
+          139.7336555,
+          35.5496521
         ]
       },
       "properties": {
@@ -10808,8 +10809,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7315124,
-          35.5483125
+          139.7315027,
+          35.5483112
         ]
       },
       "properties": {
@@ -10875,8 +10876,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7332,
-          35.5470685
+          139.73304,
+          35.5470073
         ]
       },
       "properties": {
@@ -11448,8 +11449,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7441419,
-          35.5453172
+          139.7441231,
+          35.5453157
         ]
       },
       "properties": {
@@ -11465,8 +11466,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7444338,
-          35.5471927
+          139.7444292,
+          35.5472018
         ]
       },
       "properties": {
@@ -11482,8 +11483,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7446672,
-          35.546946
+          139.7446986,
+          35.5469223
         ]
       },
       "properties": {
@@ -11527,8 +11528,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7449066,
-          35.5469562
+          139.744887,
+          35.5469349
         ]
       },
       "properties": {
@@ -11695,13 +11696,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.3738238,
-          35.6955286
+          139.3738185,
+          35.6955513
         ]
       },
       "properties": {
         "id": 3393513259,
+        "access": "yes",
         "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
         "source": "survey"
       }
     },
@@ -12440,6 +12444,7 @@
       "properties": {
         "id": 3678208932,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "source": "survey"
       }
     },
@@ -12595,37 +12600,6 @@
       "properties": {
         "id": 3702807716,
         "amenity": "drinking_water"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.7313166,
-          35.6129141
-        ]
-      },
-      "properties": {
-        "id": 3704302930,
-        "amenity": "drinking_water",
-        "source": "survey"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.7311558,
-          35.6129963
-        ]
-      },
-      "properties": {
-        "id": 3704302931,
-        "amenity": "drinking_water",
-        "source": "survey",
-        "wheelchair": "yes"
       }
     },
     {
@@ -13785,6 +13759,7 @@
       "properties": {
         "id": 4159247211,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "source": "survey",
         "wheelchair": "no"
       }
@@ -14077,6 +14052,7 @@
       "properties": {
         "id": 4196521040,
         "amenity": "drinking_water",
+        "man_made": "water_tap",
         "source": "survey"
       }
     },
@@ -14109,48 +14085,6 @@
         "id": 4196612489,
         "amenity": "drinking_water",
         "source": "survey"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.4248912,
-          35.6201809
-        ]
-      },
-      "properties": {
-        "id": 4206098790,
-        "amenity": "drinking_water"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.424477,
-          35.6206677
-        ]
-      },
-      "properties": {
-        "id": 4206098792,
-        "amenity": "drinking_water"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.4247885,
-          35.6194693
-        ]
-      },
-      "properties": {
-        "id": 4206274641,
-        "amenity": "drinking_water"
       }
     },
     {
@@ -14970,6 +14904,7 @@
         "id": 4379141114,
         "amenity": "drinking_water",
         "operator": "大田区",
+        "operator:wikidata": "Q217234",
         "source": "survey"
       }
     },
@@ -14985,6 +14920,7 @@
       "properties": {
         "id": 4379881231,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "source": "survey",
         "wheelchair": "yes"
       }
@@ -15761,7 +15697,16 @@
       "properties": {
         "id": 4691731565,
         "amenity": "drinking_water",
-        "drinking_water": "yes"
+        "bottle": "yes",
+        "cold_water": "no",
+        "drinking_water": "yes",
+        "fee": "no",
+        "fountain": "bubbler;water_tap",
+        "hot_water": "no",
+        "iced_water": "no",
+        "panoramax": "9a54d019-310d-47be-bad1-c477701e9dc3",
+        "room_temperature_water": "yes",
+        "warm_water": "no"
       }
     },
     {
@@ -16192,7 +16137,8 @@
       },
       "properties": {
         "id": 4887719446,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "wheelchair": "yes"
       }
     },
     {
@@ -16252,6 +16198,7 @@
       "properties": {
         "id": 4914908210,
         "amenity": "drinking_water",
+        "fountain": "bubbler",
         "indoor": "no"
       }
     },
@@ -18065,8 +18012,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6334823,
-          35.6079262
+          139.6334919,
+          35.6079883
         ]
       },
       "properties": {
@@ -18459,7 +18406,8 @@
       "properties": {
         "id": 5445799077,
         "amenity": "drinking_water",
-        "fountain": "bubbler"
+        "fountain": "bubbler",
+        "wheelchair": "no"
       }
     },
     {
@@ -18776,6 +18724,7 @@
         "id": 5588293725,
         "amenity": "drinking_water",
         "operator": "品川区",
+        "operator:wikidata": "Q233495",
         "source": "survey"
       }
     },
@@ -18798,8 +18747,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7839859,
-          35.7057659
+          139.7841792,
+          35.7055683
         ]
       },
       "properties": {
@@ -19726,8 +19675,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7567381,
-          35.7244431
+          139.7567516,
+          35.7244446
         ]
       },
       "properties": {
@@ -19849,7 +19798,8 @@
       },
       "properties": {
         "id": 5826355252,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-10-07"
       }
     },
     {
@@ -20284,7 +20234,9 @@
       },
       "properties": {
         "id": 5997169588,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-05-13",
+        "fountain": "bubbler"
       }
     },
     {
@@ -20881,8 +20833,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6342581,
-          35.607572
+          139.634279,
+          35.6075672
         ]
       },
       "properties": {
@@ -21504,8 +21456,7 @@
       "properties": {
         "id": 6447311416,
         "amenity": "drinking_water",
-        "name": "水飲み場",
-        "name:en": "drinking water"
+        "name": "水飲み場"
       }
     },
     {
@@ -21634,7 +21585,8 @@
       },
       "properties": {
         "id": 6470142069,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -21821,7 +21773,8 @@
       },
       "properties": {
         "id": 6490292454,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
       }
     },
     {
@@ -22391,7 +22344,9 @@
       },
       "properties": {
         "id": 6659882766,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-04-18",
+        "fountain": "bubbler"
       }
     },
     {
@@ -22708,7 +22663,9 @@
       },
       "properties": {
         "id": 6899752417,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-04-04",
+        "man_made": "water_tap"
       }
     },
     {
@@ -22855,7 +22812,8 @@
       "properties": {
         "id": 7090615443,
         "amenity": "drinking_water",
-        "man_made": "water_tap"
+        "man_made": "water_tap",
+        "wheelchair": "yes"
       }
     },
     {
@@ -22963,8 +22921,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4372529,
-          35.5576644
+          139.4372595,
+          35.5576381
         ]
       },
       "properties": {
@@ -23200,8 +23158,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4453134,
-          35.5774967
+          139.4452834,
+          35.5774691
         ]
       },
       "properties": {
@@ -23209,7 +23167,7 @@
         "amenity": "drinking_water",
         "bottle": "yes",
         "fee": "no",
-        "source": "survey"
+        "source": "Bing Maps Aerial"
       }
     },
     {
@@ -23510,6 +23468,7 @@
         "amenity": "drinking_water",
         "bottle": "yes",
         "fee": "no",
+        "fountain": "drinking",
         "wheelchair": "yes"
       }
     },
@@ -26087,7 +26046,8 @@
       },
       "properties": {
         "id": 9722103259,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -27423,7 +27383,8 @@
       },
       "properties": {
         "id": 11090714306,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
       }
     },
     {
@@ -27586,8 +27547,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7577076,
-          35.6824427
+          139.7576774,
+          35.6824803
         ]
       },
       "properties": {
@@ -28372,8 +28333,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7730122,
-          35.6519509
+          139.7729306,
+          35.6519096
         ]
       },
       "properties": {
@@ -28417,8 +28378,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.6937392,
-          35.6729431
+          139.6939021,
+          35.6731195
         ]
       },
       "properties": {
@@ -28426,7 +28387,8 @@
         "access": "yes",
         "amenity": "drinking_water",
         "fee": "no",
-        "man_made": "water_tap"
+        "man_made": "water_tap",
+        "wheelchair": "limited"
       }
     },
     {
@@ -28716,7 +28678,15 @@
       "properties": {
         "id": 12243469868,
         "amenity": "drinking_water",
-        "fountain": "bubbler"
+        "bottle": "yes",
+        "cold_water": "no",
+        "fee": "no",
+        "fountain": "bubbler",
+        "hot_water": "no",
+        "iced_water": "no",
+        "panoramax": "33498726-88af-43ab-bab5-dfec59348738",
+        "room_temperature_water": "yes",
+        "warm_water": "no"
       }
     },
     {
@@ -28744,20 +28714,6 @@
       },
       "properties": {
         "id": 12272463903,
-        "amenity": "drinking_water"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          139.7132405,
-          35.6254002
-        ]
-      },
-      "properties": {
-        "id": 12272464101,
         "amenity": "drinking_water"
       }
     },
@@ -29132,6 +29088,7 @@
         "access": "yes",
         "amenity": "drinking_water",
         "fee": "no",
+        "fountain": "drinking",
         "wheelchair": "yes"
       }
     },
@@ -29657,8 +29614,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.4597695,
-          35.7480407
+          139.4597947,
+          35.7480202
         ]
       },
       "properties": {
@@ -29709,7 +29666,6 @@
       },
       "properties": {
         "id": 12593002496,
-        "access": "customers",
         "amenity": "drinking_water",
         "fee": "no",
         "note": "ジュース・お茶が飲める"
@@ -29971,13 +29927,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5119842,
-          35.7155685
+          139.5119327,
+          35.7155537
         ]
       },
       "properties": {
         "id": 12682670732,
         "amenity": "drinking_water",
+        "dog": "yes",
         "man_made": "water_tap"
       }
     },
@@ -29986,8 +29943,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.511101,
-          35.7155432
+          139.5111384,
+          35.7154869
         ]
       },
       "properties": {
@@ -30001,8 +29958,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5144041,
-          35.7159346
+          139.5144045,
+          35.7159126
         ]
       },
       "properties": {
@@ -30109,7 +30066,8 @@
       },
       "properties": {
         "id": 12808083147,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bottle_refill"
       }
     },
     {
@@ -30123,7 +30081,8 @@
       },
       "properties": {
         "id": 12808126609,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -30163,8 +30122,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5147199,
-          35.7155074
+          139.514743,
+          35.7155198
         ]
       },
       "properties": {
@@ -30192,8 +30151,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5202315,
-          35.7191827
+          139.5203875,
+          35.7192101
         ]
       },
       "properties": {
@@ -30293,12 +30252,13 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7437503,
-          35.655741
+          139.7437871,
+          35.6557502
         ]
       },
       "properties": {
         "id": 12866507478,
+        "access": "yes",
         "amenity": "drinking_water"
       }
     },
@@ -30307,13 +30267,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7379491,
-          35.6554686
+          139.7379598,
+          35.6555021
         ]
       },
       "properties": {
         "id": 12866511410,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -30391,13 +30352,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.7378411,
-          35.6557894
+          139.7378325,
+          35.6558243
         ]
       },
       "properties": {
         "id": 12866569226,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -30485,7 +30447,8 @@
       "properties": {
         "id": 12942008522,
         "amenity": "drinking_water",
-        "dog": "yes"
+        "dog": "yes",
+        "wheelchair": "yes"
       }
     },
     {
@@ -30493,13 +30456,14 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.5257847,
-          35.6803196
+          139.5257904,
+          35.6803155
         ]
       },
       "properties": {
         "id": 12942008548,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "wheelchair": "yes"
       }
     },
     {
@@ -30513,7 +30477,8 @@
       },
       "properties": {
         "id": 12942045438,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "wheelchair": "no"
       }
     },
     {
@@ -30528,6 +30493,7 @@
       "properties": {
         "id": 12943815355,
         "amenity": "drinking_water",
+        "man_made": "water_tap",
         "wheelchair": "yes"
       }
     },
@@ -30936,7 +30902,13 @@
       },
       "properties": {
         "id": 13168848701,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
+        "fountain": "bubbler;water_tap",
+        "mapillary": "2501686670020092",
+        "opening_hours": "24/7",
+        "seasonal": "no"
       }
     },
     {
@@ -30964,7 +30936,11 @@
       },
       "properties": {
         "id": 13168852202,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
+        "fountain": "bubbler;water_tap",
+        "mapillary": "1068545441625717"
       }
     },
     {
@@ -31276,7 +31252,8 @@
       },
       "properties": {
         "id": 13274726182,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
       }
     },
     {
@@ -31585,7 +31562,8 @@
       "properties": {
         "id": 13649074578,
         "amenity": "drinking_water",
-        "fountain": "bubbler"
+        "fountain": "bubbler",
+        "indoor": "yes"
       }
     },
     {
@@ -31642,6 +31620,1054 @@
       "properties": {
         "id": 13671428244,
         "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6650429,
+          35.65989
+        ]
+      },
+      "properties": {
+        "id": 13706969737,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.60164,
+          35.7377237
+        ]
+      },
+      "properties": {
+        "id": 13722459232,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.761171,
+          35.6832383
+        ]
+      },
+      "properties": {
+        "id": 13724496101,
+        "amenity": "drinking_water",
+        "fountain": "bubbler",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6286963,
+          35.618821
+        ]
+      },
+      "properties": {
+        "id": 13725143088,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7852295,
+          33.1088042
+        ]
+      },
+      "properties": {
+        "id": 13730681717,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4349446,
+          35.5783729
+        ]
+      },
+      "properties": {
+        "id": 13736712092,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "source": "survey"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7147932,
+          35.6663773
+        ]
+      },
+      "properties": {
+        "id": 13738895030,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1092737,
+          35.8032248
+        ]
+      },
+      "properties": {
+        "id": 13745193395,
+        "amenity": "drinking_water",
+        "fountain": "drinking"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1377167,
+          34.2399192
+        ]
+      },
+      "properties": {
+        "id": 13749482969,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1376894,
+          34.240021
+        ]
+      },
+      "properties": {
+        "id": 13749495110,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.1379301,
+          34.2279661
+        ]
+      },
+      "properties": {
+        "id": 13749520253,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7405836,
+          35.6437154
+        ]
+      },
+      "properties": {
+        "id": 13762526589,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7290401,
+          35.6582447
+        ]
+      },
+      "properties": {
+        "id": 13785719064,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4503279,
+          35.7237293
+        ]
+      },
+      "properties": {
+        "id": 13785856202,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4802212,
+          35.7229915
+        ]
+      },
+      "properties": {
+        "id": 13786096908,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4629338,
+          35.7453506
+        ]
+      },
+      "properties": {
+        "id": 13799370407,
+        "amenity": "drinking_water",
+        "covered": "no",
+        "indoor": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4152641,
+          35.7433895
+        ]
+      },
+      "properties": {
+        "id": 13801687894,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4208774,
+          35.7345663
+        ]
+      },
+      "properties": {
+        "id": 13803476747,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5216203,
+          35.71594
+        ]
+      },
+      "properties": {
+        "id": 13806885284,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5238813,
+          35.7163877
+        ]
+      },
+      "properties": {
+        "id": 13806885286,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5102446,
+          35.714872
+        ]
+      },
+      "properties": {
+        "id": 13806968120,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5130944,
+          35.7144937
+        ]
+      },
+      "properties": {
+        "id": 13806968134,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5135776,
+          35.7144797
+        ]
+      },
+      "properties": {
+        "id": 13806968135,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5121124,
+          35.7160632
+        ]
+      },
+      "properties": {
+        "id": 13809699534,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5357782,
+          35.6420011
+        ]
+      },
+      "properties": {
+        "id": 13818989762,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5324169,
+          35.6625338
+        ]
+      },
+      "properties": {
+        "id": 13819000350,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.622436,
+          35.6208863
+        ]
+      },
+      "properties": {
+        "id": 13819325983,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7312729,
+          35.6128479
+        ]
+      },
+      "properties": {
+        "id": 13832174036,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6457941,
+          35.6036149
+        ]
+      },
+      "properties": {
+        "id": 13843015101,
+        "amenity": "drinking_water",
+        "opening_hours": "09:00-17:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6891537,
+          35.6899498
+        ]
+      },
+      "properties": {
+        "id": 13850144348,
+        "amenity": "drinking_water",
+        "check_date": "2026-05-16",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.689435,
+          35.6890627
+        ]
+      },
+      "properties": {
+        "id": 13850144349,
+        "amenity": "drinking_water",
+        "check_date": "2026-05-16",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5232891,
+          35.688476
+        ]
+      },
+      "properties": {
+        "id": 13850588329,
+        "amenity": "drinking_water",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.2869992,
+          35.7819342
+        ]
+      },
+      "properties": {
+        "id": 13888693010,
+        "amenity": "drinking_water",
+        "level": "0"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8405272,
+          35.6402287
+        ]
+      },
+      "properties": {
+        "id": 13895752242,
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8218395,
+          35.6788176
+        ]
+      },
+      "properties": {
+        "id": 13906302156,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8200494,
+          35.7324806
+        ]
+      },
+      "properties": {
+        "id": 13957270480,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7395911,
+          35.6623539
+        ]
+      },
+      "properties": {
+        "id": 14003656412,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6715237,
+          35.5826531
+        ]
+      },
+      "properties": {
+        "id": 14004524830,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7167202,
+          35.7408236
+        ]
+      },
+      "properties": {
+        "id": 14019592724,
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7502973,
+          35.6544094
+        ]
+      },
+      "properties": {
+        "id": 14030993346,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "fountain": "bubbler",
+        "indoor": "yes",
+        "seasonal": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6917392,
+          35.6890615
+        ]
+      },
+      "properties": {
+        "id": 14044903496,
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "cold_water": "yes",
+        "fee": "no",
+        "fountain": "bottle_refill;bubbler",
+        "hot_water": "no",
+        "iced_water": "no",
+        "panoramax": "0f11c4e3-e757-4741-8039-1f15756f0816",
+        "room_temperature_water": "no",
+        "seasonal": "no",
+        "warm_water": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4083618,
+          35.615857
+        ]
+      },
+      "properties": {
+        "id": 14069738888,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4046681,
+          35.6153957
+        ]
+      },
+      "properties": {
+        "id": 14069738889,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7061733,
+          35.673087
+        ]
+      },
+      "properties": {
+        "id": 14079705405,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7582963,
+          35.7024376
+        ]
+      },
+      "properties": {
+        "id": 14079709183,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4252262,
+          35.6214067
+        ]
+      },
+      "properties": {
+        "id": 14081333202,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4257464,
+          35.6213715
+        ]
+      },
+      "properties": {
+        "id": 14084931154,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7360049,
+          35.6576206
+        ]
+      },
+      "properties": {
+        "id": 14095903486,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "fountain": "bubbler",
+        "seasonal": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.0231872,
+          35.7664435
+        ]
+      },
+      "properties": {
+        "id": 14108664797,
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.0231144,
+          35.7668891
+        ]
+      },
+      "properties": {
+        "id": 14108664823,
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7752988,
+          35.7249927
+        ]
+      },
+      "properties": {
+        "id": 14155718273,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.741587,
+          35.5576307
+        ]
+      },
+      "properties": {
+        "id": 14221091824,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4248856,
+          35.6193568
+        ]
+      },
+      "properties": {
+        "id": 14225716252,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7365079,
+          35.7318326
+        ]
+      },
+      "properties": {
+        "id": 14241788301,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8315339,
+          35.7696305
+        ]
+      },
+      "properties": {
+        "id": 14295836972,
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8322305,
+          35.7680458
+        ]
+      },
+      "properties": {
+        "id": 14301556201,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.5759551,
+          35.700364
+        ]
+      },
+      "properties": {
+        "id": 14335332211,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7598825,
+          35.6790533
+        ]
+      },
+      "properties": {
+        "id": 14344438132,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7664594,
+          35.7263133
+        ]
+      },
+      "properties": {
+        "id": 14350363102,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7703999,
+          35.7241211
+        ]
+      },
+      "properties": {
+        "id": 14350366439,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8090539,
+          35.6738842
+        ]
+      },
+      "properties": {
+        "id": 14356309701,
+        "amenity": "drinking_water",
+        "bottle": "no",
+        "fee": "no",
+        "fountain": "bubbler",
+        "indoor": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4263747,
+          35.62105
+        ]
+      },
+      "properties": {
+        "id": 14361026681,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.3537415,
+          35.7703843
+        ]
+      },
+      "properties": {
+        "id": 14408295988,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7131943,
+          35.6784682
+        ]
+      },
+      "properties": {
+        "id": 14456702869,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "bottle": "no",
+        "covered": "no",
+        "dog": "no",
+        "fee": "no",
+        "indoor": "no",
+        "source": "https://www.jpnsport.go.jp/nationalstadium/fdgpo200000003s6-att/accessibility_map_national_stadium.pdf",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8151961,
+          35.6860139
+        ]
+      },
+      "properties": {
+        "id": 14457900179,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6908538,
+          35.7578604
+        ]
+      },
+      "properties": {
+        "id": 14508312429,
+        "amenity": "drinking_water",
+        "mapillary": "29706100345697544"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7024153,
+          35.6993971
+        ]
+      },
+      "properties": {
+        "id": 14527276701,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.3642853,
+          35.7850339
+        ]
+      },
+      "properties": {
+        "id": 14536444070,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "operator": "瑞穂町役場",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.3664231,
+          35.7906863
+        ]
+      },
+      "properties": {
+        "id": 14536444071,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "operator": "瑞穂町役場",
+        "wheelchair": "yes"
       }
     }
   ]

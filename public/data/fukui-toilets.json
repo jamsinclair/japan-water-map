@@ -1105,7 +1105,10 @@
       "properties": {
         "id": 5591677502,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "amenity": "toilets",
+        "check_date": "2026-11-18",
+        "fee": "no"
       }
     },
     {
@@ -1151,7 +1154,18 @@
       "properties": {
         "id": 6017214812,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "addr:postcode": "911-8601",
+        "amenity": "toilets",
+        "changing_table": "yes",
+        "check_date": "2026-12-09",
+        "fee": "no",
+        "opening_hours": "08:30-18:00; We[2,4] off; Jan 01,Dec 31 off",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
       }
     },
     {
@@ -1159,14 +1173,31 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.506478,
-          36.0831063
+          136.506394,
+          36.0828939
         ]
       },
       "properties": {
         "id": 6017214813,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "addr:floor": "3",
+        "addr:postcode": "911-8601",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "check_date": "2026-12-09",
+        "description": "無料エリア",
+        "fee": "no",
+        "level": "2",
+        "name": "無料エリア",
+        "name:ja": "無料エリア",
+        "opening_hours": "09:00-17:00; We[2,4] off; Jan 01,Dec 31 off",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://www.dinosaur.pref.fukui.jp/guide/floormap.html",
+        "wheelchair": "yes"
       }
     },
     {
@@ -1354,7 +1385,9 @@
         "id": 8431982775,
         "element_type": "node",
         "amenity": "toilets",
-        "name": "鯖江駅公衆トイレ"
+        "fee": "no",
+        "name": "鯖江駅公衆トイレ",
+        "wheelchair": "no"
       }
     },
     {
@@ -1836,24 +1869,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.1926657,
-          36.2235187
-        ]
-      },
-      "properties": {
-        "id": 11992996882,
-        "element_type": "node",
-        "amenity": "toilets",
-        "fee": "no",
-        "toilets:disposal": "flush",
-        "toilets:position": "seated"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           136.1353388,
           36.223377
         ]
@@ -1884,8 +1899,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.2004749,
-          36.2649551
+          136.2005399,
+          36.2651908
         ]
       },
       "properties": {
@@ -2038,14 +2053,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.5071564,
-          36.0846442
+          136.507002,
+          36.0845964
         ]
       },
       "properties": {
         "id": 12133383222,
         "element_type": "node",
-        "amenity": "toilets"
+        "access": "yes",
+        "addr:postcode": "911-8601",
+        "amenity": "toilets",
+        "check_date": "2026-12-09",
+        "fee": "no",
+        "opening_hours": "09:00-17:00; We[2,4] off; Jan 01-02,Dec 29-31 off",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal"
       }
     },
     {
@@ -2333,6 +2355,423 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.9686765,
+          36.0004409
+        ]
+      },
+      "properties": {
+        "id": 13838705701,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2224408,
+          36.0608465
+        ]
+      },
+      "properties": {
+        "id": 14212432871,
+        "element_type": "node",
+        "access": "yes",
+        "addr:floor": "1F",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-09-26",
+        "fee": "no",
+        "level": "0",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://curu-f.jp/floor/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2235235,
+          36.0622711
+        ]
+      },
+      "properties": {
+        "id": 14212559516,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "M2",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-09-25",
+        "fee": "no",
+        "name": "在来線改札内",
+        "name:en": "Inside the conventional line gates",
+        "name:ja": "在来線改札内",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://eki.jr-odekake.net/premises?id=0541430",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2236811,
+          36.0621242
+        ]
+      },
+      "properties": {
+        "id": 14212559517,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "1F",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-09-25",
+        "fee": "no",
+        "level": "0",
+        "name": "新幹線A改札内",
+        "name:en": "Inside the Shinkansen A gates",
+        "name:ja": "新幹線A改札内",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://eki.jr-odekake.net/premises?id=0541430",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2233337,
+          36.0615471
+        ]
+      },
+      "properties": {
+        "id": 14212559519,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "1F",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-09-25",
+        "fee": "no",
+        "level": "0",
+        "name": "新幹線B改札内",
+        "name:en": "Inside the Shinkansen B gates",
+        "name:ja": "新幹線B改札内",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://eki.jr-odekake.net/premises?id=0541430",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2241106,
+          36.0622691
+        ]
+      },
+      "properties": {
+        "id": 14212559526,
+        "element_type": "node",
+        "access": "yes",
+        "addr:floor": "1F",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-10-31",
+        "fee": "no",
+        "level": "0",
+        "opening_hours": "06:00-23:25",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2239383,
+          36.0621905
+        ]
+      },
+      "properties": {
+        "id": 14212559528,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "1F",
+        "addr:postcode": "910-0006",
+        "amenity": "toilets",
+        "check_date": "2026-09-26",
+        "fee": "no",
+        "level": "0",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2335811,
+          36.2138471
+        ]
+      },
+      "properties": {
+        "id": 14219651217,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "fee": "no",
+        "toilets:disposal": "flush",
+        "toilets:position": "seated",
+        "unisex": "yes",
+        "wheelchair": "designated"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.293992,
+          35.9997746
+        ]
+      },
+      "properties": {
+        "id": 14349216261,
+        "element_type": "node",
+        "addr:postcode": "910-2153",
+        "amenity": "toilets",
+        "check_date": "2026-11-04",
+        "fee": "no",
+        "opening_hours": "09:00-17:00; Jan 01-04,Dec 28-31 off",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2982194,
+          36.0150081
+        ]
+      },
+      "properties": {
+        "id": 14352090302,
+        "element_type": "node",
+        "access": "yes",
+        "addr:floor": "1",
+        "addr:postcode": "910-2151",
+        "amenity": "toilets",
+        "changing_table": "yes",
+        "check_date": "2026-11-05",
+        "description": "無料エリア",
+        "fee": "no",
+        "level": "0",
+        "opening_hours": "Mo off; Tu-Su 09:00-17:00",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://asakura-museum.pref.fukui.lg.jp/about/exhibition",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2982513,
+          36.0153803
+        ]
+      },
+      "properties": {
+        "id": 14352090303,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "2",
+        "addr:postcode": "910-2151",
+        "amenity": "toilets",
+        "check_date": "2026-11-05",
+        "description": "有料観覧エリア",
+        "fee": "no",
+        "level": "1",
+        "opening_hours": "Mo off; Tu-Su 09:00-17:00",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://asakura-museum.pref.fukui.lg.jp/about/exhibition",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2944715,
+          36.0202972
+        ]
+      },
+      "properties": {
+        "id": 14352090310,
+        "element_type": "node",
+        "access": "yes",
+        "addr:postcode": "910-2151",
+        "amenity": "toilets",
+        "changing_table": "yes",
+        "check_date": "2026-11-05",
+        "fee": "no",
+        "opening_hours": "09:00-18:00",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.5068708,
+          36.0830827
+        ]
+      },
+      "properties": {
+        "id": 14467732604,
+        "element_type": "node",
+        "access": "yes",
+        "addr:floor": "3",
+        "addr:postcode": "911-8601",
+        "amenity": "toilets",
+        "check_date": "2026-12-09",
+        "fee": "no",
+        "level": "2",
+        "name": "無料エリア",
+        "name:ja": "無料エリア",
+        "opening_hours": "Mo-Su,PH 09:00-17:00; We[2,4] off; Jan 01,Jul 18-Aug 16,Dec 31 off",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://www.dinosaur.pref.fukui.jp/guide/floormap.html",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.5064566,
+          36.0826526
+        ]
+      },
+      "properties": {
+        "id": 14467732608,
+        "element_type": "node",
+        "access": "customers",
+        "addr:floor": "1;2;3",
+        "addr:postcode": "911-8601",
+        "amenity": "toilets",
+        "changing_table": "yes",
+        "check_date": "2026-12-09",
+        "description": "有料観覧エリア。おむつ交換台は3階のみ。",
+        "fee": "no",
+        "level": "0;1;2",
+        "name": "有料エリア",
+        "opening_hours": "Mo-Su,PH 09:00-17:00; We[2,4] off; Jan 01,Jul 18-Aug 16,Dec 31 off",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "website": "https://www.dinosaur.pref.fukui.jp/guide/floormap.html",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.2462531,
+          36.0911921
+        ]
+      },
+      "properties": {
+        "id": 14473672380,
+        "element_type": "node",
+        "access": "yes",
+        "addr:postcode": "910-0836",
+        "amenity": "toilets",
+        "check_date": "2026-12-10",
+        "fee": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.3297641,
+          36.2257263
+        ]
+      },
+      "properties": {
+        "id": 14513538531,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "description": "CLOSE 10/20～4/20",
+        "fee": "no",
+        "unisex": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           135.76277154,
           35.49212467
         ]
@@ -2455,9 +2894,18 @@
       "properties": {
         "id": 424479177,
         "element_type": "way",
+        "access": "yes",
+        "addr:postcode": "910-2153",
         "amenity": "toilets",
         "building": "yes",
-        "source": "Bing"
+        "check_date": "2026-11-02",
+        "fee": "no",
+        "portable": "no",
+        "source": "Bing",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "yes"
       }
     },
     {
@@ -2593,7 +3041,7 @@
         "element_type": "way",
         "access": "customers",
         "amenity": "toilets",
-        "building": "yes",
+        "building": "toilets",
         "female": "yes",
         "male": "yes"
       }
@@ -2611,7 +3059,8 @@
         "id": 702194368,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "building:levels": "1"
       }
     },
     {
@@ -2711,8 +3160,19 @@
       "properties": {
         "id": 714142738,
         "element_type": "way",
+        "access": "yes",
+        "addr:postcode": "910-2151",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "changing_table": "no",
+        "check_date": "2026-11-05",
+        "fee": "no",
+        "opening_hours": "24/7",
+        "portable": "no",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:position": "seated;urinal",
+        "wheelchair": "no"
       }
     },
     {
@@ -2883,7 +3343,10 @@
         "id": 753375219,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "check_date": "2026-09-04",
+        "check_date:opening_hours": "2026-09-04",
+        "opening_hours": "24/7"
       }
     },
     {
@@ -3018,10 +3481,26 @@
       "properties": {
         "id": 809523267,
         "element_type": "way",
+        "access": "yes",
+        "addr:floor": "1",
+        "addr:postcode": "910-0117",
         "amenity": "toilets",
         "building": "yes",
+        "charge": "0",
+        "check_date": "2026-09-06",
+        "description": "TEL +81770-53-1111(小浜市文化観光課)、+81770-56-2100（福井県嶺南振興局　小浜土木事務所）",
         "fee": "no",
-        "source": "Japan GSI KIBAN 2500"
+        "level": "0",
+        "opening_hours": "07:00-19:00; Jan 01-Mar 31,Dec 01-31 off",
+        "operator": "小浜市文化観光課、福井県嶺南振興局　小浜土木事務所",
+        "portable": "no",
+        "source": "Japan GSI KIBAN 2500",
+        "toilets:disposal": "flush",
+        "toilets:handwashing": "yes",
+        "toilets:menstrual_products": "no",
+        "toilets:position": "urinal;seated",
+        "website": "https://www.fuku-e.com/spot/detail_1522.html",
+        "wheelchair": "yes"
       }
     },
     {
@@ -3124,8 +3603,11 @@
         "access": "yes",
         "amenity": "toilets",
         "building": "yes",
+        "check_date": "2026-09-04",
+        "check_date:opening_hours": "2026-09-04",
         "fee": "no",
         "information": "map",
+        "opening_hours": "24/7",
         "source": "Japan GSI KIBAN 2500",
         "toilets:disposal": "flush",
         "toilets:position": "seated;urinal",
@@ -3562,16 +4044,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.19559026000002,
-          36.22388368000001
+          136.19557536,
+          36.223893600000004
         ]
       },
       "properties": {
         "id": 1259548235,
         "element_type": "way",
         "amenity": "toilets",
+        "building": "toilets",
+        "building:colour": "#BEAD91",
+        "building:levels": "1",
         "fee": "no",
-        "name": "湯の花公園 トイレ"
+        "name": "湯の花公園 トイレ",
+        "roof:colour": "#BEAD91"
       }
     },
     {
@@ -3715,15 +4201,39 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          136.28165184,
-          36.258552480000006
+          136.28164241999997,
+          36.25854962
         ]
       },
       "properties": {
         "id": 1283819710,
         "element_type": "way",
+        "3dr:type": "2.0",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "building:colour": "#AFA697",
+        "building:levels": "1",
+        "roof:colour": "#403835"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.19266199999998,
+          36.22352540000001
+        ]
+      },
+      "properties": {
+        "id": 1293764752,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "building:levels": "1",
+        "fee": "no",
+        "toilets:disposal": "flush",
+        "toilets:position": "seated"
       }
     },
     {
@@ -3845,6 +4355,22 @@
         "check_date": "2025-08-17",
         "toilets:disposal": "flush",
         "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          136.19185242,
+          36.2264287
+        ]
+      },
+      "properties": {
+        "id": 1590702242,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
       }
     }
   ]

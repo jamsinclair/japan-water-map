@@ -1470,7 +1470,9 @@
       },
       "properties": {
         "id": 3810081144,
-        "amenity": "drinking_water"
+        "amenity": "drinking_water",
+        "check_date": "2026-10-01",
+        "fountain": "bubbler"
       }
     },
     {
@@ -2543,6 +2545,63 @@
         "bottle": "yes",
         "fee": "no",
         "indoor": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9463483,
+          37.5142721
+        ]
+      },
+      "properties": {
+        "id": 13958845361,
+        "amenity": "drinking_water",
+        "check_date": "2024-11-26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9293622,
+          37.4881841
+        ]
+      },
+      "properties": {
+        "id": 14241127203,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9433271,
+          37.4914955
+        ]
+      },
+      "properties": {
+        "id": 14338573948,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9531475,
+          37.4858742
+        ]
+      },
+      "properties": {
+        "id": 14338615739,
+        "amenity": "drinking_water"
       }
     }
   ]

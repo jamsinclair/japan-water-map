@@ -284,6 +284,41 @@
         "id": 12741841876,
         "amenity": "drinking_water"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.8715261,
+          32.7350805
+        ]
+      },
+      "properties": {
+        "id": 14348090243,
+        "amenity": "drinking_water",
+        "covered": "no",
+        "fee": "no",
+        "indoor": "no",
+        "lit": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.3705882,
+          32.7838971
+        ]
+      },
+      "properties": {
+        "id": 14350967886,
+        "amenity": "drinking_water",
+        "covered": "yes",
+        "indoor": "no",
+        "lit": "yes"
+      }
     }
   ]
 }

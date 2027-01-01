@@ -184,6 +184,20 @@
         "id": 12870712701,
         "amenity": "drinking_water"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4014429,
+          33.4198374
+        ]
+      },
+      "properties": {
+        "id": 14305892678,
+        "amenity": "drinking_water"
+      }
     }
   ]
 }

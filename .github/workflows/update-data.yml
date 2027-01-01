@@ -24,6 +24,9 @@ jobs:
           node-version: 24.x
           cache: "npm"
 
+      - name: Install osmium
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+
       - name: Fetch updated water data
         run: npm run fetch-water-data
 

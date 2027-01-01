@@ -438,6 +438,20 @@
         "fee": "no",
         "name": "八重垣御神水"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.0410377,
+          35.0686484
+        ]
+      },
+      "properties": {
+        "id": 13931085954,
+        "amenity": "drinking_water"
+      }
     }
   ]
 }

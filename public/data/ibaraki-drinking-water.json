@@ -20,13 +20,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.1049674,
-          36.2770432
+          140.1049977,
+          36.2770089
         ]
       },
       "properties": {
         "id": 2206433775,
-        "amenity": "drinking_water"
+        "access": "yes",
+        "amenity": "drinking_water",
+        "bottle": "yes",
+        "fee": "no",
+        "wheelchair": "yes"
       }
     },
     {
@@ -578,13 +582,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.9505214,
-          36.1924283
+          139.9506693,
+          36.1922686
         ]
       },
       "properties": {
         "id": 7400577485,
-        "amenity": "drinking_water"
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "fotoshi": "Ja8gdOr0ieptUEbVx7Ab1Cum",
+        "ref:fotoshi": "6uJkpbKU1Rkdts11ex"
       }
     },
     {
@@ -875,6 +883,147 @@
         "id": 12699956304,
         "amenity": "drinking_water",
         "source": "Bing;survey"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9887318,
+          36.0228223
+        ]
+      },
+      "properties": {
+        "id": 14058321157,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9888444,
+          36.0216162
+        ]
+      },
+      "properties": {
+        "id": 14058331307,
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9863677,
+          36.023257
+        ]
+      },
+      "properties": {
+        "id": 14074542024,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9876136,
+          36.0143238
+        ]
+      },
+      "properties": {
+        "id": 14112036559,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9877449,
+          36.014391
+        ]
+      },
+      "properties": {
+        "id": 14112048165,
+        "amenity": "drinking_water",
+        "man_made": "water_tap"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9877699,
+          36.0138516
+        ]
+      },
+      "properties": {
+        "id": 14112050069,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9839767,
+          36.0191359
+        ]
+      },
+      "properties": {
+        "id": 14221914262,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9520972,
+          36.1904729
+        ]
+      },
+      "properties": {
+        "id": 14435252393,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "fotoshi:feature": "6uJkpbKU1Rkdts11ex",
+        "fotoshi:photo": "Ja8gdOr0ieptUEbVx7Ab1Cum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.952236,
+          36.1917753
+        ]
+      },
+      "properties": {
+        "id": 14533735113,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fotoshi": "FERT6eMmGF3GO17ibiTzTFqr",
+        "ref:fotoshi": "OAw62i2Vi3EpO4mkux",
+        "survey:date": "2026-12-30"
       }
     }
   ]

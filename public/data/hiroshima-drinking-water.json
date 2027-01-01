@@ -1182,8 +1182,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          132.4553331,
-          34.3927491
+          132.4552872,
+          34.392758
         ]
       },
       "properties": {
@@ -1259,7 +1259,8 @@
       "properties": {
         "id": 11274094933,
         "amenity": "drinking_water",
-        "check_date": "2023-10-02"
+        "check_date": "2023-10-02",
+        "fountain": "bubbler"
       }
     },
     {
@@ -1338,8 +1339,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          132.453927,
-          34.3980685
+          132.4539411,
+          34.3980248
         ]
       },
       "properties": {
@@ -1446,6 +1447,67 @@
       "properties": {
         "id": 13550964039,
         "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.3528608,
+          34.3801344
+        ]
+      },
+      "properties": {
+        "id": 13747011600,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.4637734,
+          34.3879269
+        ]
+      },
+      "properties": {
+        "id": 13998810419,
+        "amenity": "drinking_water",
+        "fountain": "bubbler"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.38395,
+          34.3694904
+        ]
+      },
+      "properties": {
+        "id": 14080959215,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.4605271,
+          34.3910427
+        ]
+      },
+      "properties": {
+        "id": 14200643059,
+        "amenity": "drinking_water",
+        "fountain": "drinking",
+        "indoor": "no"
       }
     }
   ]

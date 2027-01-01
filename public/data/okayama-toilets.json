@@ -256,7 +256,9 @@
       "properties": {
         "id": 3530077703,
         "element_type": "node",
+        "access": "customers",
         "amenity": "toilets",
+        "check_date": "2026-12-10",
         "source": "GSImaps/std"
       }
     },
@@ -373,6 +375,7 @@
         "id": 3672257548,
         "element_type": "node",
         "amenity": "toilets",
+        "check_date": "2026-12-10",
         "source": "survey"
       }
     },
@@ -3061,8 +3064,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.9727146,
-          34.6862682
+          133.972745,
+          34.6862718
         ]
       },
       "properties": {
@@ -3306,8 +3309,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.9176845,
-          34.6650324
+          133.917855,
+          34.6653047
         ]
       },
       "properties": {
@@ -3317,24 +3320,6 @@
         "changing_table": "yes",
         "level": "0",
         "toilets:disposal": "flush"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          133.9177077,
-          34.6648752
-        ]
-      },
-      "properties": {
-        "id": 13057633152,
-        "element_type": "node",
-        "amenity": "toilets",
-        "level": "-1",
-        "toilets:disposal": "flush",
-        "wheelchair": "yes"
       }
     },
     {
@@ -3721,8 +3706,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.6909404,
-          34.6224401
+          133.6910111,
+          34.6224656
         ]
       },
       "properties": {
@@ -3971,8 +3956,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.4228307,
-          34.6436977
+          133.4228073,
+          34.6436924
         ]
       },
       "properties": {
@@ -4153,6 +4138,346 @@
         "female": "yes",
         "male": "yes",
         "unisex": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.5370629,
+          34.3965353
+        ]
+      },
+      "properties": {
+        "id": 13705954188,
+        "element_type": "node",
+        "access": "customers",
+        "amenity": "toilets",
+        "female": "yes",
+        "male": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0323057,
+          34.6522756
+        ]
+      },
+      "properties": {
+        "id": 13710590124,
+        "element_type": "node",
+        "amenity": "toilets",
+        "male": "yes",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0323047,
+          34.6522428
+        ]
+      },
+      "properties": {
+        "id": 13710590125,
+        "element_type": "node",
+        "amenity": "toilets",
+        "female": "yes",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0322969,
+          34.6522252
+        ]
+      },
+      "properties": {
+        "id": 13710590126,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush",
+        "unisex": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0352723,
+          34.6543863
+        ]
+      },
+      "properties": {
+        "id": 13710590141,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.9210652,
+          34.6394864
+        ]
+      },
+      "properties": {
+        "id": 13738897484,
+        "element_type": "node",
+        "amenity": "toilets",
+        "changing_table": "no",
+        "check_date": "2026-04-13"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.5051861,
+          34.5047883
+        ]
+      },
+      "properties": {
+        "id": 13767324667,
+        "element_type": "node",
+        "access": "yes",
+        "amenity": "toilets",
+        "female": "yes",
+        "male": "yes",
+        "name": "公衆トイレ"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.1719531,
+          34.6193601
+        ]
+      },
+      "properties": {
+        "id": 13811208925,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.5412094,
+          34.6721659
+        ]
+      },
+      "properties": {
+        "id": 13849522152,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.635041,
+          34.616811
+        ]
+      },
+      "properties": {
+        "id": 13852932402,
+        "element_type": "node",
+        "access": "permissive",
+        "amenity": "toilets",
+        "female": "yes",
+        "male": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0311805,
+          34.6521703
+        ]
+      },
+      "properties": {
+        "id": 13860140664,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.6271818,
+          34.9169084
+        ]
+      },
+      "properties": {
+        "id": 13879568474,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.4787315,
+          34.4532698
+        ]
+      },
+      "properties": {
+        "id": 13890785040,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.335764,
+          35.1610005
+        ]
+      },
+      "properties": {
+        "id": 13959139521,
+        "element_type": "node",
+        "amenity": "toilets",
+        "check_date": "2026-06-23"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0899621,
+          34.664155
+        ]
+      },
+      "properties": {
+        "id": 13959425066,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0426899,
+          34.6608106
+        ]
+      },
+      "properties": {
+        "id": 13976544190,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.0399921,
+          34.66147
+        ]
+      },
+      "properties": {
+        "id": 13976544193,
+        "element_type": "node",
+        "amenity": "toilets",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.9082569,
+          34.6576749
+        ]
+      },
+      "properties": {
+        "id": 14028263025,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.8816115,
+          34.460953
+        ]
+      },
+      "properties": {
+        "id": 14506548868,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.883009,
+          34.4622484
+        ]
+      },
+      "properties": {
+        "id": 14506555823,
+        "element_type": "node",
+        "amenity": "toilets"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.1300702,
+          34.6027848
+        ]
+      },
+      "properties": {
+        "id": 14530747929,
+        "element_type": "node",
+        "amenity": "toilets"
       }
     },
     {
@@ -4535,25 +4860,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.059064,
-          34.61226008
-        ]
-      },
-      "properties": {
-        "id": 475215394,
-        "element_type": "way",
-        "amenity": "toilets",
-        "building": "yes",
-        "fee": "no",
-        "toilets:disposal": "pitlatrine",
-        "unisex": "yes"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           134.02786838000003,
           34.65078570000001
         ]
@@ -4618,16 +4924,19 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.04400084000002,
-          34.63004762
+          134.04399964,
+          34.63004162
         ]
       },
       "properties": {
         "id": 483154586,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "public",
+        "ele": "4.2",
+        "fee": "no",
+        "height": "3.6",
+        "source": "MLIT_PLATEAU bldg_d54bfea9-bcb3-4b94-8691-90c63ca1a4f3"
       }
     },
     {
@@ -4635,16 +4944,19 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.09530456,
-          34.61138184
+          134.0953029,
+          34.61137728
         ]
       },
       "properties": {
         "id": 484453168,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "public",
+        "ele": "4.9",
+        "fee": "no",
+        "height": "3.9",
+        "source": "MLIT_PLATEAU bldg_9fca0d11-f1c3-4f47-ba3d-de2d6be396dd"
       }
     },
     {
@@ -4726,8 +5038,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.05648586,
-          34.59580436
+          134.05648494,
+          34.59579374
         ]
       },
       "properties": {
@@ -4735,7 +5047,10 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes",
-        "fee": "no"
+        "ele": "3.7",
+        "fee": "no",
+        "height": "3.1",
+        "source": "MLIT_PLATEAU bldg_486935f5-828c-40cb-9bb8-bd7fce60fb83"
       }
     },
     {
@@ -4743,15 +5058,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.07050634,
-          34.74648434
+          134.0704617333333,
+          34.74649305
         ]
       },
       "properties": {
         "id": 499756770,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "41.9",
+        "height": "6.7",
+        "source": "MLIT_PLATEAU bldg_8fe3eee7-b6f3-4479-a36f-b3b0565e0886"
       }
     },
     {
@@ -4775,15 +5093,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.04916752,
-          34.62926428
+          134.04914246,
+          34.62927416
         ]
       },
       "properties": {
         "id": 506659003,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "15.4",
+        "height": "4.1",
+        "source": "MLIT_PLATEAU bldg_de8603d7-db58-4cb1-8c9b-6c01cd238340"
       }
     },
     {
@@ -4791,8 +5112,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.16527354285714,
-          34.65660918571429
+          134.16525324285715,
+          34.656548085714284
         ]
       },
       "properties": {
@@ -4861,15 +5182,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.05652393999998,
-          34.62987082000001
+          134.05655023999998,
+          34.62986138000001
         ]
       },
       "properties": {
         "id": 508594050,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "ele": "26.4",
+        "height": "4.3",
+        "source": "MLIT_PLATEAU bldg_b1d97d53-87f8-4282-b160-1a465dc3038d"
       }
     },
     {
@@ -4910,16 +5234,19 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.06165729999998,
-          34.64360132
+          134.06166172000002,
+          34.64359938
         ]
       },
       "properties": {
         "id": 533333527,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "toilets",
+        "ele": "2.6",
+        "fee": "no",
+        "height": "3.3",
+        "source": "MLIT_PLATEAU bldg_50d703ff-67ed-480c-86d9-406785648777"
       }
     },
     {
@@ -4982,6 +5309,7 @@
       "properties": {
         "id": 538655336,
         "element_type": "way",
+        "access": "yes",
         "amenity": "toilets",
         "building": "yes",
         "fee": "no"
@@ -5009,16 +5337,20 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.98724284,
-          34.60639408
+          133.9872141,
+          34.606401659999996
         ]
       },
       "properties": {
         "id": 541485599,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "commercial",
+        "building:levels": "2",
+        "ele": "2.8",
+        "fee": "no",
+        "source": "MLIT_PLATEAU bldg_e2557c0d-7bbb-416d-8f70-4e8ceeef76b0",
+        "start_date": "1990"
       }
     },
     {
@@ -5026,16 +5358,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.98086278,
-          34.60642466
+          133.98086859999998,
+          34.60643076
         ]
       },
       "properties": {
         "id": 541485659,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "public",
+        "ele": "2.8",
+        "fee": "no",
+        "source": "MLIT_PLATEAU bldg_0b5a2f73-8a34-4817-b08d-da9eb4ddf608"
       }
     },
     {
@@ -5043,8 +5377,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.05543732,
-          34.629324079999996
+          134.05544904,
+          34.62932436
         ]
       },
       "properties": {
@@ -5052,7 +5386,10 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes",
-        "fee": "no"
+        "ele": "26.8",
+        "fee": "no",
+        "height": "4.1",
+        "source": "MLIT_PLATEAU bldg_1daf1717-d0e9-431c-8fef-8652c6b994f8"
       }
     },
     {
@@ -5141,16 +5478,19 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.07306172,
-          34.59160836
+          134.07305535555557,
+          34.591573733333334
         ]
       },
       "properties": {
         "id": 570589741,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes",
-        "fee": "no"
+        "building": "public",
+        "ele": "74.5",
+        "fee": "no",
+        "height": "9.6",
+        "source": "MLIT_PLATEAU bldg_1ab391e5-5c85-4b92-9bd5-f1687b0c229d"
       }
     },
     {
@@ -5158,15 +5498,36 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.0759335,
-          34.59085402
+          134.07593168,
+          34.59087034
         ]
       },
       "properties": {
         "id": 570589746,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "130.7",
+        "height": "3.6",
+        "source": "MLIT_PLATEAU bldg_1646cd28-aa8b-4917-80c6-483ddd062894"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.92796523333334,
+          34.66486324444445
+        ]
+      },
+      "properties": {
+        "id": 570848230,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "building:levels": "1",
+        "toilets:disposal": "flush"
       }
     },
     {
@@ -5761,8 +6122,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.82678934,
-          34.686121099999994
+          133.82678862,
+          34.6861317
         ]
       },
       "properties": {
@@ -5770,7 +6131,9 @@
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes",
-        "source": "Bing"
+        "ele": "5.8",
+        "height": "3.3",
+        "source": "MLIT_PLATEAU bldg_61a39d39-664b-4339-a546-43370a5a0fba"
       }
     },
     {
@@ -6578,6 +6941,25 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          133.59518614,
+          34.62400226
+        ]
+      },
+      "properties": {
+        "id": 720203874,
+        "element_type": "way",
+        "access": "yes",
+        "amenity": "toilets",
+        "building": "toilets",
+        "female": "yes",
+        "male": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           134.08022506,
           34.79872758
         ]
@@ -6665,6 +7047,22 @@
       },
       "properties": {
         "id": 722831200,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.9150161857143,
+          34.67919425714286
+        ]
+      },
+      "properties": {
+        "id": 737737942,
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes"
@@ -6975,6 +7373,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          134.33514616666668,
+          35.18062881666667
+        ]
+      },
+      "properties": {
+        "id": 880822998,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           134.07736433333335,
           35.192923283333336
         ]
@@ -7023,15 +7437,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.09595664,
-          34.61070228
+          134.09594736,
+          34.610696659999995
         ]
       },
       "properties": {
         "id": 937005598,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "20.5",
+        "height": "4.8",
+        "source": "MLIT_PLATEAU bldg_ac4f87fd-9787-4e58-a3df-f1619650ad09"
       }
     },
     {
@@ -7182,16 +7599,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.87142275454545,
-          34.69512475454546
+          133.87145336,
+          34.69514876
         ]
       },
       "properties": {
         "id": 1120012069,
         "element_type": "way",
+        "access": "customers",
         "amenity": "toilets",
-        "building": "yes",
-        "check_date": "2026-01-10"
+        "building": "retail",
+        "building:levels": "2",
+        "check_date": "2026-01-10",
+        "ele": "19.4",
+        "height": "6.4",
+        "source": "MLIT_PLATEAU bldg_2358c8f1-f27e-4cf8-bb6b-f2d042941454",
+        "start_date": "1993",
+        "toilets:disposal": "flush",
+        "wheelchair": "yes"
       }
     },
     {
@@ -7199,15 +7624,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.87167296,
-          34.69529986
+          133.87170116,
+          34.695299059999996
         ]
       },
       "properties": {
         "id": 1120012070,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "building:levels": "2",
+        "ele": "19.6",
+        "height": "3.5",
+        "source": "MLIT_PLATEAU bldg_dfc27765-6ac9-4b85-a30b-c16f0437dedc",
+        "start_date": "1993",
+        "toilets:disposal": "flush"
       }
     },
     {
@@ -7215,16 +7646,21 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.87374334117646,
-          34.692186694117645
+          133.87376378000002,
+          34.69223786
         ]
       },
       "properties": {
         "id": 1120012792,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "retail",
+        "building": "toilets",
+        "building:levels": "2",
         "changing_table": "yes",
+        "ele": "19.1",
+        "height": "6.9",
+        "source": "MLIT_PLATEAU bldg_52dc8430-c989-4c1a-8bf6-8b49ece42809",
+        "start_date": "1993",
         "toilets:disposal": "flush",
         "wheelchair": "yes"
       }
@@ -7463,8 +7899,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.87877058,
-          34.60608472
+          133.87876618,
+          34.60608722
         ]
       },
       "properties": {
@@ -7472,8 +7908,10 @@
         "element_type": "way",
         "access": "private",
         "amenity": "toilets",
-        "building": "yes",
+        "building": "public",
         "changing_table": "yes",
+        "ele": "0.8",
+        "source": "MLIT_PLATEAU bldg_b283cb2d-cfb7-478e-bab0-74266b5ed6c1",
         "unisex": "yes",
         "wheelchair": "yes"
       }
@@ -7499,15 +7937,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.00674171999998,
-          34.663979340000004
+          134.00675010000003,
+          34.6639767
         ]
       },
       "properties": {
         "id": 1218731288,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "ele": "1.8",
+        "source": "MLIT_PLATEAU bldg_9957cc9f-f1ba-4a4e-9663-d0c0a868f63b"
       }
     },
     {
@@ -7551,15 +7991,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.86173860000002,
-          34.54403762
+          133.86174997999998,
+          34.54404215999999
         ]
       },
       "properties": {
         "id": 1228817285,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "1.8",
+        "height": "3.1",
+        "source": "MLIT_PLATEAU bldg_d2cbfa70-5f41-468b-9329-48b75250a2eb"
       }
     },
     {
@@ -7583,15 +8026,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.88738572000003,
-          34.5470485
+          133.88741428,
+          34.547040280000004
         ]
       },
       "properties": {
         "id": 1232056177,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "ele": "1",
+        "height": "3",
+        "source": "MLIT_PLATEAU bldg_fe529459-62d1-40bc-ace3-0b100c52ada1"
       }
     },
     {
@@ -7759,8 +8205,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.86891744,
-          34.5916303
+          133.86891768,
+          34.591630380000005
         ]
       },
       "properties": {
@@ -7768,7 +8214,9 @@
         "element_type": "way",
         "access": "private",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "ele": "0.7",
+        "source": "MLIT_PLATEAU bldg_a13b0f05-f03e-4bf8-b97d-0a903c3f2378"
       }
     },
     {
@@ -7808,15 +8256,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.83940476000004,
-          34.62285474
+          133.8394042909091,
+          34.622862781818185
         ]
       },
       "properties": {
         "id": 1290354076,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "66.5",
+        "source": "MLIT_PLATEAU bldg_d177bb65-6ece-4717-a73b-533205d610ac"
       }
     },
     {
@@ -7824,15 +8274,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.84725096,
-          34.6422953
+          133.84726583999998,
+          34.64229566000001
         ]
       },
       "properties": {
         "id": 1291653750,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "ele": "1.8",
+        "source": "MLIT_PLATEAU bldg_8eb33351-a357-48f4-86ce-499bd462fbe7"
       }
     },
     {
@@ -7856,15 +8308,33 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.93696415999997,
-          34.62443721999999
+          134.15024587999997,
+          34.79535768
+        ]
+      },
+      "properties": {
+        "id": 1295996250,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.93696986,
+          34.62443596000001
         ]
       },
       "properties": {
         "id": 1296816702,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "1.1",
+        "source": "MLIT_PLATEAU bldg_eb53fb29-9730-4570-a434-b1e8ba79728f"
       }
     },
     {
@@ -7890,15 +8360,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.01902836000002,
-          34.63044696
+          134.01904322000001,
+          34.63044678
         ]
       },
       "properties": {
         "id": 1302172518,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "yes",
+        "ele": "0.3",
+        "source": "MLIT_PLATEAU bldg_d6b03a60-7474-4c1e-b70e-ac620d152902"
       }
     },
     {
@@ -7926,15 +8398,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          134.01156827999998,
-          34.66149557999999
+          134.0115769,
+          34.66151144
         ]
       },
       "properties": {
         "id": 1304608925,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "ele": "1.5",
+        "height": "3.3",
+        "source": "MLIT_PLATEAU bldg_cb802f27-9304-43b4-93a1-9dcb4f85d53a"
       }
     },
     {
@@ -7942,15 +8417,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.86482603999997,
-          34.76535452
+          133.86483418,
+          34.76533924
         ]
       },
       "properties": {
         "id": 1311142226,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "253.7",
+        "height": "4.6",
+        "source": "MLIT_PLATEAU bldg_dda78a15-a8d6-40ef-aa2a-c96a17b8d4e6"
       }
     },
     {
@@ -7958,15 +8436,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.86523979999998,
-          34.76707656
+          133.86523691999997,
+          34.76707692
         ]
       },
       "properties": {
         "id": 1311142233,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "253.8",
+        "height": "4.7",
+        "source": "MLIT_PLATEAU bldg_b88468fd-d6ed-4d28-8245-f3a6ab098781"
       }
     },
     {
@@ -8002,6 +8483,22 @@
         "building": "yes",
         "building:levels": "1",
         "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.908697635,
+          34.67702931
+        ]
+      },
+      "properties": {
+        "id": 1314783060,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
       }
     },
     {
@@ -8089,15 +8586,17 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.93242168,
-          34.77123176
+          133.93242289999998,
+          34.77123522
         ]
       },
       "properties": {
         "id": 1321838726,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "train_station"
+        "building": "toilets",
+        "ele": "33.7",
+        "source": "MLIT_PLATEAU bldg_43db2128-32b4-4d1f-ac6e-344e99cb48e8"
       }
     },
     {
@@ -8105,15 +8604,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.96482192000002,
-          34.716969999999996
+          133.96483766,
+          34.71697446
         ]
       },
       "properties": {
         "id": 1322474853,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "ele": "12.8",
+        "height": "3.6",
+        "source": "MLIT_PLATEAU bldg_57c0ef4f-71f3-414e-8f6f-c3f8d6b38fd9"
       }
     },
     {
@@ -8153,15 +8655,18 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.79606701999995,
-          34.69386474
+          133.79607027999998,
+          34.69386970000001
         ]
       },
       "properties": {
         "id": 1369553342,
         "element_type": "way",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "public",
+        "ele": "7.6",
+        "height": "3.3",
+        "source": "MLIT_PLATEAU bldg_e073d025-fe2b-49b2-a072-8205a60ea30c"
       }
     },
     {
@@ -8670,6 +9175,22 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          133.44042556,
+          34.58624632
+        ]
+      },
+      "properties": {
+        "id": 1444824316,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           133.59030842,
           34.4732971
         ]
@@ -8783,8 +9304,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.99887231999998,
-          34.577917119999995
+          133.9988726,
+          34.577920819999996
         ]
       },
       "properties": {
@@ -8792,7 +9313,10 @@
         "element_type": "way",
         "access": "yes",
         "amenity": "toilets",
-        "building": "yes"
+        "building": "toilets",
+        "ele": "263.5",
+        "height": "4.4",
+        "source": "MLIT_PLATEAU bldg_ff4d3c74-f699-4182-8602-3ec9b6db6edc"
       }
     },
     {
@@ -8912,8 +9436,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          133.42524889999999,
-          34.647663200000004
+          133.4251744,
+          34.6476556
         ]
       },
       "properties": {
@@ -9030,6 +9554,241 @@
       },
       "properties": {
         "id": 1491266446,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.17349714000002,
+          34.770614439999996
+        ]
+      },
+      "properties": {
+        "id": 1495844849,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.16555300000002,
+          34.65783938
+        ]
+      },
+      "properties": {
+        "id": 1504038935,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "toilets:disposal": "flush"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.63555204,
+          34.6163126
+        ]
+      },
+      "properties": {
+        "id": 1517568840,
+        "element_type": "way",
+        "access": "permissive",
+        "amenity": "toilets",
+        "building": "toilets",
+        "female": "yes",
+        "male": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.51104565999998,
+          34.66200646
+        ]
+      },
+      "properties": {
+        "id": 1520602306,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.48355569999998,
+          34.46571769999999
+        ]
+      },
+      "properties": {
+        "id": 1523978878,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.05912640000003,
+          34.61230766
+        ]
+      },
+      "properties": {
+        "id": 1525357796,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "public",
+        "ele": "33.6",
+        "fee": "no",
+        "height": "6.2",
+        "source": "MLIT_PLATEAU bldg_0cb8fe6f-5e56-472b-85d5-fdcd49a49735",
+        "toilets:disposal": "pitlatrine",
+        "unisex": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.91834664,
+          34.677974739999996
+        ]
+      },
+      "properties": {
+        "id": 1549553366,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "ele": "3.9",
+        "height": "11.5",
+        "source": "MLIT_PLATEAU bldg_7f392675-5173-4461-ad3f-0927a5297bc3"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.91929381999998,
+          34.67941476
+        ]
+      },
+      "properties": {
+        "id": 1549553401,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "public",
+        "ele": "4.1",
+        "height": "3.6",
+        "source": "MLIT_PLATEAU bldg_473cddc6-dc68-4fd0-b5e5-1a62686d4e6f"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.91534334,
+          34.67907708
+        ]
+      },
+      "properties": {
+        "id": 1549553412,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "public",
+        "ele": "3.5",
+        "source": "MLIT_PLATEAU bldg_6f51fdce-466a-49db-8b1d-14926bfbe276"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.91451664,
+          34.68027188
+        ]
+      },
+      "properties": {
+        "id": 1549553541,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "yes",
+        "ele": "3.4",
+        "height": "3.4",
+        "source": "MLIT_PLATEAU bldg_f856e94d-16e2-44d0-b610-dc2e77e10871"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.9191983,
+          34.67944124
+        ]
+      },
+      "properties": {
+        "id": 1549553649,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "public",
+        "ele": "4",
+        "height": "9.3",
+        "source": "MLIT_PLATEAU bldg_4ca86f10-dd27-43c4-a79e-368fd03014ca"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.91541456,
+          34.679067380000006
+        ]
+      },
+      "properties": {
+        "id": 1549553751,
+        "element_type": "way",
+        "amenity": "toilets",
+        "building": "public",
+        "ele": "3.5",
+        "height": "8.2",
+        "source": "MLIT_PLATEAU bldg_27a277e1-e8de-4ac0-9a9d-8cffc7c97fec"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.7039573,
+          34.755752622222225
+        ]
+      },
+      "properties": {
+        "id": 1581132654,
         "element_type": "way",
         "amenity": "toilets",
         "building": "yes"

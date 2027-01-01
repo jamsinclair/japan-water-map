@@ -402,8 +402,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8285281,
-          38.9190053
+          139.8286102,
+          38.9189827
         ]
       },
       "properties": {
@@ -418,8 +418,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          139.8283161,
-          38.9193967
+          139.8282994,
+          38.9194071
         ]
       },
       "properties": {
@@ -630,6 +630,549 @@
         "access": "yes",
         "amenity": "drinking_water",
         "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.9098456,
+          39.012981
+        ]
+      },
+      "properties": {
+        "id": 14337998001,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "lit": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8476113,
+          38.8892465
+        ]
+      },
+      "properties": {
+        "id": 14338151354,
+        "amenity": "drinking_water",
+        "covered": "no",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8609477,
+          38.9201705
+        ]
+      },
+      "properties": {
+        "id": 14459941898,
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8624789,
+          38.9181587
+        ]
+      },
+      "properties": {
+        "id": 14459949899,
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8631105,
+          38.918035
+        ]
+      },
+      "properties": {
+        "id": 14507858159,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8643284,
+          38.9161166
+        ]
+      },
+      "properties": {
+        "id": 14507873108,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8618692,
+          38.914638
+        ]
+      },
+      "properties": {
+        "id": 14507873560,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8525003,
+          38.9116627
+        ]
+      },
+      "properties": {
+        "id": 14513884693,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8462875,
+          38.9095897
+        ]
+      },
+      "properties": {
+        "id": 14513890160,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8485053,
+          38.9087539
+        ]
+      },
+      "properties": {
+        "id": 14513891345,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8584639,
+          38.9055275
+        ]
+      },
+      "properties": {
+        "id": 14513898715,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8623242,
+          38.9146484
+        ]
+      },
+      "properties": {
+        "id": 14513899576,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8555654,
+          38.9071646
+        ]
+      },
+      "properties": {
+        "id": 14513929412,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8542736,
+          38.9062058
+        ]
+      },
+      "properties": {
+        "id": 14513936478,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8504275,
+          38.9138428
+        ]
+      },
+      "properties": {
+        "id": 14513938281,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.853009,
+          38.9080441
+        ]
+      },
+      "properties": {
+        "id": 14513948049,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8485556,
+          38.9160011
+        ]
+      },
+      "properties": {
+        "id": 14513952913,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8467185,
+          38.9146566
+        ]
+      },
+      "properties": {
+        "id": 14513964642,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8499286,
+          38.9161549
+        ]
+      },
+      "properties": {
+        "id": 14513973112,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8538608,
+          38.9255537
+        ]
+      },
+      "properties": {
+        "id": 14517583878,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8573245,
+          38.9233064
+        ]
+      },
+      "properties": {
+        "id": 14517624085,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8582208,
+          38.9263058
+        ]
+      },
+      "properties": {
+        "id": 14517644514,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8561529,
+          38.9212017
+        ]
+      },
+      "properties": {
+        "id": 14517672367,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8515353,
+          38.9185805
+        ]
+      },
+      "properties": {
+        "id": 14517683884,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8574685,
+          38.9159051
+        ]
+      },
+      "properties": {
+        "id": 14517689431,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8556213,
+          38.9179089
+        ]
+      },
+      "properties": {
+        "id": 14517689601,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8540156,
+          38.9148592
+        ]
+      },
+      "properties": {
+        "id": 14517721503,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8472207,
+          38.9319144
+        ]
+      },
+      "properties": {
+        "id": 14517762885,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8546472,
+          38.9324359
+        ]
+      },
+      "properties": {
+        "id": 14517778374,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8518471,
+          38.9293935
+        ]
+      },
+      "properties": {
+        "id": 14517781978,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8510527,
+          38.9310952
+        ]
+      },
+      "properties": {
+        "id": 14517783422,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8480009,
+          38.9287202
+        ]
+      },
+      "properties": {
+        "id": 14519940062,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.8489181,
+          38.9291843
+        ]
+      },
+      "properties": {
+        "id": 14519949610,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.84489,
+          38.9291169
+        ]
+      },
+      "properties": {
+        "id": 14519950532,
+        "amenity": "drinking_water",
+        "fee": "no",
+        "seasonal": "yes"
       }
     }
   ]

@@ -529,6 +529,127 @@
         "id": 13323415052,
         "amenity": "drinking_water"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.6142751,
+          33.3951069
+        ]
+      },
+      "properties": {
+        "id": 13678977507,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9616047,
+          33.9448112
+        ]
+      },
+      "properties": {
+        "id": 14075824742,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.9642117,
+          33.9476771
+        ]
+      },
+      "properties": {
+        "id": 14075848062,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.2418794,
+          33.5830744
+        ]
+      },
+      "properties": {
+        "id": 14098460207,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.2423132,
+          33.5828849
+        ]
+      },
+      "properties": {
+        "id": 14098490414,
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4418597,
+          33.5215997
+        ]
+      },
+      "properties": {
+        "id": 14177605962,
+        "access": "yes",
+        "amenity": "drinking_water",
+        "fee": "no",
+        "operator": "水飲み器",
+        "seasonal": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4380993,
+          33.526757
+        ]
+      },
+      "properties": {
+        "id": 14188854312,
+        "access": "yes",
+        "amenity": "drinking_water"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4004692,
+          33.5488097
+        ]
+      },
+      "properties": {
+        "id": 14531150531,
+        "amenity": "drinking_water",
+        "check_date": "2026-12-29"
+      }
     }
   ]
 }

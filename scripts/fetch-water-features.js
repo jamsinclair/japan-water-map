@@ -1,7 +1,16 @@
+import { execFile } from "child_process";
+import { createReadStream } from "fs";
 import fs from "fs/promises";
+import os from "os";
 import path from "path";
+import { createInterface } from "readline";
+import { parseArgs, promisify } from "util";
 
-const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+const run = promisify(execFile);
+
+// Daily OpenStreetMap extract of Japan, about 2.6 GB
+const EXTRACT_URL =
+  "https://download.geofabrik.de/asia/japan/japan-latest.osm.pbf";
 
 // All 47 Japanese prefectures using Japanese names (as found in OSM)
 const PREFECTURE_MAP = {
@@ -54,260 +63,241 @@ const PREFECTURE_MAP = {
   沖縄県: "okinawa",
 };
 
-const PREFECTURES = Object.keys(PREFECTURE_MAP);
+const DATA_DIR = path.join(process.cwd(), "public/data");
 
-async function fetchWithRetry(url, options, maxRetries = 3) {
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      const response = await fetch(url, options);
+async function downloadExtract(filepath) {
+  console.log(`Downloading ${EXTRACT_URL}...`);
+  await run("curl", [
+    "--fail",
+    "--silent",
+    "--show-error",
+    "--location",
+    "--retry",
+    "3",
+    "--output",
+    filepath,
+    EXTRACT_URL,
+  ]);
+}
 
-      if (response.ok) {
-        return response;
+// Reduces the extract to the amenities and prefecture boundaries, and converts
+// those to GeoJSON with one feature per line
+async function filterExtract(extractPath, workDir) {
+  const filteredPath = path.join(workDir, "filtered.osm.pbf");
+  const geoJsonPath = path.join(workDir, "filtered.geojsonseq");
+
+  console.log("Filtering the extract...");
+  await run("osmium", [
+    "tags-filter",
+    "--no-progress",
+    "--overwrite",
+    `--output=${filteredPath}`,
+    extractPath,
+    "n/amenity=drinking_water",
+    "nw/amenity=toilets",
+    "r/admin_level=4",
+  ]);
+  await run("osmium", [
+    "export",
+    "--no-progress",
+    "--overwrite",
+    "--attributes=type,id",
+    "--format-option=print_record_separator=false",
+    `--output=${geoJsonPath}`,
+    filteredPath,
+  ]);
+
+  return geoJsonPath;
+}
+
+// Average of the nodes of a way
+function getCenter(nodes) {
+  const sum = (index) => nodes.reduce((total, node) => total + node[index], 0);
+  return [sum(0) / nodes.length, sum(1) / nodes.length];
+}
+
+function getPointCoordinates({ type, coordinates }) {
+  switch (type) {
+    case "Point":
+      return coordinates;
+    case "LineString":
+      return getCenter(coordinates);
+    case "Polygon":
+      return getCenter(coordinates[0]);
+    case "MultiPolygon":
+      return getCenter(coordinates[0][0]);
+  }
+}
+
+async function readFeatures(geoJsonPath) {
+  const boundaries = new Map();
+  const drinkingWater = new Map();
+  const toilets = new Map();
+
+  const lines = createInterface({ input: createReadStream(geoJsonPath) });
+  for await (const line of lines) {
+    if (!line) continue;
+
+    const { geometry, properties } = JSON.parse(line);
+    const { "@type": type, "@id": id, ...tags } = properties;
+
+    if (type === "relation") {
+      if (tags.admin_level === "4" && tags.name in PREFECTURE_MAP) {
+        boundaries.set(tags.name, toPolygons(geometry));
       }
+      continue;
+    }
 
-      // Handle 429 Too Many Requests specifically
-      if (response.status === 429) {
-        const retryAfter = response.headers.get("Retry-After");
-        let delay;
+    // Osmium outputs closed ways as both a line and a polygon. Keep the line,
+    // which has the nodes in their original order.
+    const key = `${type}/${id}`;
 
-        if (retryAfter) {
-          // Retry-After can be in seconds or HTTP date
-          const retryAfterSeconds = parseInt(retryAfter, 10);
-          if (!isNaN(retryAfterSeconds)) {
-            // It's a number of seconds
-            delay = retryAfterSeconds * 1000;
-          } else {
-            // It's an HTTP date, calculate the difference
-            const retryDate = new Date(retryAfter);
-            delay = Math.max(0, retryDate.getTime() - Date.now());
-          }
-        } else {
-          // No Retry-After header, use exponential backoff with longer delays for 429
-          delay = Math.pow(2, attempt - 1) * 10000; // Start at 10s, then 20s, 40s
-        }
-
-        console.log(
-          `Rate limited (429). Retrying in ${Math.round(delay / 1000)}s...`,
-        );
-
-        if (attempt < maxRetries) {
-          await new Promise((resolve) => setTimeout(resolve, delay + 1000)); // Add 1s buffer
-          continue;
-        }
-      }
-
-      // For other HTTP errors, throw immediately
-      throw new Error(`HTTP error! status: ${response.status}`);
-    } catch (error) {
-      console.log(`Attempt ${attempt} failed:`, error.message);
-
-      if (attempt === maxRetries) {
-        throw error;
-      }
-
-      // For non-HTTP errors (network issues, etc.), use standard exponential backoff
-      const delay = Math.pow(2, attempt - 1) * 10000; // Start at 10s, then 20s, 40s
-      console.log(`Retrying in ${delay}ms...`);
-      await new Promise((resolve) => setTimeout(resolve, delay));
+    if (type === "node" && tags.amenity === "drinking_water") {
+      drinkingWater.set(key, {
+        type,
+        id,
+        geometry,
+        properties: { id, ...tags },
+      });
+    } else if (tags.amenity === "toilets") {
+      if (toilets.has(key) && geometry.type !== "LineString") continue;
+      toilets.set(key, {
+        type,
+        id,
+        geometry,
+        properties: { id, element_type: type, ...tags },
+      });
     }
   }
+
+  return {
+    boundaries,
+    drinkingWater: toPoints(drinkingWater),
+    toilets: toPoints(toilets),
+  };
 }
 
-async function fetchDrinkingWaterForPrefecture(prefecture) {
-  const query = `
-    [out:json][timeout:60];
-    (
-      area["name"="${prefecture}"]["admin_level"="4"];
-    )->.searchArea;
-    (
-      node["amenity"="drinking_water"](area.searchArea);
-    );
-    out geom;
-  `;
-
-  try {
-    console.log(`Fetching drinking water data for ${prefecture}...`);
-
-    const response = await fetchWithRetry(OVERPASS_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: `data=${encodeURIComponent(query)}`,
-    });
-
-    const data = await response.json();
-
-    // Convert to GeoJSON
-    const geoJson = {
-      type: "FeatureCollection",
-      features: data.elements.map((element) => ({
-        type: "Feature",
-        geometry: {
-          type: "Point",
-          coordinates: [element.lon, element.lat],
-        },
-        properties: {
-          id: element.id,
-          ...element.tags,
-        },
-      })),
-    };
-
-    console.log(
-      `Found ${geoJson.features.length} drinking water points in ${prefecture}`,
-    );
-    return geoJson;
-  } catch (error) {
-    console.error(`Error fetching data for ${prefecture}:`, error);
-    return null;
-  }
+// Nodes first, then ways, both by id. A stable order keeps the diffs small.
+function toPoints(elements) {
+  return [...elements.values()]
+    .sort((a, b) => a.type.localeCompare(b.type) || a.id - b.id)
+    .map(({ geometry, properties }) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: getPointCoordinates(geometry) },
+      properties,
+    }));
 }
 
-async function fetchToiletsForPrefecture(prefecture) {
-  const query = `
-    [out:json][timeout:60];
-    (
-      area["name"="${prefecture}"]["admin_level"="4"];
-    )->.searchArea;
-    (
-      nwr["amenity"="toilets"](area.searchArea);
-    );
-    out geom;
-  `;
+function toPolygons({ type, coordinates }) {
+  const polygons = type === "Polygon" ? [coordinates] : coordinates;
+  return polygons.map((rings) => {
+    let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [lon, lat] of rings[0]) {
+      west = Math.min(west, lon);
+      south = Math.min(south, lat);
+      east = Math.max(east, lon);
+      north = Math.max(north, lat);
+    }
+    return { rings, west, south, east, north };
+  });
+}
 
-  try {
-    console.log(`Fetching toilet data for ${prefecture}...`);
+// Ray casting. Counting the crossings of all rings also handles holes.
+function isInPolygon([lon, lat], { rings, west, south, east, north }) {
+  if (lon < west || lon > east || lat < south || lat > north) return false;
 
-    const response = await fetchWithRetry(OVERPASS_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: `data=${encodeURIComponent(query)}`,
-    });
-
-    const data = await response.json();
-
-    // Convert to GeoJSON, handling different geometry types
-    const geoJson = {
-      type: "FeatureCollection",
-      features: data.elements
-        .map((element) => {
-          let coordinates;
-
-          if (element.type === "node" && element.lat && element.lon) {
-            // Node with direct coordinates
-            coordinates = [element.lon, element.lat];
-          } else if (element.type === "way" && element.geometry) {
-            // Way - calculate centroid from nodes
-            const lons = element.geometry.map((node) => node.lon);
-            const lats = element.geometry.map((node) => node.lat);
-            const avgLon = lons.reduce((a, b) => a + b, 0) / lons.length;
-            const avgLat = lats.reduce((a, b) => a + b, 0) / lats.length;
-            coordinates = [avgLon, avgLat];
-          } else if (element.center) {
-            // Some elements have a center property
-            coordinates = [element.center.lon, element.center.lat];
-          } else {
-            // Skip elements without usable coordinates
-            return null;
-          }
-
-          return {
-            type: "Feature",
-            geometry: {
-              type: "Point",
-              coordinates: coordinates,
-            },
-            properties: {
-              id: element.id,
-              element_type: element.type,
-              ...element.tags,
-            },
-          };
-        })
-        .filter((feature) => feature !== null), // Remove null entries
-    };
-
-    console.log(`Found ${geoJson.features.length} toilets in ${prefecture}`);
-    return geoJson;
-  } catch (error) {
-    console.error(`Error fetching toilet data for ${prefecture}:`, error);
-    return null;
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const [lonA, latA] = ring[i - 1];
+      const [lonB, latB] = ring[i];
+      if (
+        latA > lat !== latB > lat &&
+        lon < ((lonB - lonA) * (lat - latA)) / (latB - latA) + lonA
+      ) {
+        inside = !inside;
+      }
+    }
   }
+  return inside;
+}
+
+// Returns the points of each prefecture, by its Japanese name
+function groupByPrefecture(points, boundaries) {
+  const groups = new Map([...boundaries.keys()].map((name) => [name, []]));
+  let outsideCount = 0;
+
+  for (const point of points) {
+    const { coordinates } = point.geometry;
+    const match = [...boundaries].find(([, polygons]) =>
+      polygons.some((polygon) => isInPolygon(coordinates, polygon)),
+    );
+    if (match) {
+      groups.get(match[0]).push(point);
+    } else {
+      outsideCount++;
+    }
+  }
+
+  if (outsideCount > 0) {
+    console.log(`Ignored ${outsideCount} points outside of all prefectures`);
+  }
+  return groups;
 }
 
 async function main() {
-  // Create data directory
-  const dataDir = path.join(process.cwd(), "public/data");
-  await fs.mkdir(dataDir, { recursive: true });
+  // --file uses an extract that is already downloaded
+  const { values: options } = parseArgs({
+    options: { file: { type: "string" } },
+  });
 
-  // Track failed prefectures
-  const failedWaterPrefectures = [];
-  const failedToiletPrefectures = [];
+  const workDir = await fs.mkdtemp(path.join(os.tmpdir(), "water-map-"));
 
-  // Process each prefecture
-  for (const prefecture of PREFECTURES) {
-    // Fetch drinking water data
-    const drinkingWaterData = await fetchDrinkingWaterForPrefecture(prefecture);
+  try {
+    const extractPath = options.file ?? path.join(workDir, "japan.osm.pbf");
+    if (!options.file) await downloadExtract(extractPath);
 
-    if (drinkingWaterData) {
-      const filename = `${PREFECTURE_MAP[prefecture]}-drinking-water.json`;
-      const filepath = path.join(dataDir, filename);
+    const geoJsonPath = await filterExtract(extractPath, workDir);
+    const { boundaries, drinkingWater, toilets } =
+      await readFeatures(geoJsonPath);
 
+    const missing = Object.keys(PREFECTURE_MAP).filter(
+      (name) => !boundaries.has(name),
+    );
+    if (missing.length > 0) {
+      throw new Error(`No boundary found for: ${missing.join(", ")}`);
+    }
+
+    const files = [];
+    for (const [suffix, points] of [
+      ["drinking-water", drinkingWater],
+      ["toilets", toilets],
+    ]) {
+      for (const [name, features] of groupByPrefecture(points, boundaries)) {
+        const filename = `${PREFECTURE_MAP[name]}-${suffix}.json`;
+        if (features.length === 0) {
+          throw new Error(`No points found for ${filename}`);
+        }
+        files.push({ filename, features });
+      }
+    }
+
+    // Only write once everything is known to be complete
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    for (const { filename, features } of files) {
       await fs.writeFile(
-        filepath,
-        JSON.stringify(drinkingWaterData, null, 2) + "\n",
+        path.join(DATA_DIR, filename),
+        JSON.stringify({ type: "FeatureCollection", features }, null, 2) + "\n",
       );
-      console.log(`Saved ${filename}`);
-    } else {
-      failedWaterPrefectures.push(prefecture);
+      console.log(`Saved ${filename} (${features.length} points)`);
     }
-
-    // Rate limiting - wait 2 seconds between requests
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-
-    // Fetch toilet data
-    const toiletData = await fetchToiletsForPrefecture(prefecture);
-
-    if (toiletData) {
-      const filename = `${PREFECTURE_MAP[prefecture]}-toilets.json`;
-      const filepath = path.join(dataDir, filename);
-
-      await fs.writeFile(filepath, JSON.stringify(toiletData, null, 2) + "\n");
-      console.log(`Saved ${filename}`);
-    } else {
-      failedToiletPrefectures.push(prefecture);
-    }
-
-    // Rate limiting - wait 2 seconds between requests
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-  }
-
-  console.log("All prefectures processed!");
-
-  // Log failed prefectures
-  if (failedWaterPrefectures.length > 0) {
-    console.log(
-      `\nFailed to fetch drinking water data for ${failedWaterPrefectures.length} prefectures:`,
-    );
-    console.log(failedWaterPrefectures.join(", "));
-  }
-
-  if (failedToiletPrefectures.length > 0) {
-    console.log(
-      `\nFailed to fetch toilet data for ${failedToiletPrefectures.length} prefectures:`,
-    );
-    console.log(failedToiletPrefectures.join(", "));
-  }
-
-  if (
-    failedWaterPrefectures.length === 0 &&
-    failedToiletPrefectures.length === 0
-  ) {
-    console.log("\nAll data fetched successfully!");
+    console.log("All data updated successfully!");
+  } finally {
+    await fs.rm(workDir, { recursive: true, force: true });
   }
 }
 
-main().catch(console.error);
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
