@@ -22,6 +22,9 @@ import { PlaceSheet } from "./PlaceSheet";
 
 const AMENITIES: AmenitySource[] = ["drinking-water", "toilets"];
 
+// Points are only clustered up to this zoom level
+const CLUSTER_MAX_ZOOM = 12;
+
 const LOCATION_BUTTON_STYLES: Record<LocationStatus, string> = {
   off: "bg-white border-gray-200 text-gray-700 hover:bg-gray-50",
   locating: "bg-white border-gray-200 text-blue-600 animate-pulse",
@@ -160,7 +163,7 @@ export function Map({
         height: 36px;
         border: 3px solid #2563eb;
         border-radius: 50%;
-        background: rgba(37, 99, 235, 0.15);
+        background: rgba(37, 99, 235, 0.15) center / 20px no-repeat;
         pointer-events: none;
       }
 
@@ -223,7 +226,7 @@ export function Map({
           features: [],
         },
         cluster: true,
-        clusterMaxZoom: 12, // Max zoom to cluster points on
+        clusterMaxZoom: CLUSTER_MAX_ZOOM,
         clusterRadius: 75, // Leaves room for the cluster boxes
         clusterProperties: CLUSTER_PROPERTIES,
       });
@@ -428,6 +431,14 @@ export function Map({
   // Update the points when props change
   useEffect(() => {
     showLoadedPoints();
+    // Deselect places that are now hidden
+    setSelected((places) => {
+      const visible = places?.filter(({ properties }) =>
+        properties.amenity === "toilets" ? showToilets : showDrinkingWater,
+      );
+      if (!places || visible?.length === places.length) return places;
+      return visible?.length ? visible : null;
+    });
     // Load what a re-enabled amenity missed while it was hidden
     loadDataForViewportRef.current?.();
   }, [showDrinkingWater, showToilets]);
@@ -455,6 +466,15 @@ export function Map({
     const { coordinates } = selected[0].geometry;
     const element = document.createElement("div");
     element.className = "selected-place";
+    const icon =
+      selected[0].properties.amenity === "toilets" ? "toilet" : "droplet";
+    // The place's own icon may be in a cluster
+    const updateIcon = () => {
+      const isClustered = map.getZoom() < CLUSTER_MAX_ZOOM + 1;
+      element.style.backgroundImage = isClustered ? `url(/${icon}.png)` : "";
+    };
+    updateIcon();
+    map.on("zoom", updateIcon);
     const marker = new maplibregl.Marker({ element })
       .setLngLat(coordinates)
       .addTo(map);
@@ -474,6 +494,7 @@ export function Map({
     }
 
     return () => {
+      map.off("zoom", updateIcon);
       marker.remove();
     };
   }, [selected]);
