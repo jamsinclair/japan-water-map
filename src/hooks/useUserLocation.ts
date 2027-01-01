@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { RefObject } from "preact";
 import maplibregl from "maplibre-gl";
 import { watchHeading } from "../utils/heading";
-import type { GeolocationError } from "../utils/geolocation";
+import { GeolocationError, isInJapan } from "../utils/geolocation";
+import type { Position } from "../utils/nearest";
 
 // "following" keeps the map centred on the user. "tracking" only moves the
 // marker, after the user has moved the map away.
@@ -27,26 +28,47 @@ export function useUserLocation(
   const [status, setStatusState] = useState<LocationStatus>("off");
   // Also in a ref, because the event handlers outlive a render
   const statusRef = useRef<LocationStatus>("off");
-  const positionRef = useRef<[number, number] | null>(null);
+  const [position, setPositionState] = useState<Position | null>(null);
+  const positionRef = useRef<Position | null>(null);
   const stopRef = useRef<(() => void) | null>(null);
+  // Set when the browser only allows the compass after a tap
+  const [needsCompassTap, setNeedsCompassTap] = useState(false);
+  const retryCompassRef = useRef<(() => void) | null>(null);
+  // Set while the user hasn't asked for their location. Errors aren't shown then,
+  // and the map stays where it is if they have moved it or aren't in Japan.
+  const isAutomaticRef = useRef(false);
+  // Whether the user has left the map alone since the start
+  const shouldFollowRef = useRef(true);
 
   const setStatus = (value: LocationStatus) => {
     statusRef.current = value;
     setStatusState(value);
   };
 
+  const setPosition = (value: Position | null) => {
+    positionRef.current = value;
+    setPositionState(value);
+  };
+
+  const setRetryCompass = (retry: (() => void) | null) => {
+    retryCompassRef.current = retry;
+    setNeedsCompassTap(retry !== null);
+  };
+
   const stop = () => {
     stopRef.current?.();
     stopRef.current = null;
-    positionRef.current = null;
+    setRetryCompass(null);
+    setPosition(null);
     setStatus("off");
   };
 
   const stopFollowing = () => {
+    shouldFollowRef.current = false;
     if (statusRef.current === "following") setStatus("tracking");
   };
 
-  const startFollowing = (map: maplibregl.Map, position: [number, number]) => {
+  const startFollowing = (map: maplibregl.Map, position: Position) => {
     setStatus("following");
     map.flyTo({
       center: position,
@@ -54,12 +76,14 @@ export function useUserLocation(
     });
   };
 
-  const start = (map: maplibregl.Map) => {
+  const start = (map: maplibregl.Map, isAutomatic = false) => {
     if (!navigator.geolocation) {
       onError({ code: -1, message: "Geolocation is not supported" });
       return;
     }
     setStatus("locating");
+    shouldFollowRef.current = true;
+    isAutomaticRef.current = isAutomatic;
 
     const element = createMarkerElement();
     const marker = new maplibregl.Marker({ element, rotationAlignment: "map" });
@@ -70,10 +94,19 @@ export function useUserLocation(
       if (degrees !== null) marker.setRotation(degrees);
     };
 
-    const stopHeading = watchHeading((degrees) => {
-      hasCompass = true;
-      showHeading(degrees);
-    });
+    let stopHeading = () => {};
+    const startHeading = () => {
+      stopHeading();
+      setRetryCompass(null);
+      stopHeading = watchHeading(
+        (degrees) => {
+          hasCompass = true;
+          showHeading(degrees);
+        },
+        () => setRetryCompass(startHeading),
+      );
+    };
+    startHeading();
 
     const recenter = () => {
       const position = positionRef.current;
@@ -102,8 +135,17 @@ export function useUserLocation(
 
     const watchId = navigator.geolocation.watchPosition(
       ({ coords }) => {
-        const position: [number, number] = [coords.longitude, coords.latitude];
-        positionRef.current = position;
+        if (
+          isAutomaticRef.current &&
+          statusRef.current === "locating" &&
+          !isInJapan(coords.latitude, coords.longitude)
+        ) {
+          stop();
+          return;
+        }
+
+        const position: Position = [coords.longitude, coords.latitude];
+        setPosition(position);
         marker.setLngLat(position);
 
         // Direction of travel, which is only known while moving
@@ -114,7 +156,14 @@ export function useUserLocation(
 
         if (statusRef.current === "locating") {
           marker.addTo(map);
-          startFollowing(map, position);
+          if (!isAutomaticRef.current) {
+            startFollowing(map, position);
+          } else if (shouldFollowRef.current) {
+            setStatus("following");
+            map.jumpTo({ center: position, zoom: MIN_ZOOM_ON_LOCATE });
+          } else {
+            setStatus("tracking");
+          }
         } else {
           recenter();
         }
@@ -127,7 +176,7 @@ export function useUserLocation(
           error.code === error.PERMISSION_DENIED;
         if (!isFatal) return;
         stop();
-        onError(error);
+        if (!isAutomaticRef.current) onError(error);
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 10000 },
     );
@@ -142,6 +191,31 @@ export function useUserLocation(
     };
   };
 
+  // Start without being asked, but only if that doesn't show a prompt
+  const startIfAllowed = async () => {
+    try {
+      const { state } = await navigator.permissions.query({
+        name: "geolocation",
+      });
+      const map = mapRef.current;
+      if (state === "granted" && map && statusRef.current === "off") {
+        start(map, true);
+      }
+    } catch (error) {
+      console.warn("Unable to check the location permission:", error);
+    }
+  };
+
+  // Make sure that the position is known or on its way. Must be called from a
+  // tap.
+  const locate = () => {
+    const map = mapRef.current;
+    if (!map) return;
+    isAutomaticRef.current = false;
+    if (statusRef.current === "off") start(map);
+    else retryCompassRef.current?.();
+  };
+
   // For the location button: start, return to the user's position, or stop
   const toggle = () => {
     const map = mapRef.current;
@@ -150,7 +224,10 @@ export function useUserLocation(
     if (statusRef.current === "off") {
       start(map);
     } else if (statusRef.current === "tracking" && positionRef.current) {
+      retryCompassRef.current?.();
       startFollowing(map, positionRef.current);
+    } else if (retryCompassRef.current) {
+      retryCompassRef.current();
     } else {
       stop();
     }
@@ -158,5 +235,13 @@ export function useUserLocation(
 
   useEffect(() => () => stopRef.current?.(), []);
 
-  return { status, toggle, stopFollowing };
+  return {
+    status,
+    position,
+    needsCompassTap,
+    toggle,
+    locate,
+    startIfAllowed,
+    stopFollowing,
+  };
 }

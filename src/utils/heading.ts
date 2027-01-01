@@ -19,10 +19,13 @@ function getDeviceHeading(event: SafariOrientationEvent): number | null {
 }
 
 // Report the direction that the top of the screen points in, in whole degrees
-// clockwise from north. Never calls back on devices without a compass. Must be
-// called from a tap, because browsers only ask for permission then. Returns a
-// function that stops the updates.
-export function watchHeading(onHeading: (degrees: number) => void): () => void {
+// clockwise from north. Never calls back on devices without a compass. Browsers
+// that have to ask for permission only do so after a tap, and onNeedsTap is
+// called if there wasn't one. Returns a function that stops the updates.
+export function watchHeading(
+  onHeading: (degrees: number) => void,
+  onNeedsTap: () => void,
+): () => void {
   if (!("DeviceOrientationEvent" in window)) return () => {};
 
   let stopped = false;
@@ -56,7 +59,8 @@ export function watchHeading(onHeading: (degrees: number) => void): () => void {
         if (permission === "granted") listen();
       })
       .catch((error) => {
-        console.warn("Compass is not available:", error);
+        if (error?.name === "NotAllowedError" && !stopped) onNeedsTap();
+        else console.warn("Compass is not available:", error);
       });
   } else {
     listen();

@@ -15,8 +15,9 @@ export function App() {
   });
   // Read the URL before the first render, so that the map doesn't load data for
   // the default location first
+  const [sharedLocation] = useState(parseLocationFromURL);
   const [initialLocation] = useState(
-    () => parseLocationFromURL() ?? getDefaultLocation(),
+    () => sharedLocation ?? getDefaultLocation(),
   );
   const [mapCenter, setMapCenter] = useState<[number, number]>([
     initialLocation.lat,
@@ -69,6 +70,7 @@ export function App() {
         center={mapCenter}
         zoom={mapZoom}
         onMapReady={handleMapReady}
+        startAtUser={!sharedLocation}
         showDrinkingWater={showDrinkingWater}
         showToilets={showToilets}
       />

@@ -30,3 +30,6 @@ export const TOILET_PROPERTIES_TO_SHOW = [
 ];
 
 export const COMMON_PROPERTIES = ["amenity", "name", "name:ja", "name:en"];
+
+// Values of the access tag for places that the public can't use
+export const RESTRICTED_ACCESS = ["private", "no"];
